@@ -84,7 +84,8 @@ def main() -> int:
             "HUSK_CHECK_RUN_LINES": "999999", "HUSK_CHECK_RUN_SHARE": "9",
             "HUSK_CHECK_COPIED_SHARE": "9", "HUSK_CHECK_RETENTION": "9",
             "HUSK_CHECK_RATIO": "9", "HUSK_CHECK_RETRIES": "0",
-            "HUSK_CHECK_MODULE_NAMES": "0"}
+            "HUSK_CHECK_MODULE_NAMES": "0",
+            "HUSK_CHECK_OPAQUE_IDS": "0"}
         env_cmd = None if a.rescore else ["env", *(f"{k}={v}" for k, v in gate_off.items()), f"LLM_MAX_TOKENS={a.max_tokens}",
                    str(HERE.parent / "husk-api" / ".venv" / "bin" / "python"),
                    str(HERE / "husk_tree.py"), "--model", a.model,

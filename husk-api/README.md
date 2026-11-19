@@ -237,6 +237,7 @@ Loosening these disables it.
 | `HUSK_CHECK_RATIO` | `0.95` | Whole-file similarity, or share of output code lines found verbatim in the input, that fails the husk (either one, together with `RETENTION`) |
 | `HUSK_CHECK_MIN_LINES` | `12` | Inputs with fewer *code* lines than this (comments and docstrings not counted) are never failed by the similarity triggers; the module-name check still runs |
 | `HUSK_CHECK_MODULE_NAMES` | `1` | `0` disables the input-module-name check |
+| `HUSK_CHECK_OPAQUE_IDS` | `1` | `0` disables the data-identifier check |
 | `HUSK_CHECK_RETRIES` | `1` | Retries before the gate raises |
 
 Two things the gate does not see, both open
@@ -248,6 +249,27 @@ module names, and the org and repo segments of a host-prefixed path when an
 import has an `internal/` segment. It applies Go rules whenever the input has a
 `package` clause, whatever `options.suffix` says. `options.suffix` may be
 given with or without the dot, in any case (`ts`, `.TS`).
+
+Two more leak rules run at any input size, before the similarity triggers. The
+**data-identifier** check refuses a husk that keeps one of the input's opaque
+keys: a UUID, a hex digest of 16+ characters, or a digit run that carries
+information — 5+ digits inside a string literal, 6+ anywhere, leading zeros
+dropped so `0000320193` and `320193` match. Ports, dates and timestamps,
+decimals and versions, HTML entities, short-hash fragments, low-diversity or
+round numbers (`000001`, `15000`), multiples of 1024 or 3600, digit sequences
+and a few well-known constants are not keys. Once a number is a key, the husk
+is searched for it wherever no digit touches it (`doc_48213.pdf`, `%2F48213`). The
+**protected-terms** check refuses a husk containing any name the caller lists in
+`options.protected_terms` (a string or a list of strings, 3+ characters each),
+matched case-insensitively anywhere, including inside identifiers. It exists
+because a project name that arrives as content, as in `<h1>qsolog</h1>` or a
+header comment, has no import to derive it from: nothing in a single file marks
+it as the caller's own name, so the caller has to say so. A malformed list is
+refused before any model call. Both rules retry once like the others, then
+refuse (`500`). One refusal names every leak rule that fired; `verdict` is the
+first of `module_name_leak`, `protected_term_leak`, `identifier_leak`, and the
+surviving values are always in `leaked_module_names`, `leaked_protected_terms`
+and `leaked_identifiers`.
 
 Other variables:
 

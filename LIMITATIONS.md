@@ -366,6 +366,10 @@ not covered.
 **The residual matters more than the fix.** The remaining 8 leaks (2 Go, 6 TS/TSX) arrive as
 *content* — `<h1>qsolog</h1>` — with no import to derive the name from. No import-based rule can see
 those; that is work for the unbuilt verifier (§5).
+*Update, 2026-11-19:* the gate now refuses these when the caller declares the name
+(`options.protected_terms`); replaying the committed artifacts finds 9 such husks (3 Go, 6 TS/TSX),
+all refused when declared. Undeclared, they still pass: nothing in a single file marks the word
+as the project's name. No published figure changes.
 
 **Three qualifications that are load-bearing.**
 

@@ -429,9 +429,9 @@ def test_undotted_suffix_option_reaches_the_gate_dotted():
     seen = []
     real_check = lt.check
 
-    def spy(source, husk, suffix=".py"):
+    def spy(source, husk, suffix=".py", **kw):
         seen.append(suffix)
-        return real_check(source, husk, suffix)
+        return real_check(source, husk, suffix, **kw)
 
     with patch.object(lt, "check", spy), \
             patch("app.solutions.llm_translation.OpenAI") as MockClient:

@@ -118,6 +118,13 @@ a parked item as a blocker is misreading this file.
   Ready-made acceptance tests: the 18/18 identifier survival from the prompt ratchet, and the 8
   residual module-name leaks that arrive as content (`<h1>qsolog</h1>`) with no import to derive
   them from.
+  *2026-11-19:* both acceptance sets now pass in `husk-api/tests/test_fail_closed_acceptance.py`.
+  `_husk_check.check` gained two fail-closed rules: surviving **data identifiers** (18/18 rebuilt
+  ratchet husks refused, invented values; 0/93 recorded `llm-translation` husks refused) and
+  caller-declared **`options.protected_terms`** (9/9 committed content-level leaks refused when the
+  module name is declared; replaying the artifacts finds 9, not LIMITATIONS' 8). A single file
+  still carries no way to recognise an undeclared project name, so the content case needs the
+  caller to declare it. This is the fail-closed mechanism only; the §4.2 re-scope is untouched.
 - ⬜ **RSCH-3** CPG dialect underspecified — pick a concrete weighting scheme or adopt Joern's
   defaults (paper's own recommendation: "the latter is faster and more defensible for v1").
   `docs/working-paper.md` §4.2 tail.

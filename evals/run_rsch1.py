@@ -95,7 +95,8 @@ ALL_ARMS = ("blind", "source", *DETERMINISTIC_ARMS, *STOCHASTIC_ARMS)
 GATE_OFF = {"HUSK_CHECK_RUN_LINES": "999999", "HUSK_CHECK_RUN_SHARE": "9",
             "HUSK_CHECK_COPIED_SHARE": "9", "HUSK_CHECK_RETENTION": "9",
             "HUSK_CHECK_RATIO": "9", "HUSK_CHECK_RETRIES": "0",
-            "HUSK_CHECK_MODULE_NAMES": "0"}
+            "HUSK_CHECK_MODULE_NAMES": "0",
+            "HUSK_CHECK_OPAQUE_IDS": "0"}
 
 
 class GateStateMismatch(RuntimeError):

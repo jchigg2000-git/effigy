@@ -134,8 +134,11 @@ def main() -> int:
         try:
             hc.check(sp.read_text(encoding="utf-8"), hp.read_text(encoding="utf-8"), hp.suffix)
             return False
-        except hc.PassthroughDetected:
-            return True
+        except hc.PassthroughDetected as e:
+            # Only the similarity triggers are being calibrated here. A leak
+            # refusal (module name, protected term, data identifier) is a
+            # different rule and must not count as a thresholds catch.
+            return e.report.get("verdict") == "passthrough"
 
     tp = [o for o in pos if fails(o)]
     fn = [o for o in pos if not fails(o)]

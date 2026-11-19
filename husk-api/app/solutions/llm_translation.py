@@ -19,7 +19,8 @@ from typing import Any
 from openai import OpenAI, APIConnectionError, APITimeoutError, APIError, APIStatusError
 
 from app.registry import register
-from app.solutions._husk_check import PassthroughDetected, check, has_go_package_clause
+from app.solutions._husk_check import (
+    PassthroughDetected, check, has_go_package_clause, normalize_protected_terms)
 
 
 # Load husk-api/.env into the process environment if present. The host app
@@ -344,6 +345,16 @@ _RETRY_NUDGE = (
     "same defects, same length; different words."
 )
 
+# The copy nudge above asks for a region to be rewritten. A leak refusal names
+# specific tokens instead, and asking for "the region you copied" there points the
+# model at the wrong thing.
+_LEAK_NUDGE = (
+    "Your previous attempt was rejected: {reason}. Produce the husk again with "
+    "every one of those removed and replaced by an invented equivalent. Same "
+    "structure, same defects, same length."
+)
+_LEAK_VERDICTS = frozenset({"module_name_leak", "protected_term_leak", "identifier_leak"})
+
 
 @register(
     slug="llm-translation",
@@ -372,6 +383,10 @@ def husk(input: str, crumb_level: int, options: dict) -> tuple[str, dict]:
     # on Go/TS input. options.suffix overrides when the caller knows.
     suffix = _normalize_suffix(options.get("suffix") if isinstance(options, dict) else None) \
         or _infer_suffix(input)
+    # Names the caller declares identifying (a project or product name). Validated
+    # before any model call, so a malformed list fails fast instead of being ignored.
+    protected_terms = normalize_protected_terms(
+        options.get("protected_terms") if isinstance(options, dict) else None)
 
     messages = [
         {"role": "system", "content": _SYSTEM_PROMPT},
@@ -393,7 +408,7 @@ def husk(input: str, crumb_level: int, options: dict) -> tuple[str, dict]:
             )
             usage_attempts.append(usage)
             try:
-                report = check(input, output_text, suffix)
+                report = check(input, output_text, suffix, protected_terms=protected_terms)
             except PassthroughDetected as e:
                 reasons = e.report.get("reasons") or [str(e)]
                 attempts.append({"attempt": attempt + 1, "rejected": str(e),
@@ -408,8 +423,9 @@ def husk(input: str, crumb_level: int, options: dict) -> tuple[str, dict]:
                     raise
                 messages = messages + [
                     {"role": "assistant", "content": output_text},
-                    {"role": "user", "content": _RETRY_NUDGE.format(
-                        reason="; ".join(reasons))},
+                    {"role": "user", "content": (
+                        _LEAK_NUDGE if e.report.get("verdict") in _LEAK_VERDICTS
+                        else _RETRY_NUDGE).format(reason="; ".join(reasons))},
                 ]
                 continue
             break
