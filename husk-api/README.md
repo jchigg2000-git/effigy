@@ -222,7 +222,7 @@ the key. See [LIMITATIONS.md](../LIMITATIONS.md).
 
 ### Post-condition gate (`llm-translation` only)
 
-Eight variables tune the fail-closed post-condition check that `llm-translation`
+Nine variables tune the fail-closed post-condition check that `llm-translation`
 runs on its own output — the only mechanical enforcement in the service (there
 is no verifier; see [LIMITATIONS.md §5](../LIMITATIONS.md#5-there-is-no-verifier)).
 `fpe` and `literal-tagging` are deterministic transforms and have no gate.
@@ -281,13 +281,13 @@ Other variables:
 
     pytest
 
-106 tests, offline: model clients are mocked, and `tests/conftest.py` strips
+171 tests, offline: model clients are mocked, and `tests/conftest.py` strips
 every `HUSK_CHECK_*` and `LLM_*` variable, plus `FPE_KEY`, `FPE_DEMO_KEY`,
 `FPE_ALLOW_EPHEMERAL_KEY` and `EFFIGY_ENV`, that a local `.env` would set, so
 the suite runs against the documented defaults.
-By file: `test_llm_translation.py` 27, `test_fpe.py` 25, `test_dehusk.py` 18,
-`test_literal_tagging.py` 18, `test_service_hardening.py` 12,
-`test_contract.py` 6.
+By file: `test_fail_closed_acceptance.py` 65, `test_llm_translation.py` 27,
+`test_fpe.py` 25, `test_dehusk.py` 18, `test_literal_tagging.py` 18,
+`test_service_hardening.py` 12, `test_contract.py` 6.
 
 ## Adding a solution
 
