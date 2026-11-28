@@ -71,16 +71,17 @@ was written plus a `DISCARDED.md`; a resume since 2026-09-26 can also write `raw
 
 ## Tests
 
-`evals/tests/` holds 22 offline tests of the runner, the scorer and the canonicaliser. No test
+`evals/tests/` holds 24 offline tests of the runner, the scorer and the canonicaliser. No test
 makes a network call: every model client is replaced by a stub, and where a test sets an endpoint
 it is a closed local port. Run them from the repo root with the `husk-api` virtualenv, which has
 pytest; `conftest.py` puts `evals/` on `sys.path`, the way the scripts import each other.
 
     husk-api/.venv/bin/python -m pytest -q evals/tests
 
-Four of the 22 skip on a fresh clone: two need Node and `corpus/stacks/app/node_modules/typescript`
-(`npm ci --prefix corpus/stacks/app`), and two need the gitignored `evals/canon/canon_go` binary and
-`gofmt`. Each test fails on the code as it stood before the 2026-09-26 fix it covers.
+Six of the 24 skip on a fresh clone: two need Node and `corpus/stacks/app/node_modules/typescript`
+(`npm ci --prefix corpus/stacks/app`), and four need the gitignored `evals/canon/canon_go` binary and
+`gofmt`. Each test fails on the code as it stood before the fix it covers (2026-09-26, or
+2026-11-27 for HAR-7's Go half).
 
 | file | covers |
 | --- | --- |
@@ -94,7 +95,7 @@ Four of the 22 skip on a fresh clone: two need Node and `corpus/stacks/app/node_
 | `test_scoring_summary.py` | coverage, NOT EVALUATED gate, A1 floor, hard veto, gate-state banner, §2b note, §5, §7 |
 | `test_canon_comments.py` | every comment is blanked, and the text-level G2 scan catches one spliced back |
 | `test_canon_gate_false_positives.py` | regex flags, braces inside literals and a URL no longer fail the gate |
-| `test_canon_import_paths.py` | G4 finds the module name inside a preserved import path |
+| `test_canon_import_paths.py` | G4 finds the module name inside a preserved import path or binding; a Go local that shadows an import is canonicalised |
 
 ## Resuming a run, and what a resume records
 
@@ -203,10 +204,16 @@ The same day's other gate changes: the TS classifier now blanks a comment whose 
 E10, the artifacts are left as run); G2 adds a text-level closed-world scan of the whole output, so
 a lexer blind spot can no longer be shared by the transform and its gate; G2 accepts regex flags;
 G11 counts the source's comments with the lexer instead of searching for `//`; and G4 searches
-preserved import paths for the module name. Still open: a local that shadows an import name keeps
-the member names selected on it (needs object resolution in `canon/canon_go.go`), a leaked comment
-made only of preserved tokens passes the text scan, and a Go file whose only string literals are
-import paths fails G11.
+preserved import paths for the module name. ~~Still open: a local that shadows an import name keeps
+the member names selected on it (needs object resolution in `canon/canon_go.go`),~~ *[2026-11-27:
+fixed for Go (HAR-7). `canon_go.go` marks identifiers that resolve to a declaration in the file, so
+a shadowing local and the members selected on it are canonicalised. An external import's binding
+is still preserved (preregistration A4's allowlist), so G4 no longer masks a preserved binding that
+carries the module or domain name: `tidepool "github.com/acme/units"` in module `tidepool` fails.
+The 64 corpus artifacts are byte-identical, `--all` 64/64. The TS classifier still keys bindings on
+text: a TS local that shadows an import keeps its name and its members.]* Still open: a leaked
+comment made only of preserved tokens passes the text scan, and a Go file whose only string
+literals are import paths fails G11.
 
 ## Two leak-term lists, and they are not interchangeable
 

@@ -250,16 +250,20 @@ def canonicalize_go(path: Path, text: str, keep_numbers: bool) -> tuple[str, Nam
         if word in AL.GO_PREDECLARED or word in AL.GO_KEYWORDS:
             preserved.add(word)
             continue
-        if word in external_bindings:
+        # `local`: canon_go resolved it to a declaration in this file, so a
+        # local that shadows an import name is not the import (HAR-7).
+        if word in external_bindings and not t.get("local"):
             preserved.add(word)
             continue
         # Member selected on an external package binding: slog.Logger, sql.Open.
+        # Not on a local that shadows one: `url.FathomLine` is a domain field.
         if (
             prev
             and prev["kind"] == "OP:."
             and prev2
             and prev2["kind"] == "IDENT"
             and prev2["text"] in external_bindings
+            and not prev2.get("local")
         ):
             preserved.add(word)
             continue
@@ -524,7 +528,11 @@ def gate(path: Path, language: str, src: str, out: str, census: dict, tmp: Path,
     # The domain and module names are looked for with import paths left IN. A
     # third-party path is preserved because all six domains share it; one that
     # names this domain (`github.com/acme/<module>-shared`) is not shared.
-    masked_paths_in = mask(low, allowed)
+    # Nor may a preserved binding that carries the name mask it: an external
+    # alias `<module> "github.com/acme/units"`, or the binding of
+    # `github.com/acme/<module>`, is preserved by A4's allowlist (HAR-7).
+    named = {n.lower() for n in (domain_dir, module) if len(n) >= 3}
+    masked_paths_in = mask(low, {t for t in allowed if not any(n in t.lower() for n in named)})
     forbidden = {domain_dir, module, path.stem, path.parent.name} - {""}
     for name in sorted(forbidden):
         hay = masked_paths_in if name in (domain_dir, module) else masked

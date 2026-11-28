@@ -89,8 +89,8 @@ a parked item as a blocker is misreading this file.
 >    (Kimi [0.68, 0.86] vs [0.65, 0.91]); §9 registers Wilson, so a descriptive column or a note.
 > 7. **JSX text in `fpe` (SOL-6):** pass it through, or encipher it under a separate key.
 > - Smaller: prereg notes where A4/A4.1 quote E4/E6 figures; resuming 182111Z (15 calls);
->   the Go half of HAR-7 (a shadowed import survives `canon_go.go`, which needs its gitignored
->   binary rebuilt; the TS/G4 half shipped).
+>   the TS half of HAR-7 (a TS local that shadows an import keeps its name and the members
+>   selected on it: `canon_ts.mjs` keys bindings on text; the Go half and G4 shipped).
 >
 > #### κ worksheet — regenerated, still awaiting hand labels
 > `evals/runs/20260819T182111Z-rsch1-held-out/kappa_worksheet.jsonl`, same 98 rows. Label
