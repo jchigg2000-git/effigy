@@ -174,3 +174,19 @@ def test_rust_lifetimes_and_raw_strings():
         "claim denied", "<MSG:0>")
     r = client.post("/dehusk", json={"input": out, "map": body["reidentify_map"]})
     assert r.json()["output"] == src
+
+
+def test_cpp_digit_separators_are_not_quotes():
+    # LIMITATIONS §10: the separators in 1'000'000 paired up as a quoted string,
+    # so the number became int n = 1'<MSG:0>'000. Under c/cpp they stay part of
+    # the number; a char literal still pairs and a string is still tagged.
+    src = "int n = 1'000'000; char c = 'x'; const char* s = \"hello world\";"
+    for lang in ("cpp", "c", "c++"):
+        body = _post({"input": src, "crumb_level": 1, "options": {"language": lang, "emit_map": True}})
+        out = body["output"]
+        assert out == src.replace("hello world", "<MSG:0>"), lang
+        r = client.post("/dehusk", json={"input": out, "map": body["reidentify_map"]})
+        assert r.json()["output"] == src
+    # Without a language the old rule stays.
+    out = _post({"input": src, "crumb_level": 1})["output"]
+    assert out == "int n = 1'<MSG:0>'000; char c = 'x'; const char* s = \"<MSG:1>\";"

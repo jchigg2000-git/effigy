@@ -32,6 +32,8 @@ _SQ_RUN_RE = re.compile(r"'(?:\\.|[^'\\\n])*", re.DOTALL)
 # Languages whose backticks are template literals with ${...} interpolation.
 _JS_LANGUAGES = frozenset({"js", "jsx", "ts", "tsx", "javascript", "typescript"})
 _RUST_LANGUAGES = frozenset({"rs", "rust"})
+# The spellings fpe takes for C and C++ (fpe._LEXERS).
+_C_LANGUAGES = frozenset({"c", "h", "cpp", "c++", "cc", "cxx", "hpp", "hh", "hxx"})
 
 # Rust: a single quote opens only a char literal ('x', '\n', '\u{1F600}'); in
 # <'a>, &'a str and 'outer: it is a lifetime or a label, and a char literal is
@@ -39,6 +41,28 @@ _RUST_LANGUAGES = frozenset({"rs", "rust"})
 # and ends at a quote followed by as many # as opened it.
 _RUST_CHAR_RE = re.compile(r"'(?:[^'\\\n]|\\(?:u\{[0-9A-Fa-f_]{1,8}\}|x[0-9A-Fa-f]{2}|.))'")
 _RUST_RAW_HEAD_RE = re.compile(r"(?<![\w#])b?r(#*)$")
+
+# C++14 / C23 digit separators (1'000'000, 0xFF'FF, 0b1010'0101, 1.000'5): a
+# quote between two hex digits inside a number is part of the number. The run
+# before the quote is the number so far. The walk back stops at the previous
+# quote, and the rest of a number is skipped in one step, so every character
+# is walked back over at most once.
+_HEX = frozenset("0123456789abcdefABCDEF")
+_NUMBER_CHARS = frozenset("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_.")
+_NUMBER_REST_RE = re.compile(r"(?:'[0-9A-Fa-f]|[0-9A-Za-z_.])*")
+
+
+def _digit_separator_end(s: str, i: int) -> int:
+    """If the quote at s[i] is a C/C++ digit separator, the index just past the
+    rest of its number, else -1."""
+    if not (0 < i < len(s) - 1 and s[i - 1] in _HEX and s[i + 1] in _HEX):
+        return -1
+    b = i - 1
+    while b > 0 and s[b - 1] in _NUMBER_CHARS:
+        b -= 1
+    if not (s[b].isdigit() or (s[b] == "." and s[b + 1].isdigit())):
+        return -1
+    return _NUMBER_REST_RE.match(s, i).end()
 
 
 def _template_end(s: str, i: int) -> int:
@@ -106,7 +130,8 @@ def _rust_raw_end(s: str, i: int, dead: set[str]) -> int:
     return close + 1
 
 
-def _iter_literals(s: str, js_templates: bool = False, rust: bool = False):
+def _iter_literals(s: str, js_templates: bool = False, rust: bool = False,
+                   c_family: bool = False):
     """Yield (start, end) for each literal, left to right.
 
     Gives the same spans as one alternation of _BRANCHES under re.sub, which is
@@ -129,6 +154,9 @@ def _iter_literals(s: str, js_templates: bool = False, rust: bool = False):
         if rust and s[i] == "'":
             char = _RUST_CHAR_RE.match(s, i)
             pos = char.end() if char else i + 1
+            continue
+        if c_family and s[i] == "'" and (end := _digit_separator_end(s, i)) >= 0:
+            pos = end
             continue
         if rust and s[i] == '"' and (end := _rust_raw_end(s, i, dead_raw)) >= 0:
             yield i, end
@@ -300,7 +328,7 @@ def _format_placeholder(klass: str, idx: int, crumb_level: int, content: str) ->
 
 def _replace_literals(
     input_str: str, crumb_level: int, emit_map: bool = False, js_templates: bool = False,
-    rust: bool = False,
+    rust: bool = False, c_family: bool = False,
 ) -> tuple[str, dict[str, int], dict[str, str]]:
     indices: dict[tuple[str, str], int] = {}
     counters: dict[str, int] = {}
@@ -327,7 +355,7 @@ def _replace_literals(
         return f"{quote}{placeholder}{quote}"
 
     parts, last = [], 0
-    for start, end in _iter_literals(input_str, js_templates, rust):
+    for start, end in _iter_literals(input_str, js_templates, rust, c_family):
         parts.append(input_str[last:start])
         parts.append(replace(input_str[start:end]))
         last = end
@@ -348,7 +376,8 @@ def husk(input: str, crumb_level: int, options: dict) -> tuple[str, dict]:
     # would send the scanner on through the code after it.
     language = str(options.get("language") or "").lower().lstrip(".")
     output, by_class, reidentify_map = _replace_literals(
-        input, crumb_level, emit_map, language in _JS_LANGUAGES, language in _RUST_LANGUAGES
+        input, crumb_level, emit_map, language in _JS_LANGUAGES, language in _RUST_LANGUAGES,
+        language in _C_LANGUAGES,
     )
     meta = {
         "literals_by_class": by_class,

@@ -802,8 +802,9 @@ more. What the fixed defects did to committed husks is erratum E7.
   a raw string's inner quotes split it (`r#"SELECT "member_id" FROM t"#` kept `member_id` in plain
   text between two placeholders). With `options.language` `rust`/`rs`, a single quote opens only a
   char literal, which is left as it is, and a raw string is tagged whole; husk → dehusk is exact.
-  Without it the old rules apply. C++ digit separators (`1'000'000`) still pair up under every
-  setting.
+  Without it the old rules apply. *[2026-11-27: with `c`/`h` or `cpp`/`c++`/`cc`/`cxx`/`hpp`/`hh`/`hxx`,
+  a C++14/C23 digit separator (`1'000'000`, `0xFF'FF`) stays part of its number and no longer
+  pairs as a quote; a char literal (`'x'`) still pairs. Without a language the separators still pair.]*
 - `fpe`'s comment syntax is language-blind **unless the request sets `options.language`**
   *[2026-10-01]*. Without it, Python `//` floor division and a TS `#private` declaration hide the
   rest of the line from encipherment (37 of 4,059 code names in this repo's own Python). With
