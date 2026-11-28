@@ -33,7 +33,7 @@ noticing.
 | `husk_tree.py` | Husks the whole corpus tree with one model, preserving directory structure, so repository-level defects stay visible to a multi-file reviewer. |
 | `husk_paths.py` | Husks the file paths of an already-husked tree and makes its imports resolve; writes `_path_map.json` (gitignored) beside the tree. |
 | `canonicalize.py` + `canon/` | The RSCH-1B canonicaliser (pre-registration A4): strips identifiers, strings, comments and JSX text from one Go or TS/TSX file. `canon/canon_go` is a gitignored binary — build it with `(cd evals/canon && go build -o canon_go ./canon_go.go)`. |
-| `structure_probes.py` / `structure_probes.json` | Model-free probes of the canonicalised artifacts (RSCH-1B); the JSON is the script's committed output, generated before the 2026-09-26 gate fix (see below). |
+| `structure_probes.py` / `structure_probes.json` | Model-free probes of the canonicalised artifacts (RSCH-1B); the JSON is the script's committed output, regenerated 2026-11-27 after the 2026-09-26 gate fix (see below). |
 | `permutation_baseline.py` | Permuted-null correction for attacker answer bias; folded into `score_rsch1.py` §2b. p is (b+1)/(m+1); a cell whose files all carry one domain is reported as not computable. |
 | `domains.json` | The six declared source domains; read by `run_rsch1.py`, `kappa_judge.py` and `verify_domains.py`. |
 | `tests/` | Offline pytest suite for the runner, scorer and canonicaliser — see *Tests* below. |
@@ -193,9 +193,10 @@ is `library-circulation`, in the selection split. RSCH-1B attacked only held-out
 attacked artifact was affected; the model-free tokens probe in `structure_probes.json`, which ran
 over all 64 files, was (n = 63; `LIMITATIONS.md` E12).
 
-`evals/structure_probes.json` has not been regenerated. It still lists `marc21.go` under
-`gate_failures` and ran its tokens probe on n = 63; regenerated, that probe would read 0.000 against
-a 0.156 null (n = 64), and the counters probe would not change.
+`evals/structure_probes.json` was regenerated on 2026-11-27 (model-free, no calls). `gate_failures`
+is now empty and the tokens probe runs on n = 64: 0.000 against a 0.156 null [0.062, 0.281],
+p = 1.0000. The counters probe is unchanged at 0.047 against 0.165 [0.047, 0.281]; only its p now
+prints unrounded under (b+1)/(m+1), 0.98801 (E5). No token is concentrated in any domain.
 
 The same day's other gate changes: the TS classifier now blanks a comment whose next token is `)`,
 `]` or `}`, including a JSX `{/* */}` (8 of the 60 committed RSCH-1B artifacts kept one; erratum

@@ -96,8 +96,8 @@ source and solution cell; RSCH-1B 0.0014 / 0.0031 → 0.0015 / 0.0032 and 0.0008
 0.0009 / 0.0024; blind 0.41 / 0.39 and "p≈0.002" unchanged at their rounding. A cell whose files all
 carry one domain (`llm-translation-ungated`, 9/9 on `meterworks`) printed "+0.000, p = 1.0000",
 which reads as "no signal"; it is now "not computable". `evals/structure_probes.py` now uses
-(b+1)/(m+1) too; the committed `structure_probes.json` (not regenerated) keeps its counters p 0.988,
-which would read 0.98801. *Verdict:* none changes.
+(b+1)/(m+1) too; the committed `structure_probes.json` ~~(not regenerated) keeps its counters p 0.988,
+which would read 0.98801~~ *[2026-11-27: regenerated; its counters p reads 0.98801]*. *Verdict:* none changes.
 
 **E6 — §5's mechanism table counted transport failures as wrong answers.** The 7 Kimi
 `llm-translation` records that never reached the model sat in the "wrong" bucket. *Published:*
@@ -167,8 +167,9 @@ file lacks them. Against its full expected job set the run has 124 of 240 answer
 said the canonicaliser "loses one level of nesting" on `corpus/stacks/…/marc21.go`. It does not: the
 source's raw depth of 7 comes from the string `"{dollar}"`, and `counters.py` counts braces inside
 literals. G8 now compares depth on literal-masked code, and `canonicalize.py --all` passes 64/64 in
-both arms. The committed `evals/structure_probes.json`, not regenerated, still lists the failure and
-ran its tokens probe on 63 files. *Published:* "canonicalised tokens 0.000 against 0.154". *On
+both arms. ~~The committed `evals/structure_probes.json`, not regenerated, still lists the failure and
+ran its tokens probe on 63 files.~~ *[2026-11-27: regenerated; no gate failures, n = 64, and the
+*On regeneration* figures are now the committed ones.]* *Published:* "canonicalised tokens 0.000 against 0.154". *On
 regeneration:* 0.000 against 0.156 (n = 64); the counters probe is unchanged. Also struck, in
 `evals/README.md` and §9.1: that `corpus/stacks` is "not an RSCH-1 domain". It is
 `library-circulation`, one of the six, in the selection split; no held-out run used it.
