@@ -332,7 +332,9 @@ def canonicalize_ts(path: Path, text: str, keep_numbers: bool) -> tuple[str, Nam
             if s.get("external_binding") and not s.get("relative_binding"):
                 preserved.add(word)
                 continue
-            if role == "member" and s.get("base") in external:
+            # Not on a local that shadows an import: `url.fathomLine` is a
+            # domain field (HAR-7); canon_ts resolves the base with the binder.
+            if role == "member" and s.get("base") in external and not s.get("base_local"):
                 preserved.add(word)
                 continue
             if role == "jsx_tag_intrinsic" and word in AL.HTML_INTRINSICS:

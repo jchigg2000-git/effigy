@@ -254,7 +254,7 @@ implemented (`ROADMAP.md` §0).
 | HAR-4 | a resume overwrote `config.json` and artifact error records | fixed | E2 |
 | HAR-5 | token usage was not recorded | fixed | `evals/README.md` § Token usage |
 | HAR-6 | canonicaliser gate false positives (G2 regex flags, G8 braces in literals) | fixed | E12 |
-| HAR-7 | the canonicaliser keeps a shadowed or domain-named import by name | part: Go fixed *(2026-11-27)*; a TS local that shadows an import still keeps it and its members | `evals/README.md` § `canonicalize.py --all`, `ROADMAP.md` §0 |
+| HAR-7 | the canonicaliser keeps a shadowed or domain-named import by name | fixed for Go and TS *(2026-11-27)* | `evals/README.md` § `canonicalize.py --all` |
 | HAR-8 | the same defect as STAT-2 | part | E4 |
 
 ## 2. Status of the central privacy claim: **measured once, completely, and it fails**
