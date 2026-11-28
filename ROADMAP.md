@@ -29,7 +29,8 @@ a parked item as a blocker is misreading this file.
 
 > ### ▶ RESUME HERE — 2026-09-26: **Audit. RSCH-1's "gated" `llm-translation` arm ran ungated.**
 > A four-lane audit (solutions, service, statistics, harness) verified 37 findings, each lane
-> re-checked by a second reviewer. 33 shipped, 6 of them in part; 4 are owner decisions. **No cited
+> re-checked by a second reviewer. 33 shipped, 6 of them in part; 4 went to the owner, queued below
+> with the E1, E7 and E4 follow-ups as 7 owner decisions. **No cited
 > verdict changes** (E1, E7 and E10 need paid re-runs to confirm). Published figures keep their values, with pointers to `LIMITATIONS.md` errata E1–E17;
 > false statements are struck through with a dated correction. `DECISIONS.md` 2026-09-26.
 >
@@ -138,10 +139,11 @@ a parked item as a blocker is misreading this file.
 
 ## §2 Open-decisions index
 
-**Open, owner (2026-09-26):** the six items in §0's 2026-09-26 block — re-run the gated
-`llm-translation` arm; amendment A5 for the permutation denominator; gate calibration for copied
-comments; a `literal-tagging` import-graph design; cluster-aware intervals; JSX text in `fpe`. None
-blocks another item.
+**Open, owner (2026-09-26):** the seven items in §0's 2026-09-26 block — re-run the gated
+`llm-translation` arm; re-attack the rebuilt `fpe`, `literal-tagging` and `composed` arms;
+amendment A5 for the permutation denominator; gate calibration for copied comments; a
+`literal-tagging` import-graph design; cluster-aware intervals; JSX text in `fpe`. None blocks
+another item.
 
 Ratified decisions live in `DECISIONS.md` (append-only; cited by date + title):
 
