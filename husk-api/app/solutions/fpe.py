@@ -105,6 +105,8 @@ class _Lexer:
     # C# interpolated strings: the expressions in $"...{expr,align:format}..."
     # (and $@"...", @$"...") are code and are enciphered.
     cs_interpolation: bool = False
+    # Rust block comments nest: /* a /* b */ c */ is one comment.
+    nested_comments: bool = False
 
 
 # C, and C++ on top of it. `defined` is the preprocessor operator.
@@ -260,7 +262,7 @@ _LEXERS = {
                            keywords=_CSHARP_KEYWORDS, builtins=_CSHARP_BUILTINS)),
     **dict.fromkeys(("rs", "rust"),
                     _Lexer("rust", _token_re(slash_comments=True, hash_comments=False, rust=True),
-                           backtick_interpolation=False,
+                           backtick_interpolation=False, nested_comments=True,
                            keywords=_RUST_KEYWORDS, builtins=_RUST_BUILTINS)),
 }
 
@@ -325,6 +327,27 @@ def _span_end(text: str, start: int, opener: str, dead: dict[str, int], end: int
     return -1
 
 
+_COMMENT_DELIM_RE = re.compile(r"/\*|\*/")
+
+
+def _nested_comment_end(text: str, start: int, dead: dict[str, int]) -> int:
+    """End of the nesting block comment opening at text[start], or -1.
+
+    A comment that closes is skipped whole by the caller, so the scans that
+    succeed cover disjoint text. One that never closes makes the input invalid
+    Rust; from then on every opener gets the flat first-`*/` rule, so the
+    failure is paid for once and the tokenizer stays linear."""
+    if "nested/*" in dead:
+        return -1
+    depth = 1
+    for m in _COMMENT_DELIM_RE.finditer(text, start + 2):
+        depth += 1 if m.group() == "/*" else -1
+        if depth == 0:
+            return m.end()
+    dead["nested/*"] = len(text)
+    return -1
+
+
 def _field_prefix_len(text: str, start: int) -> int:
     """Length of the f-/t-string prefix glued to the quote at text[start], or 0."""
     for n in (2, 1):
@@ -385,6 +408,8 @@ def _substitute(text: str, replace: Callable[[str], str],
                 # Unterminated: the plain first-backtick rule from here on, so a
                 # failed scan to the end of the input is paid only once.
                 js_templates = stop >= 0
+            if opener == "/*" and lexer.nested_comments:
+                stop = _nested_comment_end(text, start, dead)
             if stop < 0:
                 stop = _span_end(text, start, opener, dead, len(text))
             if stop < 0 and opener in ("'''", '"""'):

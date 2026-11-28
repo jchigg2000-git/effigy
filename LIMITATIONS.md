@@ -820,8 +820,9 @@ more. What the fixed defects did to committed husks is erratum E7.
   (`<'a>`, `&'a str`) or loop label no longer pairs with the next quote on its line and leaves
   the names between in plain text. Each adds its language's keywords (spared at every level) and
   its predeclared types and standard names (from crumb 1). Not handled: C++ raw strings
-  (`R"(...)"`), nested Rust block comments, and a Rust attribute name that is itself a domain
-  word (`#[claims_audit]`).]* Without one of these settings, C `#define`/`#include` and Rust
+  (`R"(...)"`) and a Rust attribute name that is itself a domain word (`#[claims_audit]`).
+  2026-11-27: under `rs`/`rust` a block comment nests (`/* a /* b */ c */` stays one verbatim
+  comment); other languages still close at the first `*/`.]* Without one of these settings, C `#define`/`#include` and Rust
   `#[attr]` lines still pass through verbatim as `#` comments. The UI sends `options.language` from its Language menu (since
   2026-10-01; unset by default); the evals harness does not.
 - `fpe` now leaves two-letter string prefixes (`rf"..."`, `Rb'...'`) and the TS contextual keywords

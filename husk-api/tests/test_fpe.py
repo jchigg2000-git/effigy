@@ -442,3 +442,24 @@ def test_fpe_csharp_lexer():
         assert kept in out, (kept, out)
     r = client.post("/dehusk", json={"input": out, "map": body["reidentify_map"]})
     assert r.json()["output"] == CS_SRC
+
+
+def test_fpe_rust_block_comments_nest():
+    # LIMITATIONS "Not handled": a Rust comment closed at its first */, so the
+    # rest of a nested comment was enciphered as code and its */ left dangling.
+    src = "/* a /* b */ c_word */ fn tally() {}"
+    comment = "/* a /* b */ c_word */"
+    body = _post({"input": src, "crumb_level": 1, "options": {"language": "rust", "emit_map": True}})
+    out = body["output"]
+    assert out.startswith(comment + " fn ") and "tally" not in out
+    r = client.post("/dehusk", json={"input": out, "map": body["reidentify_map"]})
+    assert r.json()["output"] == src
+    # Other languages keep the close-at-first-*/ rule.
+    c_out = _post({"input": src, "crumb_level": 1, "options": {"language": "c"}})["output"]
+    assert c_out.startswith("/* a /* b */ ") and "c_word" not in c_out
+    # Comments that never close: without the one-failure rule each opener
+    # would rescan to the end of the input.
+    big = "/* x " * 36000
+    t0 = time.perf_counter()
+    _post({"input": big, "crumb_level": 1, "options": {"language": "rust"}})
+    assert time.perf_counter() - t0 < 1
