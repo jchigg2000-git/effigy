@@ -99,3 +99,36 @@ def test_module_named_import_alias_fails_g4(tmp_path):
     out, census = C.canonicalize(path, "go")
     with pytest.raises(C.GateFailure, match="G4 name survived: 'tidepool'"):
         C.gate(path, "go", src, out, census, tmp_path / "out.go")
+
+
+# G11 counted the source's string literals with the regex counter, import paths included, but an
+# external import path is preserved verbatim and can never become a `str_` placeholder.
+IMPORT_ONLY = """\
+package gauge
+
+import "github.com/acme/units"
+
+func Depth(f float64) float64 {
+\treturn units.ToMeters(f)
+}
+"""
+
+
+def test_file_whose_only_literals_are_import_paths_passes_g11(tmp_path):
+    (tmp_path / "go.mod").write_text("module tidepool\n\ngo 1.22\n", encoding="utf-8")
+    path = tmp_path / "gauge.go"
+    path.write_text(IMPORT_ONLY, encoding="utf-8")
+    out, census = C.canonicalize(path, "go")
+    assert "str_" not in out
+    C.gate(path, "go", IMPORT_ONLY, out, census, tmp_path / "out.go")
+
+
+def test_real_literal_without_a_placeholder_still_fails_g11(tmp_path):
+    (tmp_path / "go.mod").write_text("module tidepool\n\ngo 1.22\n", encoding="utf-8")
+    src = IMPORT_ONLY.replace("\treturn units", '\tconst unit = "fathom"\n\treturn units')
+    path = tmp_path / "gauge.go"
+    path.write_text(src, encoding="utf-8")
+    out, census = C.canonicalize(path, "go")
+    silent = out.replace('"str_0001"', '"ident_0099"')  # as if the string handler never fired
+    with pytest.raises(C.GateFailure, match="G11 source had string literals"):
+        C.gate(path, "go", src, silent, census, tmp_path / "out.go")

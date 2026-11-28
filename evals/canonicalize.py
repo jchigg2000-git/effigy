@@ -459,6 +459,28 @@ def _code_brace_depth(path: Path, language: str) -> int:
     return counters.count(buf.decode(enc), language)["max_brace_depth"]
 
 
+def _literals_outside_preserved_imports(path: Path, language: str, src: str, census: dict) -> int:
+    """counters' string_literals with every verbatim-preserved import path blanked first.
+
+    An external import path is kept as written (Go: the census's preserved
+    paths; TS: an external MODULE_SPECIFIER), so it can never become a `str_`
+    placeholder. The count stays the regex one, independent of the lexer;
+    only the spans it blanks come from the lexer.
+    """
+    if language == "go":
+        keep = set(census.get("preserved_import_paths", []))
+        spans = [(i["path_off"], i["path_end"]) for i in go_spans(path)["imports"] if i["path"] in keep]
+        enc, unit = "utf-8", 1
+    else:
+        spans = [(s["off"], s["end"]) for s in ts_spans(path)["spans"]
+                 if s["kind"] == "MODULE_SPECIFIER" and s.get("external")]
+        enc, unit = "utf-16-le", 2
+    buf = bytearray(src.encode(enc))
+    for off, end in spans:
+        buf[off * unit:end * unit] = " ".encode(enc) * (end - off)
+    return counters.count(buf.decode(enc), language)["string_literals"]
+
+
 def _all_leak_terms() -> list[str]:
     man = json.loads(MANIFEST.read_text())
     terms: list[str] = []
@@ -613,8 +635,10 @@ def gate(path: Path, language: str, src: str, out: str, census: dict, tmp: Path,
         fails.append("G10 census carries non-count data")
 
     # G11 — the handlers actually fired (guards the silent no-op class of bug).
+    # A file whose only literals are external import paths has nothing to
+    # replace: those paths are preserved verbatim.
     cs = counters.count(src, language)
-    if cs["string_literals"] > 0 and "str_" not in out:
+    if _literals_outside_preserved_imports(path, language, src, census) > 0 and "str_" not in out:
         fails.append("G11 source had string literals but output has no placeholder")
     # Comments counted by the lexer: `"//" in src` also fires on a URL in a
     # string or in JSX text, in a file that has no comment at all.
