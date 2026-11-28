@@ -4,6 +4,7 @@ External paths are kept verbatim because every domain shares them; a dependency 
 the file's own module (`github.com/acme/tidepool-shared`) is not shared, and used to pass G4
 because the preserved paths were masked out before the name search.
 """
+import os
 import shutil
 
 import pytest
@@ -72,6 +73,19 @@ def test_go_local_shadowing_an_import_is_canonicalised(tmp_path):
     assert "FathomLine" not in out
     assert "url.Parse" in out and "*url.URL" in out  # the real import is still external API
     C.gate(path, "go", SHADOWED, out, census, tmp_path / "out.go")
+
+
+def test_stale_go_binary_is_refused(tmp_path):
+    # The binary is gitignored: one built before canon_go.go last changed ran without error and
+    # silently lacked the `local` marking above, so the shadowed member survived.
+    for name in ("canon_go.go", "canon_go"):
+        shutil.copy2(C.CANON / name, tmp_path / name)
+    src = (tmp_path / "canon_go.go").stat().st_mtime
+    os.utime(tmp_path / "canon_go", (src - 3600, src - 3600))
+    with pytest.raises(C.GateFailure, match=r"stale .*go build -o canon_go"):
+        C.go_binary(tmp_path)
+    os.utime(tmp_path / "canon_go", (src + 1, src + 1))
+    assert C.go_binary(tmp_path) == tmp_path / "canon_go"
 
 
 def test_module_named_import_alias_fails_g4(tmp_path):

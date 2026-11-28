@@ -139,11 +139,27 @@ def _run(cmd: list[str]) -> str:
     return p.stdout
 
 
-def go_spans(path: Path) -> dict:
-    binary = CANON / "canon_go"
+GO_REBUILD = "(cd evals/canon && go build -o canon_go ./canon_go.go)"
+
+
+def go_binary(canon: Path = CANON) -> Path:
+    """The built Go classifier, refused when it is older than its source.
+
+    The binary is gitignored, so nothing else notices when `canon_go.go` moves
+    on without it. A stale one runs without error and silently drops whatever
+    marking the transform now relies on (`local`, HAR-7), so a shadowing local
+    keeps its domain members while every check still reads the stale spans.
+    """
+    binary = canon / "canon_go"
     if not binary.exists():
-        raise GateFailure(f"missing {binary}; build with: (cd evals/canon && go build -o canon_go ./canon_go.go)")
-    return json.loads(_run([str(binary), str(path)]))
+        raise GateFailure(f"missing {binary}; build with: {GO_REBUILD}")
+    if binary.stat().st_mtime < (canon / "canon_go.go").stat().st_mtime:
+        raise GateFailure(f"stale {binary}: older than canon_go.go; rebuild with: {GO_REBUILD}")
+    return binary
+
+
+def go_spans(path: Path) -> dict:
+    return json.loads(_run([str(go_binary()), str(path)]))
 
 
 def ts_spans(path: Path) -> dict:

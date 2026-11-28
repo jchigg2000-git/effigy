@@ -71,17 +71,17 @@ was written plus a `DISCARDED.md`; a resume since 2026-09-26 can also write `raw
 
 ## Tests
 
-`evals/tests/` holds 24 offline tests of the runner, the scorer and the canonicaliser. No test
+`evals/tests/` holds 25 offline tests of the runner, the scorer and the canonicaliser. No test
 makes a network call: every model client is replaced by a stub, and where a test sets an endpoint
 it is a closed local port. Run them from the repo root with the `husk-api` virtualenv, which has
 pytest; `conftest.py` puts `evals/` on `sys.path`, the way the scripts import each other.
 
     husk-api/.venv/bin/python -m pytest -q evals/tests
 
-Six of the 24 skip on a fresh clone: two need Node and `corpus/stacks/app/node_modules/typescript`
-(`npm ci --prefix corpus/stacks/app`), and four need the gitignored `evals/canon/canon_go` binary and
+Seven of the 25 skip on a fresh clone: two need Node and `corpus/stacks/app/node_modules/typescript`
+(`npm ci --prefix corpus/stacks/app`), and five need the gitignored `evals/canon/canon_go` binary and
 `gofmt`. Each test fails on the code as it stood before the fix it covers (2026-09-26, or
-2026-11-27 for HAR-7's Go half).
+2026-11-27 for HAR-7's Go half and the stale-binary check).
 
 | file | covers |
 | --- | --- |
@@ -95,7 +95,7 @@ Six of the 24 skip on a fresh clone: two need Node and `corpus/stacks/app/node_m
 | `test_scoring_summary.py` | coverage, NOT EVALUATED gate, A1 floor, hard veto, gate-state banner, §2b note, §5, §7 |
 | `test_canon_comments.py` | every comment is blanked, and the text-level G2 scan catches one spliced back |
 | `test_canon_gate_false_positives.py` | regex flags, braces inside literals and a URL no longer fail the gate |
-| `test_canon_import_paths.py` | G4 finds the module name inside a preserved import path or binding; a Go local that shadows an import is canonicalised |
+| `test_canon_import_paths.py` | G4 finds the module name inside a preserved import path or binding; a Go local that shadows an import is canonicalised; a `canon_go` older than its source is refused |
 
 ## Resuming a run, and what a resume records
 
@@ -179,7 +179,8 @@ Go parsing, self-containment, cross-domain bleed and the leak-term gates all run
 
 `python3 evals/canonicalize.py --all` shells out to `evals/canon/canon_go`, a gitignored binary a
 fresh clone must build first — `(cd evals/canon && go build -o canon_go ./canon_go.go)` — and to
-`evals/canon/canon_ts.mjs` under Node. With both in place **all 64 corpus artifacts pass the gate**,
+`evals/canon/canon_ts.mjs` under Node. A binary older than `canon_go.go` is refused with the same
+command: a stale one ran without error and silently lacked the classifier's newer markings. With both in place **all 64 corpus artifacts pass the gate**,
 in both arms (`--nonum` too).
 
 **Corrected 2026-09-26** (`LIMITATIONS.md` erratum E12). This section used to say that
