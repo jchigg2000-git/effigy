@@ -807,8 +807,8 @@ def _summary_md(run: str, config: dict, calls: int, cells: list[dict], rows: lis
     def per_reply(cell: dict) -> str:
         if reps == 1:
             return ", ".join(cell["domain_exact_per_reply"])
-        # Grouped by tree, reps in order: `7/13, 8/13, 7/13; 1/10, ...`.
-        return "; ".join(", ".join(v) for v in cell["domain_exact_by_tree"].values())
+        # Grouped by tree, reps in order: `hivebook 7/13, 8/13, 7/13; kilnledger 1/10, ...`.
+        return "; ".join(f"{t} " + ", ".join(v) for t, v in cell["domain_exact_by_tree"].items())
 
     out += _table(
         ["attacker", "arm", "domain names exact", *many, "per reply",

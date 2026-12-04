@@ -47,5 +47,36 @@
   "mowline/husk+paths+external": "6d543aef06ddf1defe2694bfab122efd8fcfc40407963bdc00abdda3611d343c",
   "mowline/husk+paths.nonum": "580b725851496cb9488a781935d3c16d16c7a66f34619f433681189117a1d506"
  },
- "invocations": []
+ "invocations": [
+  {
+   "at": "2026-12-04T20:27:11Z",
+   "models": "sonnet,opus",
+   "arms": [
+    "husk+paths",
+    "husk+paths.nonum"
+   ],
+   "effort": "high",
+   "reps": 3,
+   "asked": 72,
+   "failed": 0,
+   "skipped_for_budget": 0,
+   "already_answered": 0,
+   "budget": 100,
+   "spent": 72
+  },
+  {
+   "at": "2026-12-04T20:27:36Z",
+   "models": "sonnet,opus",
+   "arms": [
+    "source"
+   ],
+   "effort": "high",
+   "asked": 12,
+   "failed": 0,
+   "skipped_for_budget": 0,
+   "already_answered": 72,
+   "budget": 100,
+   "spent": 84
+  }
+ ]
 }
