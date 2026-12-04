@@ -289,3 +289,14 @@ CLI closes those mechanically and adds a write path: edits made to the husk land
 its nearest measured relatives fail RSCH-1 (`LIMITATIONS.md` §4.1 item 1).
 
 Superseded by nothing.
+
+## 2026-12-03 — Blind-edit workspace keeps numbers and external import paths plain by default
+
+**Ratified by you** (`/ask-me` chip selection). Your words: "Keep plain".
+The fork: whether `effigy husk` leaves numeric literals and external import paths in plain text by
+default, or hides them unless opted out (item 5 of the 2026-12-03 "choices made unattended" entry above,
+set against `LIMITATIONS.md` §3 on numeric keys as a re-identification handle).
+Rejected: "Hide by default" (numbers and external imports husked unless opted out); "Never mine —
+drop it" (revert the workspace); "Defer".
+Scope: this ratifies item 5 only. Items 1–4 and 6 onward of that entry were not put to you and
+stay unratified.
