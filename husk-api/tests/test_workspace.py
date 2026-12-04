@@ -4,6 +4,8 @@ tree written here."""
 import json
 import os
 import re
+import shutil
+import subprocess
 from pathlib import Path
 from unittest.mock import patch
 
@@ -51,6 +53,12 @@ def test_every_corpus_file_reverses_to_its_source_byte_for_byte(corpus_husk):
     # An unedited husk lands as no change at all.
     landed = ws.land(corpus_husk.out)
     assert landed.changes == [] and landed.conflicts == {}
+    # And it is still code: every Go husk parses (E7: 18 of 18 committed fpe Go
+    # husks once did not).
+    if gofmt := shutil.which("gofmt"):
+        go = [str(corpus_husk.out / h) for h in manifest["files"] if h.endswith(".go")]
+        run = subprocess.run([gofmt, "-e", *go], capture_output=True, text=True, check=False)
+        assert len(go) >= 40 and run.returncode == 0 and run.stderr == "", run.stderr[:400]
 
 
 def test_no_authored_vocabulary_survives_in_the_corpus_husk(corpus_husk):
@@ -185,16 +193,27 @@ def test_a_protected_term_that_survives_refuses_the_run(tmp_path):
     """Fail closed: an external import path stays in plain text by design, so a
     private package name in one is exactly what `protect` exists to catch."""
     src = _tree(tmp_path / "src", {
-        "app.ts": 'import { adjudicate } from "@northwind-claims/core";\nexport const run = adjudicate;\n'})
+        "app.ts": 'import { adjudicate } from "@northwind-claims/core";\n'
+                  'export const run = adjudicate;\n'
+                  'export const origin = "@northwind-claims/core";\n'})
     out = tmp_path / "husk"
     with pytest.raises(ws.WorkspaceError, match="'Northwind' in app.ts"):
         ws.husk_tree(src, out, protect=["Northwind"])
     assert not out.exists() and not ws.default_state(out).exists()
     # Without the declaration it ships, under a key made for this run, and the
-    # residue says what is exposed.
+    # residue says what is exposed: the import, not the later string that
+    # merely equals it.
     report = ws.husk_tree(src, out)
     assert report.key_id == "random-per-run" and "FPE_KEY" not in os.environ
     assert report.residue["external_imports"] == {"@northwind-claims/core": 1}
+    husk = next(p for p in out.iterdir() if p.suffix == ".ts").read_text()
+    assert husk.count("northwind") == 1
+    # A term is looked for in what is plain. Four letters that happen to sit
+    # inside a pseudonym are cipher output, not a survivor, and refuse nothing.
+    with patch.dict(os.environ, KEY):
+        first = ws.husk_tree(src, tmp_path / "h1")
+        inside = next(iter(_manifest(first)["identifiers"]))[:4]
+        assert ws.husk_tree(src, tmp_path / "h3", protect=[inside]).files == 1
     # The state re-identifies the source, so it may not sit inside the husk.
     with pytest.raises(ws.WorkspaceError, match="outside the husk"):
         ws.husk_tree(src, tmp_path / "h2", tmp_path / "h2" / "state")

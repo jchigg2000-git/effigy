@@ -275,16 +275,22 @@ class _Forward:
     external_imports: Counter = field(default_factory=Counter)
     directives: Counter = field(default_factory=Counter)
 
-    def hide(self, text: str, lexer: fpe._Lexer, specs: dict[str, str | None]) -> str:
+    def hide(self, text: str, lexer: fpe._Lexer, specs: dict[str, str | None],
+             uses: dict[str, int]) -> str:
         """`text` with comment prose and string literals replaced. `specs` maps
-        this file's import specifiers to their husked form, or None to keep."""
+        this file's import specifiers to their husked form, or None to keep;
+        `uses` says how many times each is imported. Only that many literals,
+        counted from the top of the file, are treated as the import: a later
+        string that merely equals an import path is hidden like any other."""
+        left = dict(uses)
 
         def body_of(body: str, quote: str) -> str | None:
             if not body or body in _KEEP_LITERALS:
                 return None
             if quote == "'" and _RUNE_RE.fullmatch(body):
                 return None
-            if body in specs:
+            if left.get(body, 0) > 0:
+                left[body] -= 1
                 husked = specs[body]
                 if husked is None:
                     self.external_imports[body] += 1
@@ -450,8 +456,10 @@ class _Paths:
         return self._cache[word]
 
     def segment(self, name: str) -> str:
-        if not name.strip(".") or name[0] in ".@~":
+        if name in ("", ".", "..", "@", "~"):
             return name
+        if name[0] == ".":
+            return "." + self.segment(name[1:])
         stem, *rest = name.split(".")
         if stem in _KEEP_STEMS:
             out = [stem]
@@ -467,10 +475,19 @@ class _Paths:
 
 
 def _restore_path(rel: str, maps: _Maps) -> str:
+    """A path the editor created, back to real names: each word that is a known
+    pseudonym is mapped back, extensions and kept stems are left alone."""
     def word(m: re.Match) -> str:
         w = m.group(0)
         return maps.path_words.get(w) or maps.identifiers.get(w, w)
-    return "/".join(_WORD_RE.sub(word, seg) for seg in rel.split("/"))
+
+    def segment(name: str) -> str:
+        stem, *rest = name.split(".")
+        out = [stem if stem in _KEEP_STEMS else _WORD_RE.sub(word, stem)]
+        out += [p if p in _KEEP_DOT_PARTS else _WORD_RE.sub(word, p) for p in rest]
+        return ".".join(out)
+
+    return "/".join(segment(seg) for seg in rel.split("/"))
 
 
 def _go_module(path: Path, root: Path, cache: dict[Path, str | None]) -> str | None:
@@ -496,22 +513,27 @@ def _go_module(path: Path, root: Path, cache: dict[Path, str | None]) -> str | N
 
 
 def _spec_ownership(text: str, language: str, path: Path, root: Path,
-                    modules: dict[Path, str | None]) -> dict[str, bool]:
-    """This file's import specifiers that are string literals, each marked True
-    when it names a path inside the tree and False when it is external."""
+                    modules: dict[Path, str | None]) -> tuple[dict[str, bool], Counter]:
+    """This file's import specifiers that are string literals: each marked True
+    when it names a path inside the tree and False when it is external, and how
+    many times each is imported."""
     own: dict[str, bool] = {}
+    found: list[str] = []
     if language == "go":
         module = _go_module(path, root, modules)
         for _, spec in _go_imports(text):
+            found.append(spec)
             own[spec] = module is not None and (spec == module or spec.startswith(module + "/"))
     elif language in _JS:
         for m in _JS_SPEC_RE.finditer(text):
+            found.append(m.group(2))
             own[m.group(2)] = _js_in_repo(m.group(2))
     elif language in _C:
         for m in _C_INCLUDE_RE.finditer(text):
             spec = m.group(1)
+            found.append(spec)
             own[spec] = (path.parent / spec).exists() or (root / spec).exists()
-    return own
+    return own, Counter(found)
 
 
 def external_names(files: list[tuple[str, str, str, dict[str, bool]]]) -> frozenset[str]:
@@ -601,9 +623,9 @@ def _workspace_key() -> Iterator[str]:
         del os.environ["FPE_KEY"]
 
 
-def _walk(root: Path) -> Iterator[Path]:
+def _walk(root: Path, skip: frozenset[str] = _SKIP_DIRS) -> Iterator[Path]:
     for d, dirs, names in os.walk(root):
-        dirs[:] = sorted(x for x in dirs if x not in _SKIP_DIRS and not x.startswith("."))
+        dirs[:] = sorted(x for x in dirs if x not in skip and not x.startswith("."))
         for name in sorted(names):
             p = Path(d) / name
             if not p.is_symlink():
@@ -633,6 +655,24 @@ def _inside(a: Path, b: Path) -> bool:
 
 def default_state(out: Path) -> Path:
     return out.with_name(out.name + ".effigy-state")
+
+
+def _plain_view(husked_path: str, husk: str, language: str, maps: _Maps) -> str:
+    """The husked path and text with every pseudonym blanked: what is left is
+    what a reader gets of the source. A protected term is looked for here, so
+    that three letters of random cipher output do not refuse a run."""
+    lexer = fpe._lexer_for({"language": language})
+
+    def blank(tok: str) -> str:
+        kind = _kind(tok, lexer)
+        if kind == "ident":
+            return " " if tok in maps.identifiers else tok
+        if kind == "string" and _split_literal(tok, lexer)[2] in maps.imports:
+            return " "
+        return tok
+
+    path = _WORD_RE.sub(lambda m: " " if m.group(0) in maps.path_words else m.group(0), husked_path)
+    return path + "\n" + fpe._substitute(husk, blank, lexer)
 
 
 def _residue(husks: dict[str, tuple[str, str]], maps: _Maps, fwd: _Forward) -> dict:
@@ -728,8 +768,10 @@ def husk_tree(src: Path | str, out: Path | str, state: Path | str | None = None,
         sources[rel] = (language, text)
 
     modules: dict[Path, str | None] = {}
-    owned = {rel: _spec_ownership(text, language, src / rel, src, modules)
-             for rel, (language, text) in sources.items()}
+    owned: dict[str, dict[str, bool]] = {}
+    imported: dict[str, Counter] = {}
+    for rel, (language, text) in sources.items():
+        owned[rel], imported[rel] = _spec_ownership(text, language, src / rel, src, modules)
     requested = frozenset(spare)
     if keep_external_names:
         requested |= external_names([(rel, lang, text, owned[rel])
@@ -748,7 +790,7 @@ def husk_tree(src: Path | str, out: Path | str, state: Path | str | None = None,
             specs = {spec: paths.path(spec) if own else None
                      for spec, own in owned[rel].items()}
             try:
-                hidden = fwd.hide(text, lexer, specs)
+                hidden = fwd.hide(text, lexer, specs, imported[rel])
                 husk, meta = fpe.husk(hidden, crumb_level, {**options, "language": language})
             except ValueError as e:
                 refused[rel] = str(e)
@@ -781,8 +823,8 @@ def husk_tree(src: Path | str, out: Path | str, state: Path | str | None = None,
 
     if terms:
         hits: dict[str, list[str]] = {}
-        for rel, (_, husk) in husks.items():
-            low = (husked_path[rel] + "\n" + husk).casefold()
+        for rel, (language, husk) in husks.items():
+            low = _plain_view(husked_path[rel], husk, language, maps).casefold()
             for t in terms:
                 if t.casefold() in low:
                     hits.setdefault(t, []).append(rel)
@@ -914,16 +956,20 @@ def land(out: Path | str, state: Path | str | None = None, into: Path | str | No
     report = LandReport(root, [], {}, [])
 
     present: set[str] = set()
-    for p in _walk(out):
+    # Every directory of the husk is walked: a pseudonym may spell `build`.
+    for p in _walk(out, skip=frozenset()):
         rel = p.relative_to(out).as_posix()
         if rel == NOTE_NAME:
             continue
+        present.add(rel)        # there, whatever else is wrong with it: not a deletion
         language = LANGUAGES.get(p.suffix.lower())
         edited = _read(p) if language else None
         if edited is None:
-            report.ignored.append(rel)
+            if rel in files:
+                report.conflicts[files[rel]["source"]] = "the husk file is no longer UTF-8 text"
+            else:
+                report.ignored.append(rel)
             continue
-        present.add(rel)
         entry = files.get(rel)
         if entry is None:
             target = _restore_path(rel, maps)
