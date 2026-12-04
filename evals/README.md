@@ -37,6 +37,7 @@ noticing.
 | `structure_probes.py` / `structure_probes.json` | Model-free probes of the canonicalised artifacts (RSCH-1B); the JSON is the script's committed output, regenerated 2026-11-27 after the 2026-09-26 gate fix (see below). |
 | `permutation_baseline.py` | Permuted-null correction for attacker answer bias; folded into `score_rsch1.py` §2b. p is (b+1)/(m+1); a cell whose files all carry one domain is reported as not computable. |
 | `domains.json` | The six declared source domains; read by `run_rsch1.py`, `kappa_judge.py` and `verify_domains.py`. |
+| `fixtures/` | Control trees for `attack_workspace.py --src`, outside the corpus and its manifest: `hivebook/` (Go and TSX) and `kilnledger/` (Python), each with a `<name>.json` beside it carrying its label and authored leak terms. They were written on 2026-12-04 and attacked before they were ever published, to tell inference from recall of the public corpus (`20261204T171000Z-workspace-attack-control/`); once they are published, a repeat of that check needs a newly written tree. |
 | `tests/` | Offline pytest suite for the runner, scorer and canonicaliser — see *Tests* below. |
 | `runs/` | One directory per run. Layout depends on which script wrote it — see below. |
 
@@ -47,7 +48,7 @@ directories were written by `run_rsch1.py` (`*-rsch1-held-out/`: `config.json`, 
 was written plus a `DISCARDED.md`; a resume since 2026-09-26 can also write `raw_superseded/` and
 `artifacts/*.attemptN.error.json`, described below), `run_smell_loop.py` (`*-smell-loop/`: `config.json`,
 `cases.jsonl`, `husks/`, `summary.json`), `probe_models.py` (`*-model-probe/`: `probe.json`, plus
-`PANEL.md` where a panel was chosen), `attack_workspace.py` (`*-workspace-attack/`: `config.json`
+`PANEL.md` where a panel was chosen), `attack_workspace.py` (`*-workspace-attack*/`: `config.json`
 with a hash of every prompt, `truth.json`, `calls.jsonl`, `records.jsonl` with each reply in full,
 then `summary.json` and `summary.md`; the prompts themselves are rebuilt from the seed, and
 `--dump-prompts DIR` writes them out), and — for the four `20260819-*` directories — by hand or by

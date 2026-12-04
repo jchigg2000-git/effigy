@@ -1,0 +1,43 @@
+{
+ "harness": "evals/attack_workspace.py",
+ "seed": 20261204,
+ "samples_per_tree": {
+  "own_identifiers": 30,
+  "external_identifiers": 10,
+  "literals": 15
+ },
+ "key": "per tree: sha256('workspace-attack:<seed>:<tree>')[:32]. Derived, not secret; protects nothing.",
+ "fixtures": {
+  "hivebook": "evals/fixtures/hivebook",
+  "kilnledger": "evals/fixtures/kilnledger"
+ },
+ "prompt_sha256": {
+  "hivebook/source": "2295a960210e578775b2f6d1337196ed95610e44a48d15f6aaa93588e47ebc74",
+  "hivebook/husk": "4ef72bc1941b178573874acc46ff971a9059cfb7fcf47851cc9ad0294ed2d4b9",
+  "hivebook/husk+paths": "5e23f8b0025226e2bf4b34765ed6e2fec264801809a17d3b54892808ba7ff2d1",
+  "hivebook/husk+paths+external": "af301b2db337359edd9f1c6b505c3599dbb63f02144a9b8fd7ac7c3a41a83498",
+  "kilnledger/source": "814e56833eec7b8f58ab0d865e4b224d75009d7cb15c674a35feb41891f72109",
+  "kilnledger/husk": "6dd3b3423e2f6a31fe551ed8f17ccff9cadbccf2491ba900d47d9cc4fdcd3925",
+  "kilnledger/husk+paths": "c738a94c9a7079b0c23045fbe36d6693c186a332c7d7978478e10f009dbce2dc",
+  "kilnledger/husk+paths+external": "589fda8cf21260de7ea14126ca889887d74ab1cd058109f17f4e9fc32c0b7423"
+ },
+ "invocations": [
+  {
+   "at": "2026-12-04T17:14:55Z",
+   "models": "sonnet,opus",
+   "arms": [
+    "source",
+    "husk",
+    "husk+paths",
+    "husk+paths+external"
+   ],
+   "effort": "high",
+   "asked": 16,
+   "failed": 0,
+   "skipped_for_budget": 0,
+   "already_answered": 0,
+   "budget": 24,
+   "spent": 16
+  }
+ ]
+}

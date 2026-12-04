@@ -106,14 +106,14 @@ a parked item as a blocker is misreading this file.
 > to the source. `husk-api/app/workspace.py`, `app/cli.py`, 14 tests; limits in `LIMITATIONS.md`
 > §4.1; choices recorded in `DECISIONS.md` 2026-12-03. Nothing here blocks another item.
 >
-> - 🐞 **Measured 2026-12-04, and it leaks** (`LIMITATIONS.md` §4.2): from the husk alone one
->   attacker named the domain of 5 of 6 trees and gave back 137 of 180 sampled names exactly. Not
->   fixed; which channel carries it (name length, plain numbers, enciphered JSX text) is untested.
-> - 🔬 **Second attacker tier owed.** Only `--model sonnet` ran (the run stopped when the operator's
->   usage meter could not be read, at 25 of 60 calls). No paid key needed, 24 calls:
->   `python3 evals/attack_workspace.py attack --models opus --run evals/runs/20261204T163000Z-workspace-attack`.
->   Also unrun: the same attack on a tree written for it and never published, to rule out recall
->   of the public corpus.
+> - 🐞 **Measured 2026-12-04, and it leaks, on unseen code too** (`LIMITATIONS.md` §4.2): on two
+>   never-published trees Opus named the domain in 4 of 6 husk replies and gave back 131 of 180
+>   sampled names exactly (Sonnet 3 of 6, 104); on the corpus, 15 of 18 and 425 of 540. Not fixed.
+> - 🔬 **Which channel carries it is read off the replies, not ablated.** They point at plain
+>   numeric literals for the domain and name length for library names. Untested: the same attack
+>   with numbers masked, and with pseudonym lengths padded. No paid key needed
+>   (`evals/attack_workspace.py`); it needs a new arm and a newly written control tree, since
+>   `evals/fixtures/` stops being unseen once published.
 > - ⬜ **Owner: ratify or reverse the defaults** — external import paths and numeric literals stay
 >   in plain text; `--keep-external-names` is opt-in; the run makes its own key when `FPE_KEY` is
 >   unset; non-source files are left out rather than husked.
@@ -176,8 +176,8 @@ amendment A5 for the permutation denominator; gate calibration for copied commen
 another item.
 
 **Open, owner (2026-12-03):** ratify or reverse the workspace CLI's defaults — §0's 2026-12-03
-block. Blocks nothing. (The attack on its husks needed no paid calls and was run 2026-12-04, at one
-attacker tier: same block.)
+block. Blocks nothing. (The attack on its husks needed no paid calls and was run 2026-12-04, at two
+attacker tiers: same block.)
 
 Ratified decisions live in `DECISIONS.md` (append-only; cited by date + title):
 

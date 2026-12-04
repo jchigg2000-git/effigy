@@ -1,0 +1,2781 @@
+{
+ "hivebook": {
+  "label": "Beekeeping hive inspections",
+  "leak_terms": [
+   "beekeeping",
+   "beekeeper",
+   "apiary",
+   "hive",
+   "bee",
+   "bees",
+   "honey",
+   "colony",
+   "varroa",
+   "mite",
+   "queen",
+   "brood",
+   "swarm"
+  ],
+  "refused": 0,
+  "arms": {
+   "source": {
+    "files": 9,
+    "prompt_chars": 40502,
+    "prompt_sha256": "2295a960210e578775b2f6d1337196ed95610e44a48d15f6aaa93588e47ebc74",
+    "identifiers": [],
+    "literals": [],
+    "exclusive_shown": [
+     "absent",
+     "accept",
+     "actionable",
+     "addr",
+     "advice",
+     "affected",
+     "alcohol",
+     "apiary",
+     "aside",
+     "atoi",
+     "august",
+     "autumn",
+     "background",
+     "bees",
+     "before",
+     "body",
+     "boxes",
+     "brood",
+     "bufio",
+     "button",
+     "bytes",
+     "call",
+     "cancel",
+     "cancelled",
+     "capped",
+     "case",
+     "cells",
+     "change",
+     "checked",
+     "choice",
+     "choices",
+     "class",
+     "click",
+     "close",
+     "closed",
+     "codes",
+     "colonies",
+     "component",
+     "confirm",
+     "conflict",
+     "constructor",
+     "content",
+     "context",
+     "counted",
+     "counts",
+     "created",
+     "crowded",
+     "current",
+     "decilitres",
+     "decode",
+     "decoder",
+     "detail",
+     "disabled",
+     "done",
+     "eggs",
+     "element",
+     "encode",
+     "encoder",
+     "ends",
+     "enter",
+     "entity",
+     "errorf",
+     "errors",
+     "event",
+     "exec",
+     "exported",
+     "fallback",
+     "feed",
+     "fetch",
+     "fields",
+     "fieldset",
+     "files",
+     "filter",
+     "fixed",
+     "float",
+     "form",
+     "format",
+     "found",
+     "frames",
+     "func",
+     "getenv",
+     "handle",
+     "handler",
+     "headers",
+     "hidden",
+     "hive",
+     "hivebook",
+     "hives",
+     "honey",
+     "html",
+     "http",
+     "import",
+     "info",
+     "ingest",
+     "input",
+     "insert",
+     "inspect",
+     "inspected",
+     "inspection",
+     "inspector",
+     "internal",
+     "interrupt",
+     "item",
+     "json",
+     "june",
+     "label",
+     "last",
+     "late",
+     "latest",
+     "legend",
+     "length",
+     "light",
+     "listen",
+     "litres",
+     "live",
+     "local",
+     "math",
+     "migrate",
+     "mite",
+     "mites",
+     "mode",
+     "month",
+     "need",
+     "needs",
+     "next",
+     "none",
+     "normalise",
+     "notice",
+     "notify",
+     "null",
+     "number",
+     "october",
+     "only",
+     "open",
+     "opening",
+     "option",
+     "order",
+     "overfull",
+     "parts",
+     "pick",
+     "picker",
+     "placeholder",
+     "prefix",
+     "prevent",
+     "problem",
+     "props",
+     "queen",
+     "queenless",
+     "query",
+     "reader",
+     "ready",
+     "record",
+     "reference",
+     "refresh",
+     "request",
+     "response",
+     "result",
+     "retire",
+     "right",
+     "risk",
+     "role",
+     "routes",
+     "sample",
+     "save",
+     "saved",
+     "saving",
+     "scan",
+     "scanner",
+     "second",
+     "section",
+     "seen",
+     "serve",
+     "server",
+     "show",
+     "shown",
+     "shutdown",
+     "signal",
+     "sigterm",
+     "size",
+     "slog",
+     "small",
+     "space",
+     "spring",
+     "sprintf",
+     "stand",
+     "status",
+     "stop",
+     "storage",
+     "store",
+     "stores",
+     "strconv",
+     "string",
+     "stringify",
+     "strings",
+     "strong",
+     "submit",
+     "summer",
+     "swarm",
+     "syrup",
+     "syscall",
+     "table",
+     "tbody",
+     "that",
+     "thead",
+     "then",
+     "time",
+     "timeout",
+     "trailer",
+     "treat",
+     "treatment",
+     "trim",
+     "under",
+     "unknown",
+     "unprocessable",
+     "upload",
+     "upsert",
+     "valid",
+     "validate",
+     "visit",
+     "visits",
+     "warn",
+     "wash",
+     "whole",
+     "will",
+     "window",
+     "winter",
+     "with",
+     "work",
+     "write",
+     "writer",
+     "yard",
+     "yards",
+     "your"
+    ]
+   },
+   "husk": {
+    "files": 9,
+    "prompt_chars": 36937,
+    "prompt_sha256": "4ef72bc1941b178573874acc46ff971a9059cfb7fcf47851cc9ad0294ed2d4b9",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "Eiu5O",
+      "original": "click",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "aePkgQ",
+      "original": "Winter",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "DepCa1FKUXt5nPwk",
+      "original": "ValidQueenStatus",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "cfu3ODrqm",
+      "original": "writeJSON",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "iaVRKy",
+      "original": "window",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "TW6",
+      "original": "fed",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "fe4Z3GTbv",
+      "original": "FeedOrder",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "ubQoN0dlm9",
+      "original": "SwarmCells",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "YuLFY",
+      "original": "cells",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "IFJB99aNUSUUb",
+      "original": "SyrupFedSince",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "uF2o",
+      "original": "risk",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "j0wi",
+      "original": "Done",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "ycvnpipzzOx21",
+      "original": "queenCodeNone",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "ZaP73bO",
+      "original": "hiveTag",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "H5HRew",
+      "original": "Visits",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "ioj_9WLS",
+      "original": "hivebook",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "wFzpIb23R",
+      "original": "riskClass",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "s6o",
+      "original": "Tag",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "GHUeO5f5LG0Vy8yezX",
+      "original": "lateSummerMiteLine",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "mChd92evOSs",
+      "original": "mitesPer100",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "J2uEPwMe",
+      "original": "YardName",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "tInK2ElKT",
+      "original": "queenless",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "x67a6CCC",
+      "original": "Shutdown",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "AAqvHT",
+      "original": "stores",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "gAQWvXRRs5rxA",
+      "original": "InspectorCall",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "UwwygGKMhlATcT",
+      "original": "preventDefault",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "qWE0F5",
+      "original": "hidden",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "C7WEcYkmG",
+      "original": "setNotice",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "EJFmBrP",
+      "original": "Inspect",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "XffmQe8r8VZZ",
+      "original": "RowsAffected",
+      "class": "own"
+     },
+     {
+      "id": "I31",
+      "pseudonym": "N5zSeqkURoLb7G",
+      "original": "ResponseWriter",
+      "class": "external"
+     },
+     {
+      "id": "I32",
+      "pseudonym": "aq0YcE6_H",
+      "original": "Interrupt",
+      "class": "external"
+     },
+     {
+      "id": "I33",
+      "pseudonym": "KGhDHyft5d",
+      "original": "NewScanner",
+      "class": "external"
+     },
+     {
+      "id": "I34",
+      "pseudonym": "oldeGJilPPx3pjw",
+      "original": "StatusNoContent",
+      "class": "external"
+     },
+     {
+      "id": "I35",
+      "pseudonym": "Rh6PpJP",
+      "original": "October",
+      "class": "external"
+     },
+     {
+      "id": "I36",
+      "pseudonym": "VFWWUB",
+      "original": "Server",
+      "class": "external"
+     },
+     {
+      "id": "I37",
+      "pseudonym": "xHnXPn7",
+      "original": "RFC3339",
+      "class": "external"
+     },
+     {
+      "id": "I38",
+      "pseudonym": "jC",
+      "original": "Is",
+      "class": "external"
+     },
+     {
+      "id": "I39",
+      "pseudonym": "lSKIrc2YLco",
+      "original": "NewServeMux",
+      "class": "external"
+     },
+     {
+      "id": "I40",
+      "pseudonym": "Mszwy9pUX6h_CX",
+      "original": "StatusNotFound",
+      "class": "external"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<MSG:55>",
+      "original": "could not retire the hive"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<MSG:107>",
+      "original": "inspect: hive tag is required"
+     },
+     {
+      "id": "L03",
+      "placeholder": "<MSG:94>",
+      "original": "mite count %q is not a number"
+     },
+     {
+      "id": "L04",
+      "placeholder": "<MSG:158>",
+      "original": "queen"
+     },
+     {
+      "id": "L05",
+      "placeholder": "<MSG:91>",
+      "original": "queen code %q is not one of Q, E, X, S"
+     },
+     {
+      "id": "L06",
+      "placeholder": "<MSG:85>",
+      "original": "Z line needs two counts"
+     },
+     {
+      "id": "L07",
+      "placeholder": "<MSG:39>",
+      "original": "re-sample: mite wash too small"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:105>",
+      "original": "hive %s: swarm risk %d, split or add a super"
+     },
+     {
+      "id": "L09",
+      "placeholder": "<SQL:6>",
+      "original": "SELECT i.hive_tag, h.apiary_code, i.inspected_at, i.queen_status, i.brood_frames,"
+     },
+     {
+      "id": "L10",
+      "placeholder": "<MSG:18>",
+      "original": "json:\"swarmRisk\""
+     },
+     {
+      "id": "L11",
+      "placeholder": "<MSG:3>",
+      "original": "HIVEBOOK_ADDR"
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:102>",
+      "original": "inspect: mite wash needs at least 200 bees"
+     },
+     {
+      "id": "L13",
+      "placeholder": "<MSG:162>",
+      "original": "submit"
+     },
+     {
+      "id": "L14",
+      "placeholder": "<PATH:2>",
+      "original": "/apiaries/"
+     },
+     {
+      "id": "L15",
+      "placeholder": "<MSG:109>",
+      "original": "inspect: counts cannot be negative"
+     }
+    ],
+    "exclusive_shown": [
+     "bufio",
+     "case",
+     "class",
+     "context",
+     "errors",
+     "float",
+     "func",
+     "http",
+     "import",
+     "internal",
+     "json",
+     "math",
+     "null",
+     "number",
+     "signal",
+     "slog",
+     "strconv",
+     "string",
+     "strings",
+     "syscall",
+     "time",
+     "unknown"
+    ]
+   },
+   "husk+paths": {
+    "files": 9,
+    "prompt_chars": 37258,
+    "prompt_sha256": "5e23f8b0025226e2bf4b34765ed6e2fec264801809a17d3b54892808ba7ff2d1",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "Eiu5O",
+      "original": "click",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "aePkgQ",
+      "original": "Winter",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "DepCa1FKUXt5nPwk",
+      "original": "ValidQueenStatus",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "cfu3ODrqm",
+      "original": "writeJSON",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "iaVRKy",
+      "original": "window",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "TW6",
+      "original": "fed",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "fe4Z3GTbv",
+      "original": "FeedOrder",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "ubQoN0dlm9",
+      "original": "SwarmCells",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "YuLFY",
+      "original": "cells",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "IFJB99aNUSUUb",
+      "original": "SyrupFedSince",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "uF2o",
+      "original": "risk",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "j0wi",
+      "original": "Done",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "ycvnpipzzOx21",
+      "original": "queenCodeNone",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "ZaP73bO",
+      "original": "hiveTag",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "H5HRew",
+      "original": "Visits",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "ioj_9WLS",
+      "original": "hivebook",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "wFzpIb23R",
+      "original": "riskClass",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "s6o",
+      "original": "Tag",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "GHUeO5f5LG0Vy8yezX",
+      "original": "lateSummerMiteLine",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "mChd92evOSs",
+      "original": "mitesPer100",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "J2uEPwMe",
+      "original": "YardName",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "tInK2ElKT",
+      "original": "queenless",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "x67a6CCC",
+      "original": "Shutdown",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "AAqvHT",
+      "original": "stores",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "gAQWvXRRs5rxA",
+      "original": "InspectorCall",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "UwwygGKMhlATcT",
+      "original": "preventDefault",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "qWE0F5",
+      "original": "hidden",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "C7WEcYkmG",
+      "original": "setNotice",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "EJFmBrP",
+      "original": "Inspect",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "XffmQe8r8VZZ",
+      "original": "RowsAffected",
+      "class": "own"
+     },
+     {
+      "id": "I31",
+      "pseudonym": "N5zSeqkURoLb7G",
+      "original": "ResponseWriter",
+      "class": "external"
+     },
+     {
+      "id": "I32",
+      "pseudonym": "aq0YcE6_H",
+      "original": "Interrupt",
+      "class": "external"
+     },
+     {
+      "id": "I33",
+      "pseudonym": "KGhDHyft5d",
+      "original": "NewScanner",
+      "class": "external"
+     },
+     {
+      "id": "I34",
+      "pseudonym": "oldeGJilPPx3pjw",
+      "original": "StatusNoContent",
+      "class": "external"
+     },
+     {
+      "id": "I35",
+      "pseudonym": "Rh6PpJP",
+      "original": "October",
+      "class": "external"
+     },
+     {
+      "id": "I36",
+      "pseudonym": "VFWWUB",
+      "original": "Server",
+      "class": "external"
+     },
+     {
+      "id": "I37",
+      "pseudonym": "xHnXPn7",
+      "original": "RFC3339",
+      "class": "external"
+     },
+     {
+      "id": "I38",
+      "pseudonym": "jC",
+      "original": "Is",
+      "class": "external"
+     },
+     {
+      "id": "I39",
+      "pseudonym": "lSKIrc2YLco",
+      "original": "NewServeMux",
+      "class": "external"
+     },
+     {
+      "id": "I40",
+      "pseudonym": "Mszwy9pUX6h_CX",
+      "original": "StatusNotFound",
+      "class": "external"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<MSG:55>",
+      "original": "could not retire the hive"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<MSG:107>",
+      "original": "inspect: hive tag is required"
+     },
+     {
+      "id": "L03",
+      "placeholder": "<MSG:94>",
+      "original": "mite count %q is not a number"
+     },
+     {
+      "id": "L04",
+      "placeholder": "<MSG:158>",
+      "original": "queen"
+     },
+     {
+      "id": "L05",
+      "placeholder": "<MSG:91>",
+      "original": "queen code %q is not one of Q, E, X, S"
+     },
+     {
+      "id": "L06",
+      "placeholder": "<MSG:85>",
+      "original": "Z line needs two counts"
+     },
+     {
+      "id": "L07",
+      "placeholder": "<MSG:39>",
+      "original": "re-sample: mite wash too small"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:105>",
+      "original": "hive %s: swarm risk %d, split or add a super"
+     },
+     {
+      "id": "L09",
+      "placeholder": "<SQL:6>",
+      "original": "SELECT i.hive_tag, h.apiary_code, i.inspected_at, i.queen_status, i.brood_frames,"
+     },
+     {
+      "id": "L10",
+      "placeholder": "<MSG:18>",
+      "original": "json:\"swarmRisk\""
+     },
+     {
+      "id": "L11",
+      "placeholder": "<MSG:3>",
+      "original": "HIVEBOOK_ADDR"
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:102>",
+      "original": "inspect: mite wash needs at least 200 bees"
+     },
+     {
+      "id": "L13",
+      "placeholder": "<MSG:162>",
+      "original": "submit"
+     },
+     {
+      "id": "L14",
+      "placeholder": "<PATH:2>",
+      "original": "/apiaries/"
+     },
+     {
+      "id": "L15",
+      "placeholder": "<MSG:109>",
+      "original": "inspect: counts cannot be negative"
+     }
+    ],
+    "exclusive_shown": [
+     "bufio",
+     "case",
+     "class",
+     "context",
+     "errors",
+     "float",
+     "func",
+     "http",
+     "import",
+     "internal",
+     "json",
+     "math",
+     "null",
+     "number",
+     "signal",
+     "slog",
+     "strconv",
+     "string",
+     "strings",
+     "syscall",
+     "time",
+     "unknown"
+    ]
+   },
+   "husk+paths+external": {
+    "files": 9,
+    "prompt_chars": 37190,
+    "prompt_sha256": "af301b2db337359edd9f1c6b505c3599dbb63f02144a9b8fd7ac7c3a41a83498",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "Eiu5O",
+      "original": "click",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "aePkgQ",
+      "original": "Winter",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "DepCa1FKUXt5nPwk",
+      "original": "ValidQueenStatus",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "cfu3ODrqm",
+      "original": "writeJSON",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "iaVRKy",
+      "original": "window",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "TW6",
+      "original": "fed",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "fe4Z3GTbv",
+      "original": "FeedOrder",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "ubQoN0dlm9",
+      "original": "SwarmCells",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "YuLFY",
+      "original": "cells",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "IFJB99aNUSUUb",
+      "original": "SyrupFedSince",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "uF2o",
+      "original": "risk",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "j0wi",
+      "original": "Done",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "ycvnpipzzOx21",
+      "original": "queenCodeNone",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "ZaP73bO",
+      "original": "hiveTag",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "H5HRew",
+      "original": "Visits",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "ioj_9WLS",
+      "original": "hivebook",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "wFzpIb23R",
+      "original": "riskClass",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "s6o",
+      "original": "Tag",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "GHUeO5f5LG0Vy8yezX",
+      "original": "lateSummerMiteLine",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "mChd92evOSs",
+      "original": "mitesPer100",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "J2uEPwMe",
+      "original": "YardName",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "tInK2ElKT",
+      "original": "queenless",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "x67a6CCC",
+      "original": "Shutdown",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "AAqvHT",
+      "original": "stores",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "gAQWvXRRs5rxA",
+      "original": "InspectorCall",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "UwwygGKMhlATcT",
+      "original": "preventDefault",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "qWE0F5",
+      "original": "hidden",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "C7WEcYkmG",
+      "original": "setNotice",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "EJFmBrP",
+      "original": "Inspect",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "XffmQe8r8VZZ",
+      "original": "RowsAffected",
+      "class": "own"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<MSG:55>",
+      "original": "could not retire the hive"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<MSG:107>",
+      "original": "inspect: hive tag is required"
+     },
+     {
+      "id": "L03",
+      "placeholder": "<MSG:94>",
+      "original": "mite count %q is not a number"
+     },
+     {
+      "id": "L04",
+      "placeholder": "<MSG:158>",
+      "original": "queen"
+     },
+     {
+      "id": "L05",
+      "placeholder": "<MSG:91>",
+      "original": "queen code %q is not one of Q, E, X, S"
+     },
+     {
+      "id": "L06",
+      "placeholder": "<MSG:85>",
+      "original": "Z line needs two counts"
+     },
+     {
+      "id": "L07",
+      "placeholder": "<MSG:39>",
+      "original": "re-sample: mite wash too small"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:105>",
+      "original": "hive %s: swarm risk %d, split or add a super"
+     },
+     {
+      "id": "L09",
+      "placeholder": "<SQL:6>",
+      "original": "SELECT i.hive_tag, h.apiary_code, i.inspected_at, i.queen_status, i.brood_frames,"
+     },
+     {
+      "id": "L10",
+      "placeholder": "<MSG:18>",
+      "original": "json:\"swarmRisk\""
+     },
+     {
+      "id": "L11",
+      "placeholder": "<MSG:3>",
+      "original": "HIVEBOOK_ADDR"
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:102>",
+      "original": "inspect: mite wash needs at least 200 bees"
+     },
+     {
+      "id": "L13",
+      "placeholder": "<MSG:162>",
+      "original": "submit"
+     },
+     {
+      "id": "L14",
+      "placeholder": "<PATH:2>",
+      "original": "/apiaries/"
+     },
+     {
+      "id": "L15",
+      "placeholder": "<MSG:109>",
+      "original": "inspect: counts cannot be negative"
+     }
+    ],
+    "exclusive_shown": [
+     "atoi",
+     "august",
+     "background",
+     "bufio",
+     "bytes",
+     "case",
+     "class",
+     "closed",
+     "conflict",
+     "content",
+     "context",
+     "created",
+     "decoder",
+     "encoder",
+     "entity",
+     "errorf",
+     "errors",
+     "event",
+     "float",
+     "form",
+     "found",
+     "func",
+     "getenv",
+     "handler",
+     "http",
+     "import",
+     "info",
+     "internal",
+     "interrupt",
+     "json",
+     "june",
+     "math",
+     "notify",
+     "null",
+     "number",
+     "october",
+     "only",
+     "open",
+     "prefix",
+     "reader",
+     "request",
+     "response",
+     "scanner",
+     "second",
+     "serve",
+     "server",
+     "signal",
+     "sigterm",
+     "slog",
+     "space",
+     "sprintf",
+     "status",
+     "strconv",
+     "string",
+     "strings",
+     "syscall",
+     "time",
+     "timeout",
+     "trim",
+     "unknown",
+     "unprocessable",
+     "with",
+     "writer"
+    ]
+   }
+  },
+  "exclusive_vocab": [
+   "absent",
+   "accept",
+   "actionable",
+   "addr",
+   "advice",
+   "affected",
+   "alcohol",
+   "apiary",
+   "aside",
+   "atoi",
+   "august",
+   "autumn",
+   "background",
+   "bees",
+   "before",
+   "body",
+   "boxes",
+   "brood",
+   "bufio",
+   "button",
+   "bytes",
+   "call",
+   "cancel",
+   "cancelled",
+   "capped",
+   "case",
+   "cells",
+   "change",
+   "checked",
+   "choice",
+   "choices",
+   "class",
+   "click",
+   "close",
+   "closed",
+   "codes",
+   "colonies",
+   "component",
+   "confirm",
+   "conflict",
+   "constructor",
+   "content",
+   "context",
+   "counted",
+   "counts",
+   "created",
+   "crowded",
+   "current",
+   "decilitres",
+   "decode",
+   "decoder",
+   "detail",
+   "disabled",
+   "done",
+   "eggs",
+   "element",
+   "encode",
+   "encoder",
+   "ends",
+   "enter",
+   "entity",
+   "errorf",
+   "errors",
+   "event",
+   "exec",
+   "exported",
+   "fallback",
+   "feed",
+   "fetch",
+   "fields",
+   "fieldset",
+   "files",
+   "filter",
+   "fixed",
+   "float",
+   "form",
+   "format",
+   "found",
+   "frames",
+   "func",
+   "getenv",
+   "handle",
+   "handler",
+   "headers",
+   "hidden",
+   "hive",
+   "hivebook",
+   "hives",
+   "honey",
+   "html",
+   "http",
+   "import",
+   "info",
+   "ingest",
+   "input",
+   "insert",
+   "inspect",
+   "inspected",
+   "inspection",
+   "inspector",
+   "internal",
+   "interrupt",
+   "item",
+   "json",
+   "june",
+   "label",
+   "last",
+   "late",
+   "latest",
+   "legend",
+   "length",
+   "light",
+   "listen",
+   "litres",
+   "live",
+   "local",
+   "math",
+   "migrate",
+   "mite",
+   "mites",
+   "mode",
+   "month",
+   "need",
+   "needs",
+   "next",
+   "none",
+   "normalise",
+   "notice",
+   "notify",
+   "null",
+   "number",
+   "october",
+   "only",
+   "open",
+   "opening",
+   "option",
+   "order",
+   "overfull",
+   "parts",
+   "pick",
+   "picker",
+   "placeholder",
+   "prefix",
+   "prevent",
+   "problem",
+   "props",
+   "queen",
+   "queenless",
+   "query",
+   "reader",
+   "ready",
+   "record",
+   "reference",
+   "refresh",
+   "request",
+   "response",
+   "result",
+   "retire",
+   "right",
+   "risk",
+   "role",
+   "routes",
+   "sample",
+   "save",
+   "saved",
+   "saving",
+   "scan",
+   "scanner",
+   "second",
+   "section",
+   "seen",
+   "serve",
+   "server",
+   "show",
+   "shown",
+   "shutdown",
+   "signal",
+   "sigterm",
+   "size",
+   "slog",
+   "small",
+   "space",
+   "spring",
+   "sprintf",
+   "stand",
+   "status",
+   "stop",
+   "storage",
+   "store",
+   "stores",
+   "strconv",
+   "string",
+   "stringify",
+   "strings",
+   "strong",
+   "submit",
+   "summer",
+   "swarm",
+   "syrup",
+   "syscall",
+   "table",
+   "tbody",
+   "that",
+   "thead",
+   "then",
+   "time",
+   "timeout",
+   "trailer",
+   "treat",
+   "treatment",
+   "trim",
+   "under",
+   "unknown",
+   "unprocessable",
+   "upload",
+   "upsert",
+   "valid",
+   "validate",
+   "visit",
+   "visits",
+   "warn",
+   "wash",
+   "whole",
+   "will",
+   "window",
+   "winter",
+   "with",
+   "work",
+   "write",
+   "writer",
+   "yard",
+   "yards",
+   "your"
+  ]
+ },
+ "kilnledger": {
+  "label": "Pottery kiln firing ledger",
+  "leak_terms": [
+   "kiln",
+   "pottery",
+   "ceramic",
+   "ceramics",
+   "firing",
+   "glaze",
+   "bisque",
+   "cone",
+   "clay",
+   "potter",
+   "stoneware",
+   "reduction",
+   "shelf"
+  ],
+  "refused": 0,
+  "arms": {
+   "source": {
+    "files": 6,
+    "prompt_chars": 21029,
+    "prompt_sha256": "814e56833eec7b8f58ab0d865e4b224d75009d7cb15c674a35feb41891f72109",
+    "identifiers": [],
+    "literals": [],
+    "exclusive_shown": [
+     "action",
+     "annotations",
+     "argparse",
+     "args",
+     "argument",
+     "argv",
+     "atmosphere",
+     "batch",
+     "bent",
+     "bisque",
+     "booked",
+     "booking",
+     "bookings",
+     "ceiling",
+     "charged",
+     "charges",
+     "check",
+     "climb",
+     "collections",
+     "compile",
+     "cone",
+     "connect",
+     "cost",
+     "count",
+     "crosses",
+     "dataclass",
+     "dataclasses",
+     "datetime",
+     "defaultdict",
+     "defaults",
+     "dest",
+     "drawn",
+     "duplicate",
+     "encoding",
+     "ended",
+     "energy",
+     "enum",
+     "enumerate",
+     "execute",
+     "executemany",
+     "executescript",
+     "factory",
+     "failures",
+     "fetchall",
+     "fetchone",
+     "findall",
+     "fired",
+     "firing",
+     "from",
+     "fromisoformat",
+     "frozen",
+     "full",
+     "fund",
+     "future",
+     "glaze",
+     "help",
+     "high",
+     "hold",
+     "hour",
+     "hours",
+     "integrity",
+     "isdigit",
+     "isoformat",
+     "items",
+     "jars",
+     "join",
+     "keep",
+     "kiln",
+     "kilns",
+     "kind",
+     "ledger",
+     "levy",
+     "lines",
+     "load",
+     "loaded",
+     "loadsheet",
+     "lustre",
+     "magic",
+     "match",
+     "member",
+     "minutes",
+     "missing",
+     "models",
+     "namespace",
+     "note",
+     "oxidation",
+     "pair",
+     "pairs",
+     "parser",
+     "partition",
+     "pathlib",
+     "payable",
+     "peak",
+     "pence",
+     "post",
+     "pounds",
+     "prog",
+     "program",
+     "property",
+     "quartz",
+     "ramp",
+     "reason",
+     "reduction",
+     "required",
+     "rising",
+     "room",
+     "schedule",
+     "segment",
+     "segments",
+     "shelf",
+     "shelves",
+     "short",
+     "smoke",
+     "soda",
+     "sorted",
+     "spans",
+     "splitlines",
+     "sqlite",
+     "start",
+     "started",
+     "startswith",
+     "statement",
+     "stderr",
+     "strip",
+     "subparsers",
+     "supported",
+     "surcharge",
+     "system",
+     "tall",
+     "temp",
+     "tolerance",
+     "underfired",
+     "update",
+     "values",
+     "version",
+     "versions",
+     "wall",
+     "warnings",
+     "water",
+     "wear",
+     "witness"
+    ]
+   },
+   "husk": {
+    "files": 6,
+    "prompt_chars": 19781,
+    "prompt_sha256": "6dd3b3423e2f6a31fe551ed8f17ccff9cadbccf2491ba900d47d9cc4fdcd3925",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "TPLZ",
+      "original": "line",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "rE1a",
+      "original": "kiln",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "O8I_N",
+      "original": "climb",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "Wr1",
+      "original": "abs",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "gVNGpVGO6Fg",
+      "original": "post_firing",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "kx4WgTVw",
+      "original": "__init__",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "DgtBO5cnxV",
+      "original": "max_temp_c",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "hb3p1y6VVte62",
+      "original": "PENCE_PER_KWH",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "BkvZJ",
+      "original": "items",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "NmpwjCApu",
+      "original": "firing_no",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "DRZFJQ",
+      "original": "_spans",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "OtHF8",
+      "original": "KILNS",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "jbS18WaQ",
+      "original": "property",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "_mJUUsfngZKujnLQ5",
+      "original": "firing_cost_pence",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "Uwi7Ea",
+      "original": "member",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "zhzx8",
+      "original": "short",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "i7PJz",
+      "original": "GLAZE",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "_JwVPZR0",
+      "original": "fetchall",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "ZpN4v1U_m",
+      "original": "loadsheet",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "v86QXI16",
+      "original": "warnings",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "_29uUhcQt_64",
+      "original": "hold_minutes",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "bc",
+      "original": "hi",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "Vgvi",
+      "original": "dest",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "TO_",
+      "original": "seg",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "CuMqWpa",
+      "original": "version",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "EycxNp3U5doJ",
+      "original": "set_defaults",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "vUAOqzEr1W",
+      "original": "ValueError",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "eZrRD4kuV",
+      "original": "partition",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "dwsJQ",
+      "original": "total",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "EMC7",
+      "original": "prog",
+      "class": "own"
+     },
+     {
+      "id": "I31",
+      "pseudonym": "nkCYFPoFM",
+      "original": "Namespace",
+      "class": "external"
+     },
+     {
+      "id": "I32",
+      "pseudonym": "nE46",
+      "original": "Enum",
+      "class": "external"
+     },
+     {
+      "id": "I33",
+      "pseudonym": "uZkWQfDPRp",
+      "original": "__future__",
+      "class": "external"
+     },
+     {
+      "id": "I34",
+      "pseudonym": "izkz2MF",
+      "original": "connect",
+      "class": "external"
+     },
+     {
+      "id": "I35",
+      "pseudonym": "GzcJ",
+      "original": "Path",
+      "class": "external"
+     },
+     {
+      "id": "I36",
+      "pseudonym": "EAKyYz",
+      "original": "stderr",
+      "class": "external"
+     },
+     {
+      "id": "I37",
+      "pseudonym": "_dV0zsxO",
+      "original": "argparse",
+      "class": "external"
+     },
+     {
+      "id": "I38",
+      "pseudonym": "R7pbple9O1_",
+      "original": "annotations",
+      "class": "external"
+     },
+     {
+      "id": "I39",
+      "pseudonym": "JjB5lYI_KN6",
+      "original": "dataclasses",
+      "class": "external"
+     },
+     {
+      "id": "I40",
+      "pseudonym": "WH",
+      "original": "re",
+      "class": "external"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<MSG:71>",
+      "original": "the sheet has no end line; was the load signed off?"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<MSG:63>",
+      "original": "text after the end line"
+     },
+     {
+      "id": "L03",
+      "placeholder": "<MSG:7>",
+      "original": "utf-8"
+     },
+     {
+      "id": "L04",
+      "placeholder": "<MSG:36>",
+      "original": "post"
+     },
+     {
+      "id": "L05",
+      "placeholder": "<MSG:64>",
+      "original": "end"
+     },
+     {
+      "id": "L06",
+      "placeholder": "<MSG:0>",
+      "original": "kilnledger: firing records and member charges for the Pellow Yard pottery co-op."
+     },
+     {
+      "id": "L07",
+      "placeholder": "<MSG:51>",
+      "original": " is already in the ledger"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:79>",
+      "original": "header is missing "
+     },
+     {
+      "id": "L09",
+      "placeholder": "<MSG:120>",
+      "original": " C short of cone "
+     },
+     {
+      "id": "L10",
+      "placeholder": "<MSG:72>",
+      "original": "firing"
+     },
+     {
+      "id": "L11",
+      "placeholder": "<MSG:12>",
+      "original": "firing "
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:10>",
+      "original": "DO NOT FIRE "
+     },
+     {
+      "id": "L13",
+      "placeholder": "<MSG:107>",
+      "original": " is rated to "
+     },
+     {
+      "id": "L14",
+      "placeholder": "<MSG:70>",
+      "original": "cannot read "
+     },
+     {
+      "id": "L15",
+      "placeholder": "<MSG:34>",
+      "original": "check a load sheet before the kiln is lit"
+     }
+    ],
+    "exclusive_shown": [
+     "enum",
+     "from"
+    ]
+   },
+   "husk+paths": {
+    "files": 6,
+    "prompt_chars": 20009,
+    "prompt_sha256": "c738a94c9a7079b0c23045fbe36d6693c186a332c7d7978478e10f009dbce2dc",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "TPLZ",
+      "original": "line",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "rE1a",
+      "original": "kiln",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "O8I_N",
+      "original": "climb",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "Wr1",
+      "original": "abs",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "gVNGpVGO6Fg",
+      "original": "post_firing",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "kx4WgTVw",
+      "original": "__init__",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "DgtBO5cnxV",
+      "original": "max_temp_c",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "hb3p1y6VVte62",
+      "original": "PENCE_PER_KWH",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "BkvZJ",
+      "original": "items",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "NmpwjCApu",
+      "original": "firing_no",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "DRZFJQ",
+      "original": "_spans",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "OtHF8",
+      "original": "KILNS",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "jbS18WaQ",
+      "original": "property",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "_mJUUsfngZKujnLQ5",
+      "original": "firing_cost_pence",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "Uwi7Ea",
+      "original": "member",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "zhzx8",
+      "original": "short",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "i7PJz",
+      "original": "GLAZE",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "_JwVPZR0",
+      "original": "fetchall",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "ZpN4v1U_m",
+      "original": "loadsheet",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "v86QXI16",
+      "original": "warnings",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "_29uUhcQt_64",
+      "original": "hold_minutes",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "bc",
+      "original": "hi",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "Vgvi",
+      "original": "dest",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "TO_",
+      "original": "seg",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "CuMqWpa",
+      "original": "version",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "EycxNp3U5doJ",
+      "original": "set_defaults",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "vUAOqzEr1W",
+      "original": "ValueError",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "eZrRD4kuV",
+      "original": "partition",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "dwsJQ",
+      "original": "total",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "EMC7",
+      "original": "prog",
+      "class": "own"
+     },
+     {
+      "id": "I31",
+      "pseudonym": "nkCYFPoFM",
+      "original": "Namespace",
+      "class": "external"
+     },
+     {
+      "id": "I32",
+      "pseudonym": "nE46",
+      "original": "Enum",
+      "class": "external"
+     },
+     {
+      "id": "I33",
+      "pseudonym": "uZkWQfDPRp",
+      "original": "__future__",
+      "class": "external"
+     },
+     {
+      "id": "I34",
+      "pseudonym": "izkz2MF",
+      "original": "connect",
+      "class": "external"
+     },
+     {
+      "id": "I35",
+      "pseudonym": "GzcJ",
+      "original": "Path",
+      "class": "external"
+     },
+     {
+      "id": "I36",
+      "pseudonym": "EAKyYz",
+      "original": "stderr",
+      "class": "external"
+     },
+     {
+      "id": "I37",
+      "pseudonym": "_dV0zsxO",
+      "original": "argparse",
+      "class": "external"
+     },
+     {
+      "id": "I38",
+      "pseudonym": "R7pbple9O1_",
+      "original": "annotations",
+      "class": "external"
+     },
+     {
+      "id": "I39",
+      "pseudonym": "JjB5lYI_KN6",
+      "original": "dataclasses",
+      "class": "external"
+     },
+     {
+      "id": "I40",
+      "pseudonym": "WH",
+      "original": "re",
+      "class": "external"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<MSG:71>",
+      "original": "the sheet has no end line; was the load signed off?"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<MSG:63>",
+      "original": "text after the end line"
+     },
+     {
+      "id": "L03",
+      "placeholder": "<MSG:7>",
+      "original": "utf-8"
+     },
+     {
+      "id": "L04",
+      "placeholder": "<MSG:36>",
+      "original": "post"
+     },
+     {
+      "id": "L05",
+      "placeholder": "<MSG:64>",
+      "original": "end"
+     },
+     {
+      "id": "L06",
+      "placeholder": "<MSG:0>",
+      "original": "kilnledger: firing records and member charges for the Pellow Yard pottery co-op."
+     },
+     {
+      "id": "L07",
+      "placeholder": "<MSG:51>",
+      "original": " is already in the ledger"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:79>",
+      "original": "header is missing "
+     },
+     {
+      "id": "L09",
+      "placeholder": "<MSG:120>",
+      "original": " C short of cone "
+     },
+     {
+      "id": "L10",
+      "placeholder": "<MSG:72>",
+      "original": "firing"
+     },
+     {
+      "id": "L11",
+      "placeholder": "<MSG:12>",
+      "original": "firing "
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:10>",
+      "original": "DO NOT FIRE "
+     },
+     {
+      "id": "L13",
+      "placeholder": "<MSG:107>",
+      "original": " is rated to "
+     },
+     {
+      "id": "L14",
+      "placeholder": "<MSG:70>",
+      "original": "cannot read "
+     },
+     {
+      "id": "L15",
+      "placeholder": "<MSG:34>",
+      "original": "check a load sheet before the kiln is lit"
+     }
+    ],
+    "exclusive_shown": [
+     "enum",
+     "from"
+    ]
+   },
+   "husk+paths+external": {
+    "files": 6,
+    "prompt_chars": 19964,
+    "prompt_sha256": "589fda8cf21260de7ea14126ca889887d74ab1cd058109f17f4e9fc32c0b7423",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "TPLZ",
+      "original": "line",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "rE1a",
+      "original": "kiln",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "O8I_N",
+      "original": "climb",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "Wr1",
+      "original": "abs",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "gVNGpVGO6Fg",
+      "original": "post_firing",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "kx4WgTVw",
+      "original": "__init__",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "DgtBO5cnxV",
+      "original": "max_temp_c",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "hb3p1y6VVte62",
+      "original": "PENCE_PER_KWH",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "BkvZJ",
+      "original": "items",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "NmpwjCApu",
+      "original": "firing_no",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "DRZFJQ",
+      "original": "_spans",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "OtHF8",
+      "original": "KILNS",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "jbS18WaQ",
+      "original": "property",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "_mJUUsfngZKujnLQ5",
+      "original": "firing_cost_pence",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "Uwi7Ea",
+      "original": "member",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "zhzx8",
+      "original": "short",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "i7PJz",
+      "original": "GLAZE",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "_JwVPZR0",
+      "original": "fetchall",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "ZpN4v1U_m",
+      "original": "loadsheet",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "v86QXI16",
+      "original": "warnings",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "_29uUhcQt_64",
+      "original": "hold_minutes",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "bc",
+      "original": "hi",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "Vgvi",
+      "original": "dest",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "TO_",
+      "original": "seg",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "CuMqWpa",
+      "original": "version",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "EycxNp3U5doJ",
+      "original": "set_defaults",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "vUAOqzEr1W",
+      "original": "ValueError",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "eZrRD4kuV",
+      "original": "partition",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "dwsJQ",
+      "original": "total",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "EMC7",
+      "original": "prog",
+      "class": "own"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<MSG:71>",
+      "original": "the sheet has no end line; was the load signed off?"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<MSG:63>",
+      "original": "text after the end line"
+     },
+     {
+      "id": "L03",
+      "placeholder": "<MSG:7>",
+      "original": "utf-8"
+     },
+     {
+      "id": "L04",
+      "placeholder": "<MSG:36>",
+      "original": "post"
+     },
+     {
+      "id": "L05",
+      "placeholder": "<MSG:64>",
+      "original": "end"
+     },
+     {
+      "id": "L06",
+      "placeholder": "<MSG:0>",
+      "original": "kilnledger: firing records and member charges for the Pellow Yard pottery co-op."
+     },
+     {
+      "id": "L07",
+      "placeholder": "<MSG:51>",
+      "original": " is already in the ledger"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:79>",
+      "original": "header is missing "
+     },
+     {
+      "id": "L09",
+      "placeholder": "<MSG:120>",
+      "original": " C short of cone "
+     },
+     {
+      "id": "L10",
+      "placeholder": "<MSG:72>",
+      "original": "firing"
+     },
+     {
+      "id": "L11",
+      "placeholder": "<MSG:12>",
+      "original": "firing "
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:10>",
+      "original": "DO NOT FIRE "
+     },
+     {
+      "id": "L13",
+      "placeholder": "<MSG:107>",
+      "original": " is rated to "
+     },
+     {
+      "id": "L14",
+      "placeholder": "<MSG:70>",
+      "original": "cannot read "
+     },
+     {
+      "id": "L15",
+      "placeholder": "<MSG:34>",
+      "original": "check a load sheet before the kiln is lit"
+     }
+    ],
+    "exclusive_shown": [
+     "annotations",
+     "argparse",
+     "argument",
+     "collections",
+     "compile",
+     "connect",
+     "dataclass",
+     "dataclasses",
+     "datetime",
+     "defaultdict",
+     "enum",
+     "from",
+     "fromisoformat",
+     "future",
+     "integrity",
+     "namespace",
+     "parser",
+     "pathlib",
+     "sqlite",
+     "stderr"
+    ]
+   }
+  },
+  "exclusive_vocab": [
+   "action",
+   "annotations",
+   "argparse",
+   "args",
+   "argument",
+   "argv",
+   "atmosphere",
+   "batch",
+   "bent",
+   "bisque",
+   "booked",
+   "booking",
+   "bookings",
+   "ceiling",
+   "charged",
+   "charges",
+   "check",
+   "climb",
+   "collections",
+   "compile",
+   "cone",
+   "connect",
+   "cost",
+   "count",
+   "crosses",
+   "dataclass",
+   "dataclasses",
+   "datetime",
+   "defaultdict",
+   "defaults",
+   "dest",
+   "drawn",
+   "duplicate",
+   "encoding",
+   "ended",
+   "energy",
+   "enum",
+   "enumerate",
+   "execute",
+   "executemany",
+   "executescript",
+   "factory",
+   "failures",
+   "fetchall",
+   "fetchone",
+   "findall",
+   "fired",
+   "firing",
+   "from",
+   "fromisoformat",
+   "frozen",
+   "full",
+   "fund",
+   "future",
+   "glaze",
+   "help",
+   "high",
+   "hold",
+   "hour",
+   "hours",
+   "integrity",
+   "isdigit",
+   "isoformat",
+   "items",
+   "jars",
+   "join",
+   "keep",
+   "kiln",
+   "kilns",
+   "kind",
+   "ledger",
+   "levy",
+   "lines",
+   "load",
+   "loaded",
+   "loadsheet",
+   "lustre",
+   "magic",
+   "match",
+   "member",
+   "minutes",
+   "missing",
+   "models",
+   "namespace",
+   "note",
+   "oxidation",
+   "pair",
+   "pairs",
+   "parser",
+   "partition",
+   "pathlib",
+   "payable",
+   "peak",
+   "pence",
+   "post",
+   "pounds",
+   "prog",
+   "program",
+   "property",
+   "quartz",
+   "ramp",
+   "reason",
+   "reduction",
+   "required",
+   "rising",
+   "room",
+   "schedule",
+   "segment",
+   "segments",
+   "shelf",
+   "shelves",
+   "short",
+   "smoke",
+   "soda",
+   "sorted",
+   "spans",
+   "splitlines",
+   "sqlite",
+   "start",
+   "started",
+   "startswith",
+   "statement",
+   "stderr",
+   "strip",
+   "subparsers",
+   "supported",
+   "surcharge",
+   "system",
+   "tall",
+   "temp",
+   "tolerance",
+   "underfired",
+   "update",
+   "values",
+   "version",
+   "versions",
+   "wall",
+   "warnings",
+   "water",
+   "wear",
+   "witness"
+  ]
+ }
+}

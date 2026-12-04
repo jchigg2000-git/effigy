@@ -85,6 +85,23 @@
    "already_answered": 12,
    "budget": 59,
    "spent": 24
+  },
+  {
+   "at": "2026-12-04T17:22:14Z",
+   "models": "opus",
+   "arms": [
+    "source",
+    "husk",
+    "husk+paths",
+    "husk+paths+external"
+   ],
+   "effort": "high",
+   "asked": 24,
+   "failed": 0,
+   "skipped_for_budget": 0,
+   "already_answered": 24,
+   "budget": 56,
+   "spent": 48
   }
  ]
 }

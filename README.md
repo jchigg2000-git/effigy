@@ -197,15 +197,21 @@ Three things are enforced, and each has a test in
   conflict and is left alone.
 
 **What it does not do: hide the problem domain.** It removes the author's
-vocabulary from the bytes, and a capable reader puts most of it back. Structure
+vocabulary from the bytes, and a capable reader puts much of it back. Structure
 is kept on purpose, and item 2 under *Status* below is the measurement that
 structure alone identifies the domain well above chance.
 ~~No experiment in this repository has attacked a workspace husk, so treat it as
-failing RSCH-1 until one does.~~ *[2026-12-04: one has. Handed six husked
-synthetic trees, one attacker (Sonnet; a second tier is still owed) named the
-domain of 5 and gave back 137 of 180 sampled names exactly and 32 of 90 sampled
-strings; it did not recover any project's own name. `LIMITATIONS.md` §4.2.
-Treat a husk as readable by the model you hand it to.]* Numbers, external import paths, tool directives
+failing RSCH-1 until one does.~~ *[2026-12-04: one has, with two attacker tiers
+(Sonnet and Opus). On two synthetic trees written that day and never published,
+so not something a model could remember, Opus named the domain in 4 of 6
+replies and gave back 131 of 180 sampled names exactly (Sonnet: 3 of 6 and 104)
+and 22 of 90 sampled strings (Sonnet: 14). On the six public corpus trees the
+figures are higher: 15 of 18 replies, 425 of 540 names, 109 of 270 strings.
+The plain numbers give the domain away and the domain gives the names; when the
+domain is misread, library names still come back from length and call shape.
+Authored prose, invented proper nouns and, in 47 of 48 replies, the project's
+own name did not come back. `LIMITATIONS.md` §4.2. Treat a husk as readable by
+the model you hand it to.]* Numbers, external import paths, tool directives
 (`//go:embed schema.sql`) and each language's keyword and builtin lists stay in
 plain text; `effigy husk` prints what it left, measured on the husk it wrote.
 Files that are not source code in a supported language are left out, so the
@@ -299,8 +305,9 @@ The seven things a reader should know before trusting anything in this repo:
    directory names, file names and in-tree import paths; the HTTP API still does
    not, and ~~no experiment here has measured the path channel either way~~.
    2026-12-04: the workspace attack showed its husks with and without their
-   enciphered paths and six trees could not tell the two apart
-   (`LIMITATIONS.md` §4.2); real paths were shown only with the unhusked source.]*
+   enciphered paths and eight trees at two attacker tiers could not tell the
+   two apart (`LIMITATIONS.md` §4.2); real paths were shown only with the
+   unhusked source.]*
    RSCH-1 shows its attacker the bytes and the
    language and nothing else — no path, no filename, no directory layout —
    deliberately, and flatteringly to the husk. So no result here may be read as
@@ -313,8 +320,9 @@ The seven things a reader should know before trusting anything in this repo:
    recorded results was chained by the eval harness, not by the API.
    *[2026-12-03: the workspace CLI composes them and also hides comment prose.
    The API is unchanged, and the workspace's output is not what any RSCH-1 arm
-   measured. 2026-12-04: it has its own attack, outside RSCH-1, and most of the
-   hidden names came back: `LIMITATIONS.md` §4.2.]*
+   measured. 2026-12-04: it has its own attack, outside RSCH-1, and 58% to 79%
+   of the sampled hidden names came back, on never-published code as well as
+   on the corpus: `LIMITATIONS.md` §4.2.]*
 5. **The verifier does not exist.** The design's own method section calls it
    "the load-bearing piece" and calls prompt-only enforcement of the
    pathology-anchor invariant "a category error." Nothing computes CPG
