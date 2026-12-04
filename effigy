@@ -1,0 +1,6 @@
+#!/bin/sh
+# Run the effigy CLI (husk-api/app/cli.py) from a checkout, without installing.
+here=$(cd "$(dirname "$0")" && pwd)
+py="$here/husk-api/.venv/bin/python"
+[ -x "$py" ] || py=python3
+PYTHONPATH="$here/husk-api${PYTHONPATH:+:$PYTHONPATH}" exec "$py" -m app.cli "$@"
