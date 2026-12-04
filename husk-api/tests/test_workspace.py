@@ -217,6 +217,14 @@ def test_a_protected_term_that_survives_refuses_the_run(tmp_path):
     # The state re-identifies the source, so it may not sit inside the husk.
     with pytest.raises(ws.WorkspaceError, match="outside the husk"):
         ws.husk_tree(src, tmp_path / "h2", tmp_path / "h2" / "state")
+    # An in-tree import is read too. At crumb 3 short path words are spared, so
+    # the module's own name is in plain text in every import of it.
+    mod = _tree(tmp_path / "mod", {
+        "go.mod": "module github.com/acme/payroll\n",
+        "a/a.go": "package a\n",
+        "main.go": 'package main\n\nimport _ "github.com/acme/payroll/a"\n'})
+    with pytest.raises(ws.WorkspaceError, match="'acme' in main.go"):
+        ws.husk_tree(mod, tmp_path / "h4", crumb_level=3, protect=["acme"])
 
 
 def test_a_source_that_changed_after_husking_is_a_conflict(tmp_path):
@@ -229,6 +237,56 @@ def test_a_source_that_changed_after_husking_is_a_conflict(tmp_path):
     report = ws.land(out, apply=True)
     assert report.changes == [] and list(report.conflicts) == ["rates.py"]
     assert (src / "rates.py").read_text().endswith("# reviewed\n")
+    # Landing somewhere else is allowed, but never onto the husk or its state:
+    # that would write the real names where the husk's reader looks.
+    for inside in (out / "landed", ws.default_state(out)):
+        with pytest.raises(ws.WorkspaceError, match="must not contain each other"):
+            ws.land(out, into=inside, apply=True)
+
+
+def test_a_rename_reaches_interpolated_code_and_new_paths_land_with_real_names(tmp_path):
+    """Regression for three ways an edit used to land half-restored: a name
+    used inside an f-string was hidden with its text, so a rename missed it; a
+    new Go test file kept its pseudonym; so did a short path word in an import
+    the editor wrote."""
+    src = _tree(tmp_path / "src", {
+        "go.mod": "module example.com/ledgerhouse\n\ngo 1.22\n",
+        "pay/vault.go": "package pay\n\nfunc OpenVault() int { return 1 }\n",
+        "main.go": 'package main\n\nimport "example.com/ledgerhouse/pay"\n\n'
+                   "func main() { _ = pay.OpenVault() }\n",
+        "billing/ledger.py": "def describe(account_holder, balance_due):\n"
+                             '    return f"Holder {account_holder!r} owes {balance_due:>10.2f}"\n'})
+    out = tmp_path / "husk"
+    with patch.dict(os.environ, KEY):
+        manifest = _manifest(ws.husk_tree(src, out))
+    husked = {entry["source"]: out / path for path, entry in manifest["files"].items()}
+    names = {name: pseudonym for pseudonym, name in manifest["identifiers"].items()}
+    pay = names["pay"]
+    # Short and shaped like a word: the pseudonym the prose rule leaves alone.
+    assert pay != "pay" and len(pay) < 5 and ws._WORDLIKE_RE.fullmatch(pay)
+
+    holder = names["account_holder"]
+    ledger = husked["billing/ledger.py"].read_text()
+    assert f"{{{holder}!r}}" in ledger and ":>10.2f}" in ledger
+    assert "Holder" not in ledger and "owes" not in ledger
+    husked["billing/ledger.py"].write_text(ledger.replace(holder, "payer"))
+
+    vault = husked["pay/vault.go"]
+    vault.with_name(vault.stem + "_test.go").write_text(f"package {pay}\n")
+    _tree(vault.parent / "audit", {"trail.go": "package audit\n"})
+    main = husked["main.go"].read_text()
+    spec = f'"{manifest["modules"][0]}/{pay}"'
+    assert spec in main
+    husked["main.go"].write_text(main.replace(spec, f'{spec}\n\nimport _ {spec[:-1]}/audit"'))
+
+    report = ws.land(out, apply=True)
+    assert not report.conflicts and report.applied
+    assert (src / "billing/ledger.py").read_text() == (
+        "def describe(payer, balance_due):\n"
+        '    return f"Holder {payer!r} owes {balance_due:>10.2f}"\n')
+    assert (src / "pay/vault_test.go").read_text() == "package pay\n"
+    assert (src / "pay/audit/trail.go").read_text() == "package audit\n"
+    assert 'import _ "example.com/ledgerhouse/pay/audit"\n' in (src / "main.go").read_text()
 
 
 LANGUAGE_SAMPLES = {

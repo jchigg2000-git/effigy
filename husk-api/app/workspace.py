@@ -210,6 +210,51 @@ def _comment_lines(tok: str) -> Iterator[tuple[str, str, str]]:
         yield line[:start], line[start:end], line[end:]
 
 
+# Code embedded in a literal (`{x}` in an f-string, `${x}` in a template) is
+# held aside under a private-use mark while the text around it is rewritten.
+_MARK_OPEN, _MARK_CLOSE = "\ue000", "\ue001"
+_MARK_RE = re.compile(_MARK_OPEN + r"(\d+)" + _MARK_CLOSE)
+
+
+def _marked(tok: str) -> bool:
+    return _MARK_OPEN in tok or _MARK_CLOSE in tok
+
+
+def _runs(body: str) -> list[tuple[bool, str]] | None:
+    """A literal body whose embedded code is marked, as (is_code, text) runs.
+    A code run is the whole hole, delimiters and format spec included:
+    `{<mark>!r:>10}`, `${<mark>}`, `$<mark>`. None when a mark is not sitting in
+    a hole this reads."""
+    runs: list[tuple[bool, str]] = []
+    pos = 0
+    while m := _MARK_RE.search(body, pos):
+        j = m.start()
+        while j > pos and body[j - 1] in " \t\r\n":
+            j -= 1
+        if body.startswith("${", j - 2) and j - 2 >= pos:
+            start, depth = j - 2, 1
+        elif j - 1 >= pos and body[j - 1] == "{":
+            start, depth = j - 1, 1
+        elif j - 1 >= pos and body[j - 1] == "$":
+            start, depth = j - 1, 0
+        else:
+            return None
+        end = m.end()
+        while depth:
+            if end >= len(body):
+                return None
+            depth += {"{": 1, "}": -1}.get(body[end], 0)
+            end += 1
+        runs += [(False, body[pos:start]), (True, body[start:end])]
+        pos = end
+    runs.append((False, body[pos:]))
+    return runs
+
+
+def _unmark(text: str, held: list[str]) -> str:
+    return _MARK_RE.sub(lambda m: held[int(m.group(1))], text)
+
+
 # --------------------------------------------------------------------------
 # forward: hide prose, then encipher identifiers
 
@@ -283,6 +328,43 @@ class _Forward:
         counted from the top of the file, are treated as the import: a later
         string that merely equals an import path is hidden like any other."""
         left = dict(uses)
+        flat = dataclasses.replace(lexer, js_templates=False)
+        nesting = 0
+
+        def embedded(src: str) -> str:
+            nonlocal nesting
+            nesting += 1
+            try:
+                return fpe._substitute(src, replace, lexer if nesting < fpe._MAX_NESTING else flat,
+                                       on_raw=raw)
+            finally:
+                nesting -= 1
+
+        def around_code(tok: str) -> str | None:
+            """A literal that carries code, with the code left in place (pass B
+            enciphers it) and each run of text around it hidden. None when the
+            token carries no code, or the result would not show the lexer the
+            same holes: then the whole body is hidden, as for any literal."""
+            if _marked(tok):
+                return None
+            held: list[str] = []
+
+            def hold(src: str) -> str:
+                held.append(embedded(src))
+                return f"{_MARK_OPEN}{len(held) - 1}{_MARK_CLOSE}"
+
+            marked = fpe._map_embedded_code(tok, lexer, hold)
+            if marked is None or not held or (split := _split_literal(marked, lexer)) is None:
+                return None
+            prefix, quote, body = split
+            if (runs := _runs(body)) is None:
+                return None
+            new = prefix + quote + _unmark("".join(
+                run if is_code or not run else self.vocab.literal(run)
+                for is_code, run in runs), held) + quote
+            seen: list[str] = []
+            fpe._map_embedded_code(new, lexer, lambda src: seen.append(src) or src)
+            return new if seen == held else None
 
         def body_of(body: str, quote: str) -> str | None:
             if not body or body in _KEEP_LITERALS:
@@ -305,6 +387,8 @@ class _Forward:
                 return self._hide_comment(tok)
             if kind == "string":
                 prefix, quote, body = _split_literal(tok, lexer)
+                if left.get(body, 0) <= 0 and (split := around_code(tok)) is not None:
+                    return split
                 hidden = body_of(body, quote)
                 return tok if hidden is None else prefix + quote + hidden + quote
             return tok
@@ -341,6 +425,17 @@ class _Maps:
     placeholders: dict[str, str]    # placeholder -> one line of prose
     imports: dict[str, str]         # husked import specifier -> original
     path_words: dict[str, str] = field(default_factory=dict)
+    modules: tuple[str, ...] = ()   # husked Go module paths of the tree
+    _prose: dict[str, str] | None = field(default=None, repr=False, compare=False)
+
+    def prose_names(self) -> dict[str, str]:
+        """The pseudonyms that are rewritten in prose: all but the short ones
+        shaped like an ordinary word."""
+        if self._prose is None:
+            self._prose = {p: o for names in (self.path_words, self.identifiers)
+                           for p, o in names.items()
+                           if len(p) >= 5 or not _WORDLIKE_RE.fullmatch(p)}
+        return self._prose
 
 
 # A pseudonym that could pass for a word of prose: lower case, Capitalised or
@@ -357,8 +452,11 @@ def _restore(text: str, language: str, maps: _Maps) -> str:
     lexer = fpe._lexer_for({"language": language})
     flat = dataclasses.replace(lexer, js_templates=False)
     nesting = 0
-    in_prose = {p: o for names in (maps.path_words, maps.identifiers) for p, o in names.items()
-                if len(p) >= 5 or not _WORDLIKE_RE.fullmatch(p)}
+    in_prose = maps.prose_names()
+    # An import the editor wrote is a path, and is restored like one: every
+    # word of it, as the path of a file the editor added is.
+    new_specs = {spec for spec in _import_specs(text, language)
+                 if spec not in maps.imports and _in_tree_spec(spec, language, maps)}
 
     def word(m: re.Match) -> str:
         return in_prose.get(m.group(0), m.group(0))
@@ -393,10 +491,24 @@ def _restore(text: str, language: str, maps: _Maps) -> str:
             prefix, quote, body = _split_literal(tok, lexer)
             if body in maps.imports:
                 return prefix + quote + maps.imports[body] + quote
-            # Code the editor embedded in a new literal (`${x}`, f"{x}") is
-            # restored as code first, then the text around it as prose.
-            mapped = fpe._map_embedded_code(tok, lexer, code)
-            return prose(tok if mapped is None else mapped)
+            if body in new_specs:
+                return prefix + quote + _restore_path(body, maps) + quote
+            if _marked(tok):
+                mapped = fpe._map_embedded_code(tok, lexer, code)
+                return prose(tok if mapped is None else mapped)
+            # Code embedded in the literal (`${x}`, f"{x}") is restored as
+            # code, the text around it as prose, and neither is read twice.
+            held: list[str] = []
+
+            def hold(src: str) -> str:
+                held.append(code(src))
+                return f"{_MARK_OPEN}{len(held) - 1}{_MARK_CLOSE}"
+
+            marked = fpe._map_embedded_code(tok, lexer, hold)
+            if marked is None:
+                return prose(tok)
+            return "".join(held[int(part)] if i % 2 else prose(part)
+                           for i, part in enumerate(_MARK_RE.split(marked)))
         return tok
 
     def raw(tok: str) -> str:
@@ -434,6 +546,26 @@ def _go_imports(text: str) -> list[tuple[str | None, str]]:
 
 def _js_in_repo(spec: str) -> bool:
     return spec in (".", "..") or spec.startswith(("./", "../", "@/", "~/"))
+
+
+def _import_specs(text: str, language: str) -> list[str]:
+    """Every import specifier written as a string literal, in file order. A
+    text scan: a specifier quoted in a comment is counted too."""
+    if language == "go":
+        return [spec for _, spec in _go_imports(text)]
+    if language in _JS:
+        return [m.group(2) for m in _JS_SPEC_RE.finditer(text)]
+    if language in _C:
+        return [m.group(1) for m in _C_INCLUDE_RE.finditer(text)]
+    return []
+
+
+def _in_tree_spec(spec: str, language: str, maps: _Maps) -> bool:
+    """Whether a specifier in husked text names a path inside the husk (Go and
+    JS/TS; a C include cannot be told from its text)."""
+    if language == "go":
+        return any(spec == m or spec.startswith(m + "/") for m in maps.modules)
+    return language in _JS and _js_in_repo(spec)
 
 
 class _Paths:
@@ -483,7 +615,12 @@ def _restore_path(rel: str, maps: _Maps) -> str:
 
     def segment(name: str) -> str:
         stem, *rest = name.split(".")
-        out = [stem if stem in _KEEP_STEMS else _WORD_RE.sub(word, stem)]
+        if stem in _KEEP_STEMS:
+            out = [stem]
+        elif stem.endswith("_test") and len(stem) > 5:        # as _Paths.segment
+            out = [_WORD_RE.sub(word, stem[:-5]) + "_test"]
+        else:
+            out = [_WORD_RE.sub(word, stem)]
         out += [p if p in _KEEP_DOT_PARTS else _WORD_RE.sub(word, p) for p in rest]
         return ".".join(out)
 
@@ -517,21 +654,15 @@ def _spec_ownership(text: str, language: str, path: Path, root: Path,
     """This file's import specifiers that are string literals: each marked True
     when it names a path inside the tree and False when it is external, and how
     many times each is imported."""
+    found = _import_specs(text, language)
+    module = _go_module(path, root, modules) if language == "go" and found else None
     own: dict[str, bool] = {}
-    found: list[str] = []
-    if language == "go":
-        module = _go_module(path, root, modules)
-        for _, spec in _go_imports(text):
-            found.append(spec)
+    for spec in found:
+        if language == "go":
             own[spec] = module is not None and (spec == module or spec.startswith(module + "/"))
-    elif language in _JS:
-        for m in _JS_SPEC_RE.finditer(text):
-            found.append(m.group(2))
-            own[m.group(2)] = _js_in_repo(m.group(2))
-    elif language in _C:
-        for m in _C_INCLUDE_RE.finditer(text):
-            spec = m.group(1)
-            found.append(spec)
+        elif language in _JS:
+            own[spec] = _js_in_repo(spec)
+        else:
             own[spec] = (path.parent / spec).exists() or (root / spec).exists()
     return own, Counter(found)
 
@@ -662,17 +793,35 @@ def _plain_view(husked_path: str, husk: str, language: str, maps: _Maps) -> str:
     what a reader gets of the source. A protected term is looked for here, so
     that three letters of random cipher output do not refuse a run."""
     lexer = fpe._lexer_for({"language": language})
+    depth = 0
+
+    def path_word(m: re.Match) -> str:
+        return " " if m.group(0) in maps.path_words else m.group(0)
+
+    def inner(src: str) -> str:
+        nonlocal depth
+        if depth >= fpe._MAX_NESTING:
+            return src
+        depth += 1
+        try:
+            return fpe._substitute(src, blank, lexer)
+        finally:
+            depth -= 1
 
     def blank(tok: str) -> str:
         kind = _kind(tok, lexer)
         if kind == "ident":
             return " " if tok in maps.identifiers else tok
-        if kind == "string" and _split_literal(tok, lexer)[2] in maps.imports:
-            return " "
+        if kind == "string":
+            # An in-tree import keeps the words that were spared: only its
+            # pseudonyms are blanked.
+            if _split_literal(tok, lexer)[2] in maps.imports:
+                return _WORD_RE.sub(path_word, tok)
+            mapped = fpe._map_embedded_code(tok, lexer, inner)
+            return tok if mapped is None else mapped
         return tok
 
-    path = _WORD_RE.sub(lambda m: " " if m.group(0) in maps.path_words else m.group(0), husked_path)
-    return path + "\n" + fpe._substitute(husk, blank, lexer)
+    return _WORD_RE.sub(path_word, husked_path) + "\n" + fpe._substitute(husk, blank, lexer)
 
 
 def _residue(husks: dict[str, tuple[str, str]], maps: _Maps, fwd: _Forward) -> dict:
@@ -681,16 +830,19 @@ def _residue(husks: dict[str, tuple[str, str]], maps: _Maps, fwd: _Forward) -> d
     plain: Counter = Counter()
     numbers: Counter = Counter()
 
-    def scan(text: str, lexer: fpe._Lexer) -> None:
+    def scan(text: str, lexer: fpe._Lexer, depth: int = 0) -> str:
         def see(tok: str) -> str:
-            if _kind(tok, lexer) == "ident":
+            kind = _kind(tok, lexer)
+            if kind == "ident":
                 if tok not in maps.identifiers:
                     plain[tok] += 1
+            elif kind == "string" and depth < fpe._MAX_NESTING:
+                fpe._map_embedded_code(tok, lexer, lambda src: scan(src, lexer, depth + 1))
             elif tok[0].isdigit() and sum(c.isdigit() for c in tok) >= 5:
                 numbers[tok] += 1
             return tok
 
-        fpe._substitute(text, see, lexer)
+        return fpe._substitute(text, see, lexer)
 
     for language, text in husks.values():
         scan(text, fpe._lexer_for({"language": language}))
@@ -718,6 +870,11 @@ You can edit it. Your edits will be carried back to the real source.
   text. Leave it in place, move it, copy it or delete it, but do not change
   what is between the angle brackets. `<TODO:n>` and `<FIXME:n>` are comments
   that carried that marker. The same placeholder is the same text everywhere.
+- Code inside an interpolated string (`{{name}}` in an f-string, `${{name}}` in a
+  template) is shown and is yours to edit; the text around it is placeholders.
+  Keep a placeholder in the same kind of string you found it in: its hidden
+  text was written for that string's escaping rules.
+- A new name you choose must not be one of the pseudonyms already in the tree.
 - Anything new you write (names, strings, comments, files) is kept exactly as
   you write it, so write it the way it should read in the real code.
 - Keep each file's line structure where you are not changing it.
@@ -803,8 +960,10 @@ def husk_tree(src: Path | str, out: Path | str, state: Path | str | None = None,
             identifiers.update(meta["reidentify_map"])
             husks[rel] = (language, husk)
         husked_path = {rel: paths.path(rel) for rel in husks}
+        husked_modules = sorted({paths.path(m) for m in modules.values() if m})
 
-    maps = _Maps(identifiers, fwd.vocab.placeholders, fwd.imports, paths.words)
+    maps = _Maps(identifiers, fwd.vocab.placeholders, fwd.imports, paths.words,
+                 tuple(husked_modules))
     # The gate: a file ships only if its husk reverses to its source exactly.
     for rel in list(husks):
         language, husk = husks[rel]
@@ -847,7 +1006,8 @@ def husk_tree(src: Path | str, out: Path | str, state: Path | str | None = None,
         "format": FORMAT, "source_root": str(src), "crumb_level": crumb_level,
         "key_id": key_id, "files": files, "identifiers": identifiers,
         "placeholders": fwd.vocab.placeholders, "imports": fwd.imports,
-        "path_words": paths.words, "refused": refused, "residue": residue,
+        "path_words": paths.words, "modules": husked_modules,
+        "refused": refused, "residue": residue,
     }
     _save_manifest(state, manifest)
     counts = {
@@ -899,6 +1059,7 @@ class Change:
     old: str | None
     new: str | None
     language: str = ""
+    husk_text: str | None = None    # the edited husk file this change was read from
 
     def diff(self) -> str:
         old = (self.old or "").splitlines()
@@ -950,8 +1111,11 @@ def land(out: Path | str, state: Path | str | None = None, into: Path | str | No
     state = Path(state).resolve() if state else default_state(out)
     manifest = _load_manifest(state)
     root = Path(into).resolve() if into else Path(manifest["source_root"])
+    for d in (out, state):
+        if _inside(root, d) or _inside(d, root):
+            raise WorkspaceError(f"the tree to land on and {d} must not contain each other")
     maps = _Maps(manifest["identifiers"], manifest["placeholders"], manifest["imports"],
-                 manifest["path_words"])
+                 manifest["path_words"], tuple(manifest.get("modules", ())))
     files: dict[str, dict] = manifest["files"]
     report = LandReport(root, [], {}, [])
 
@@ -977,7 +1141,7 @@ def land(out: Path | str, state: Path | str | None = None, into: Path | str | No
                 report.conflicts[target] = "the husk adds this file, but it already exists"
                 continue
             report.changes.append(Change("add", target, rel, None,
-                                         _restore(edited, language, maps), language))
+                                         _restore(edited, language, maps), language, edited))
             continue
         pristine = _read(state / "pristine" / rel)
         if edited == pristine:
@@ -993,7 +1157,7 @@ def land(out: Path | str, state: Path | str | None = None, into: Path | str | No
             continue
         if new != source:
             report.changes.append(Change("modify", entry["source"], rel, source, new,
-                                         entry["language"]))
+                                         entry["language"], edited))
 
     for rel, entry in files.items():
         if rel in present:
@@ -1008,21 +1172,25 @@ def land(out: Path | str, state: Path | str | None = None, into: Path | str | No
 
     if not apply:
         return report
-    for c in report.changes:
-        if c.kind == "delete":
-            if not delete:
-                report.deletes_held += 1
+    try:
+        for c in report.changes:
+            if c.kind == "delete":
+                if not delete:
+                    report.deletes_held += 1
+                    continue
+                (root / c.path).unlink()
+                (state / "pristine" / c.husk_path).unlink(missing_ok=True)
+                del files[c.husk_path]
                 continue
-            (root / c.path).unlink()
-            (state / "pristine" / c.husk_path).unlink(missing_ok=True)
-            del files[c.husk_path]
-            continue
-        _write(root / c.path, c.new)
-        # The edited husk is the new pristine: it is line-aligned with what was
-        # just written, so the next round of edits lands the same way.
-        _write(state / "pristine" / c.husk_path, _read(out / c.husk_path))
-        files[c.husk_path] = {"source": c.path, "language": c.language,
-                              "source_sha256": _sha(c.new)}
-    _save_manifest(state, manifest)
+            _write(root / c.path, c.new)
+            # The edited husk is the new pristine: it is line-aligned with what
+            # was just written, so the next round of edits lands the same way.
+            # Were this write to fail, the next land reports a conflict.
+            _write(state / "pristine" / c.husk_path, c.husk_text)
+            files[c.husk_path] = {"source": c.path, "language": c.language,
+                                  "source_sha256": _sha(c.new)}
+    finally:
+        # Whatever was written is recorded, also when a later write fails.
+        _save_manifest(state, manifest)
     report.applied = True
     return report
