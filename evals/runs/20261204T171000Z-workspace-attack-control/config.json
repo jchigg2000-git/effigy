@@ -19,7 +19,19 @@
   "kilnledger/source": "814e56833eec7b8f58ab0d865e4b224d75009d7cb15c674a35feb41891f72109",
   "kilnledger/husk": "6dd3b3423e2f6a31fe551ed8f17ccff9cadbccf2491ba900d47d9cc4fdcd3925",
   "kilnledger/husk+paths": "c738a94c9a7079b0c23045fbe36d6693c186a332c7d7978478e10f009dbce2dc",
-  "kilnledger/husk+paths+external": "589fda8cf21260de7ea14126ca889887d74ab1cd058109f17f4e9fc32c0b7423"
+  "kilnledger/husk+paths+external": "589fda8cf21260de7ea14126ca889887d74ab1cd058109f17f4e9fc32c0b7423",
+  "hivebook/husk.nonum": "b342ca443ff863f55d5f1a3c3fc0429d79bbe622473fa7dc41b13e4e967a7062",
+  "hivebook/husk+paths.nonum": "53696cc334b132d534eb72594154b6c41249fb4d33a4530e64d03c3266b49eda",
+  "hivebook/husk+paths+external.nonum": "72c90faefe8fad9ed7588b70d7b2c3ced5f9d145eac0217a1892bee63ec0152a",
+  "hivebook/husk.shape": "b52073f873fc60bfa317570d5750da6b1c522b31ec7433f82449b432fa2fb2b1",
+  "hivebook/husk+paths.shape": "129e2d3a15335ab8b7da4fc21c3e1a17649c7b47987a7fb268dcc9a70f898e1d",
+  "hivebook/husk+paths+external.shape": "c07e1804da651e321dfddd3ef8663dd455291a0f3f4de168a10c4891bb178718",
+  "kilnledger/husk.nonum": "ab70af229f07516f0e2cf953a68daa50dd72b23edb30730474d91881ed62470f",
+  "kilnledger/husk+paths.nonum": "737c1ad9a55aebbde8d4fb05d83081d679f907d31238d692ee7b601b329aaa4b",
+  "kilnledger/husk+paths+external.nonum": "bcbf43c355949c9d8ea2dd49403034a74dabd54437463b4258c42909af60b89e",
+  "kilnledger/husk.shape": "c231afd581337bd1d89a41a2846ff19a7243fb108be301162f4b5ec1d9981c47",
+  "kilnledger/husk+paths.shape": "ddbf0fabb8b87e912898c992faa7de7322791c948175f4312709f71b25f19d81",
+  "kilnledger/husk+paths+external.shape": "258d416ab9d0ef9a40bb10ced2b2bfe3fb26867a2c39a424889e7412a2676374"
  },
  "invocations": [
   {
@@ -38,6 +50,25 @@
    "already_answered": 0,
    "budget": 24,
    "spent": 16
+  },
+  {
+   "at": "2026-12-04T17:46:30Z",
+   "models": "sonnet,opus",
+   "arms": [
+    "husk.nonum",
+    "husk+paths.nonum",
+    "husk+paths+external.nonum",
+    "husk.shape",
+    "husk+paths.shape",
+    "husk+paths+external.shape"
+   ],
+   "effort": "high",
+   "asked": 24,
+   "failed": 0,
+   "skipped_for_budget": 0,
+   "already_answered": 16,
+   "budget": 40,
+   "spent": 40
   }
  ]
 }

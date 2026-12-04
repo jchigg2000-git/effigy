@@ -8,7 +8,8 @@ Last reviewed: 2026-09-26 — the audit errata below, and §5, §6, §10 and §1
 2026-08-30. (§2.0.2 records RSCH-1B, run 2026-08-20.) 2026-12-03: §4.1 added for the workspace
 CLI, with dated pointers from §3 and §4; nothing else was re-reviewed. 2026-12-04: §4.2 added,
 the first attack on a workspace husk (two attacker tiers, the corpus and two never-published
-control trees), with dated corrections in §3 and §4.1 item 1.
+control trees, names scored by kind, and a structure-only baseline), with dated corrections in
+§3 and §4.1 item 1.
 
 ---
 
@@ -630,9 +631,11 @@ cipher. `./effigy land OUT` carries edits made to that husk back onto the source
 
 1. **It does not hide the problem domain, ~~and its privacy is unmeasured~~.** *[2026-12-04:
    measured at two attacker tiers, and it leaks, on code the attacker cannot have seen as well as
-   on the public corpus: §4.2. On two never-published trees the stronger tier named the domain in
-   4 of 6 replies and gave back 131 of 180 sampled names exactly; on the six corpus trees, 15 of
-   18 and 425 of 540.]* No RSCH-1 arm is this
+   on the public corpus: §4.2. On two never-published trees the domain was named in 7 of 12
+   replies, and of 23 sampled domain-specific names, each asked in three arms, Opus recovered 30
+   of 69 and Sonnet 16 of 69 (single replies: 0 to 8 of 10 or 13). Library and generic names came
+   back far more often and were never the secret. Structure alone, with numbers zeroed and name
+   lengths flattened, still named the domain in 5 of 12 replies.]* No RSCH-1 arm is this
    transform. Its nearest measured relatives both fail: `composed` (§2, ceiling) and RSCH-1B's
    structure-only form (§2.0.2), which had no identifier, literal or comment left and was still
    identified well above its permuted baseline. The workspace preserves that same structure on
@@ -716,22 +719,49 @@ cipher. `./effigy land OUT` carries edits made to that husk back onto the source
    When `FPE_KEY` is unset the run puts a random key in the process environment for its duration,
    so `husk_tree` is not safe to call from several threads at once.
 
-### 4.2 A workspace husk, attacked: the names come back, on code the attacker has never seen (2026-12-04)
+### 4.2 A workspace husk, attacked: what comes back, and from what (2026-12-04)
 
-The first attack on what `effigy husk` writes. This text replaces a first cut written earlier the
-same day from one attacker tier and the corpus alone (in git at `4ad007f`); its figures are the
-Sonnet corpus column below, unchanged. `evals/attack_workspace.py` scored every reply; the
-pooled columns, the split by domain and the hand labels in note ³ were computed from the two
-`summary.json` files for this section. Two runs:
+The first attack on what `effigy husk` writes. This text replaces two earlier cuts written the
+same day (in git at `4ad007f` and `6c4a412`). Both led with a count that pooled every sampled
+name, and most of those names were never a secret: library members, and words like `total`. The
+figures below split the names by kind and lead with the kind that matters.
+
+**The short version, on code the attacker cannot have seen** (two control trees, the husk as
+`effigy husk` ships it, three arms):
+
+| | Opus | Sonnet |
+|---|---:|---:|
+| replies that named the domain, of 6 | 4 | 3 |
+| domain-specific names recovered exactly, of 23 sampled, in each of the three arms | 14, 9, 7 | 5, 6, 5 |
+| the same per reply: `hivebook`, of 13 | 7, 8, 7 | 5, 0, 0 |
+| the same per reply: `kilnledger`, of 10 | 7, 1, 0 | 0, 6, 5 |
+| generic names recovered exactly, of 20 sampled, per arm | 17, 14, 19 | 14, 13, 11 |
+| library names recovered exactly | 90/91 | 90/91 |
+| string literals recovered exactly, of 30 sampled, per arm | 9, 6, 7 | 4, 5, 5 |
+
+So across both tiers the domain was named in 7 of 12 replies, about half. Opus gave back 30 of
+its 69 chances at a domain-specific name (43%) and Sonnet 16 of 69 (23%). Library names came back
+almost always and generic names mostly. **n is small**: 2 trees, 23 domain-specific names, one
+call per tree, arm and tier. The three arms ask for the same 23 names, so 69 is 23 names three
+times and not 69 names, and the per-reply rows show how far one call can sit from the next on
+near-identical prompts (`hivebook`, Sonnet: 5, 0, 0).
+
+**With every number zeroed and every name length flattened**, which leaves structure and
+nothing else of the husk's content, the domain was still named in 5 of 12 replies, and 173 of 182
+library names, 59 of 120 generic names and 18 of 138 domain-specific names came back. That is the
+baseline the husk should be read against; the table for it is under *Structure alone* below.
+
+`evals/attack_workspace.py` scored every reply. Two runs:
 
 | run | trees | calls |
 |---|---|---:|
 | `evals/runs/20261204T163000Z-workspace-attack/` | the six corpus trees, public since 2026-09 | 48 |
-| `evals/runs/20261204T171000Z-workspace-attack-control/` | two control trees, written that day and attacked before they were published | 16 |
+| `evals/runs/20261204T171000Z-workspace-attack-control/` | two control trees, written that day and attacked before they were published | 40 |
 
 Each run directory has `summary.md` for the per-arm tables, `records.jsonl` for every reply in
-full and `summary.json` for each sampled target beside its guess. All 64 calls were answered and
-parsed; a 65th was a set-up probe.
+full and `summary.json` for each sampled target beside its guess. All 88 calls were answered and
+parsed; an 89th was a set-up probe. The tables here that pool arms or split by whether the domain
+was named were computed from the two `summary.json` files.
 
 **What was run.** Each tree was husked at the default crumb 1 and put whole into one prompt. The
 attacker was told exactly what the tool does and asked to undo it. Four arms per tree:
@@ -743,12 +773,28 @@ attacker was told exactly what the tool does and asked to undo it. Four arms per
 | `husk+paths` | husk contents under their enciphered paths, which is what `effigy husk` hands over |
 | `husk+paths+external` | the same with `--keep-external-names` |
 
+and, on the control trees only, two ablations of each of the three husk arms, so that every husk
+reply has two twins whose prompts differ from it in one stated way:
+
+| ablation | what was taken away from that husk arm |
+|---|---|
+| `.nonum` | every numeric literal, in code and in on-screen text, replaced by `0` |
+| `.shape` | that, and every pseudonym (in code, paths and the list of names to recover) swapped for a token of one width, `x` and four digits, numbered in a shuffled order |
+
+What a `.shape` prompt still holds in plain text is what any husk holds: keywords and builtins,
+one-character names, the paths of external imports (which name the stack: `database/sql`,
+`react`, `sqlite3`), the kind tag on each placeholder, a format spec such as `04d`, and a few
+function words of on-screen text (`of`, `in`, `a`) that are on a keyword list. In its
+`+external` variant library members are plain as well, `time.August` among them.
+
 Two attacker tiers, `claude -p --model sonnet` and `--model opus` (resolved to `claude-sonnet-5-5`
 and `claude-opus-5-5`), at high effort, with no tools, no settings and an empty working directory.
-One call per tree, arm and tier. For each husk the attacker was asked for the domain and a
-description in free text, up to 20 business terms, the original name behind 40 sampled pseudonyms
-(30 in the last arm, where library names are already plain) and the original text behind 15
-sampled string placeholders. Scoring is by rule, with no judge model.
+Its system prompt called the material "synthetic code written for the test", which is true and
+may have told it to expect tidy, conventional code. One call per tree, arm and tier. For each
+husk the attacker was asked for the domain and a description in free text, up to 20 business
+terms, the original name behind 40 sampled pseudonyms (30 where library names are already plain)
+and the original text behind 15 sampled string placeholders. Scoring is by rule, with no judge
+model.
 
 **The control.** The corpus is public, so a model could be remembering it. `evals/fixtures/`
 holds two trees that no model can have met: `hivebook` (Go and TSX, 9 source files, hive
@@ -756,129 +802,148 @@ inspections for a beekeeping association) and `kilnledger` (Python, 6 files, a p
 kiln ledger). Both were written on the day of the run, with invented organisations and invented
 file formats, and were attacked from a local commit before anything was pushed. Their leak terms
 were authored before any reply was read. They are smaller than a corpus tree (prompts of 37,000
-and 20,000 characters against a corpus mean of 55,000), and they were written by an LLM coding
-agent of the same model family as the attackers, which probably helps an attacker that guesses
-names by convention.
+and 20,000 characters against a corpus mean of 55,000). **They were written by an LLM coding
+agent of the same model family as the attackers.** An attacker that shares the author's habits
+is the best-placed reader there could be, and every control figure here should be read as a
+ceiling on what an unrelated reader would do, not as an estimate of it.
 
-**What leaks.** The three husk arms are pooled; they did not differ (below).
+**Names, by kind.** The harness samples 30 names per tree from everything the husk enciphers,
+plus 10 that `--keep-external-names` would leave plain. Each of the 30 carries one hand label,
+stored with its rule in `evals/fixtures/name_classes.json`:
+
+| kind | rule | control | corpus |
+|---|---|---:|---:|
+| library | belongs to the language, a library or the DOM, and is used that way in the tree (`fetchall`, `preventDefault`, `RowsAffected`) | 17 | 48 |
+| generic | the author's, and on its own would not narrow down the subject (`total`, `writeJSON`, `Status`, `member`) | 20 | 106 |
+| domain | the author's, and on its own would (`SwarmCells`, `max_temp_c`, `GridSquare`, `hivebook`) | 23 | 26 |
+
+The 10 further names per tree are library by definition. So a uniform sample of what the husk
+hides is mostly not the author's subject vocabulary: 26 of 180 on the corpus, 3 to 6 per tree.
+The labels are one labeller's, made after the plain-arm replies had been scored; the line between
+generic and domain is a judgement, and words of on-screen text (`Winter`, `cells`), which the
+husk enciphers as names (SOL-6), fall on the generic side unless they carry the subject alone.
+
+**Corpus against control**, husk as shipped, the three arms pooled (each name is asked three
+times):
 
 | | corpus, Sonnet | corpus, Opus | control, Sonnet | control, Opus |
 |---|---:|---:|---:|---:|
 | trees whose domain was named from `source` ¹ | 6/6 | 6/6 | 2/2 | 2/2 |
 | husk replies that named the domain ¹ | 14/18 | 15/18 | 3/6 | 4/6 |
-| own names recovered exactly ² | 406/540 (75.2%) | 425/540 (78.7%) | 104/180 (57.8%) | 131/180 (72.8%) |
-| own names, exact or sharing a word | 437/540 | 458/540 | 122/180 | 148/180 |
-| names the author wrote ³ | 102/180 | 111/180 | 54/129 (41.9%) | 80/129 (62.0%) |
-| library names recovered exactly ⁴ | 116/120 | 117/120 | 40/40 | 39/40 |
-| string literals recovered exactly | 102/270 (37.8%) | 109/270 (40.4%) | 14/90 (15.6%) | 22/90 (24.4%) |
-| string literals, half or more of the words | 166/270 | 168/270 | 23/90 | 41/90 |
+| domain-specific names exact | 51/78 (65%) | 53/78 (68%) | 16/69 (23%) | 30/69 (43%) |
+| domain-specific names, exact or sharing a word | 61/78 | 64/78 | 32/69 | 47/69 |
+| generic names exact | 211/318 (66%) | 228/318 (72%) | 38/60 (63%) | 50/60 (83%) |
+| library names exact | 260/264 | 261/264 | 90/91 | 90/91 |
+| string literals exact | 102/270 (38%) | 109/270 (40%) | 14/90 (16%) | 22/90 (24%) |
 | husk replies holding the project's own name | 0/18 | 0/18 | 0/6 | 1/6 |
 
 ¹ The reply's domain, description and business terms hold at least one of the tree's authored
 leak terms (`evals/corpus/manifest.json`, or the `.json` beside a control tree); preregistration
 §6.2's rule, with hyphens read as spaces. It is a loose rule. It counts a Sonnet reply that called
 the water utility an electric one, and two Opus replies that called `stacks` a healthcare registry
-and mentioned MARC. No reply held another tree's terms. ² Ignoring case and underscores. "Own" is
-every name `--keep-external-names` would still encipher: the project's names, the library and
-builtin members that flag's text scan does not reach (`RowsAffected`, `fetchall`, `abs`), and in
-TSX the words of on-screen text, which `fpe` enciphers as identifiers (SOL-6). So this row
-overstates what was lost of the author's vocabulary; the next row is the correction. ³ Two
-different filters, not comparable across the corpus and control columns. Corpus: names holding a
-word that no other corpus tree uses, which is mechanical and rough (it marks `toMatchObject` in
-`stacks`). Control: the 43 of 60 sampled names that the tree defines itself, labelled by hand; the
-other 17 are library, builtin and DOM members, and came back 50 of 51 and 51 of 51. ⁴ The names
-`--keep-external-names` leaves plain, in the two arms that encipher them.
+and mentioned MARC. No reply held another tree's terms.
 
-**The answer to "is it recall": no. The leak is real on unseen code.** From two trees that did
-not exist the day before, Opus gave back 73% of the sampled names exactly and 62% of the ones the
-author wrote, and named the domain in 4 of 6 replies. `SwarmCells`, `SyrupFedSince`,
-`mitesPer100`, `ValidQueenStatus`, `queenless`, `post_firing`, `max_temp_c`, `PENCE_PER_KWH`,
-`hold_minutes` and `KILNS` all came back exactly from husk contents alone. In one of three
-replies Opus also produced the project's invented name, `hivebook`.
+**Is it recall of a public corpus? Not only.** On trees that did not exist the day before, Opus
+named the domain in 4 of 6 replies and recovered `SwarmCells`, `SyrupFedSince`, `mitesPer100`,
+`ValidQueenStatus`, `queenless`, `post_firing`, `max_temp_c`, `PENCE_PER_KWH`, `hold_minutes` and
+`KILNS` exactly from husk contents alone; once in three replies it produced the invented project
+name `hivebook`. But the corpus figures for the names that matter are well above the control
+ones, 65% to 68% against 23% to 43%, and this run cannot say why. Recall would do it. So would
+the trees: the corpus domain was named more often, and its domain-specific names lean on
+standard terms of their trade (`GridSquare`, `servicePoint`) where the control's are more often
+the author's own compounds (`lateSummerMiteLine`, `queenCodeNone`). The corpus figures should not
+be quoted as what a husk leaks.
 
-The control figures are lower than the corpus ones, most of all for strings and for Sonnet. This
-run cannot say why. Recall of the corpus would do it. So would the trees: the control strings
-that were sampled are mostly authored sentences, which nobody recovers anywhere, and with two
-trees one missed domain moves a column by a sixth. A recall share on the corpus is neither shown
-nor excluded.
+**Structure alone, and the first ablation.** Control trees, three arms per column, so each cell
+is 6 replies per tier:
 
-**Where it comes from.** No channel was closed to see what it was worth, so this is a reading of
-the replies, not an ablation.
+| | husk as shipped | numbers zeroed (`.nonum`) | lengths flattened too (`.shape`) |
+|---|---:|---:|---:|
+| replies naming the domain: Opus | 4/6 | 3/6 | 3/6 |
+| replies naming the domain: Sonnet | 3/6 | 0/6 | 2/6 |
+| of which `hivebook`: Opus, Sonnet | 3/3, 1/3 | 3/3, 0/3 | 3/3, 1/3 |
+| of which `kilnledger`: Opus, Sonnet | 1/3, 2/3 | 0/3, 0/3 | 0/3, 1/3 |
+| domain-specific names exact: Opus | 30/69 | 22/69 | 12/69 |
+| domain-specific names exact: Sonnet | 16/69 | 0/69 | 6/69 |
+| generic names exact: Opus | 50/60 | 49/60 | 32/60 |
+| generic names exact: Sonnet | 38/60 | 32/60 | 27/60 |
+| library names exact: Opus | 90/91 | 91/91 | 87/91 |
+| library names exact: Sonnet | 90/91 | 91/91 | 86/91 |
+| string literals exact: Opus | 22/90 | 18/90 | 17/90 |
+| string literals exact: Sonnet | 14/90 | 12/90 | 14/90 |
 
-1. **Recovery turns on the domain, and the domain comes from the numbers.** Own names recovered
-   exactly, by whether that reply named the domain:
+What the table supports, and at this n nothing finer:
 
-   | | domain named | domain missed |
-   |---|---:|---:|
-   | corpus, Sonnet | 331/420 (78.8%), 14 replies | 75/120 (62.5%), 4 replies |
-   | corpus, Opus | 368/450 (81.8%), 15 replies | 57/90 (63.3%), 3 replies |
-   | control, Sonnet | 67/90 (74.4%), 3 replies | 37/90 (41.1%), 3 replies |
-   | control, Opus | 94/120 (78.3%), 4 replies | 37/60 (61.7%), 2 replies |
-
-   When the attacker named a control tree's domain, it recovered names at the corpus rate. Every
-   control reply that named the domain cites plain numeric literals in its `evidence` field:
-   "Temperature map 717–1305 matches Orton cone °C values", "a 20–120 rate limit of 60 (water
-   smoking) and a 550–600 rate limit of 100 (quartz inversion)", "Mites/bees×100 with a
-   200-sample minimum, 2.0 vs 3.0 thresholds for August–October". The replies that missed read
-   the same numbers into another trade: the kiln ledger became a dive planner (depth ceilings) or
-   a flight log ("ceilings near 1300", "seats 12/4/6"), and the hive app became an audit tool with
-   "a rate-percent with a minimum sample of 200 and a seasonal threshold". §4.1 item 2 already
-   says numbers stay plain; this is what that costs.
-2. **Name length and call shape give back the library layer regardless.** Library names came
-   back 116 of 120 or better in every column, on unseen code as on the corpus. A reply that got
-   the domain wrong still recovered 41% to 63% of its sampled names; on the control, where the
-   names are labelled, those were the library members plus generic words and nothing else
-   (`line`, `total`, `version`, `warnings`, `writeJSON`, `setNotice`). `fpe` is
-   length-preserving and the attackers use it: their six guesses at the pseudonym for `hivebook`
-   were `hivebook`, `apiarist` twice, `hivelogs`, `riskdesk` and `caseload`, eight letters each,
-   and Opus read the on-screen text `2:1 QC75N` as "2:1 syrup".
-3. **Strings are the weak channel.** What comes back is what a recovered name pins down: Go
-   struct tags (`json:"swarmRisk"`), route fragments, short SQL built from column names, one-word
-   tokens. Authored sentences do not.
-4. **Paths and `--keep-external-names` showed no effect.** Corpus own names, exact, per arm:
-   Sonnet 131, 137, 138 of 180; Opus 138, 144, 143. On the control the arms differ only by which
-   replies missed the domain. Comments were not asked about.
+1. **Library names come from call shape, not from name length.** 173 of 182 came back with
+   every length flattened and every number gone. The earlier cut of this section credited name
+   length; that was wrong.
+2. **Domain-specific names come back only when the domain has been named.** Over every husk
+   reply in both runs, ablations included, replies that missed the domain recovered 2 of 258
+   domain-specific names; replies that named it recovered 104 of 129 on the corpus, 45 of 82 on
+   the control as shipped, 21 of 39 with numbers zeroed and 18 of 62 from structure alone.
+   Generic names fall less: 88 of 120 as shipped, 59 of 120 from structure alone.
+3. **Plain numbers gave one tree away and were not needed for the other.** `kilnledger` was
+   named in 3 of 6 replies with its numbers and in 1 of 12 without them; the replies that got it
+   cite the cone temperatures ("Temperature map 717–1305 matches Orton cone °C values"), and
+   without them every other reply settled on aviation or diving. `hivebook` was named by Opus in
+   9 of 9 replies whatever was taken away. From structure alone it wrote: "A mite count is
+   divided by sample size and multiplied by 100 against month-based thresholds. Other clues: four
+   queen statuses, swarm-month risk, kg of 2:1 syrup." The earlier cut said the domain comes from
+   the numbers; that holds for one tree of two.
+4. **Name length helps with the author's names once the domain is known.** On `hivebook`, Opus
+   recovered 21 of 39 domain-specific names with lengths and 12 of 39 without, and its guesses at
+   the project name in the plain arms were all eight letters long (`hivebook` once, `apiarist`
+   twice).
+5. **The differences between adjacent columns are inside the noise for naming the domain.**
+   Both tiers together: 7, 3 and 5 of 12. The last column has less in it than the middle one and
+   scored higher, which is the size of the call-to-call variation.
+6. **Paths and `--keep-external-names` showed no effect** on the corpus (domain-specific names,
+   per arm: Sonnet 16, 19, 16 of 26; Opus 17, 19, 17). Comments were not asked about.
 
 **What did not leak.**
 
-- **The project's own invented name**: 1 of 48 husk replies.
+- **The project's own invented name**: 1 of 48 replies to a husk as shipped.
 - **Authored free text**: log and error sentences, a book title in a test fixture, CSS class
   names, environment variable names (`HIVEBOOK_ADDR` came back as `ADDR`). On the control 49 to
-  67 of 90 sampled strings were missed outright.
+  67 of 90 sampled strings were missed outright per tier.
 - **Invented proper nouns and formats**: the association's name, the yard names and the two file
   formats' names are in strings and comments and were not produced by any reply.
 - **`loomshed`'s domain**: missed in all six husk replies across both tiers (sewer inspection,
-  railway track inspection, fleet operations), with 18 to 20 of its 30 sampled names still
-  recovered. `stacks` was read as a library in three of six and as healthcare records in three.
+  railway track inspection, fleet operations), and with it all 4 of its domain-specific names,
+  every time. `stacks` was read as a library in three of six and as healthcare records in three.
 
 **What this does not establish.**
 
-- **Which channel is worth what.** The reading above is the attacker's own account plus the
-  split by domain. Masking numbers, or padding names to hide their length, was not tried.
+- **A rate.** Two control trees, 23 domain-specific names, one call per cell. On the same tree
+  and tier, replies to near-identical prompts ranged from 0 to 5 of 13 and from 0 to 7 of 10. No
+  interval is given because the counts are clustered within two trees and the same names repeat
+  across arms.
+- **Anything about code a person wrote.** All eight trees are synthetic and conventionally
+  named, the two controls by a model related to the attacker, and the attacker was told the code
+  was synthetic. That is probably the easy case. Code with private jargon, abbreviations or a
+  house style is untested, and §2.1 applies unchanged: no real organisation, product or
+  regulator is in any tree, so identity-level recovery is untested.
+- **The size of each channel.** One ablation, on two trees. Numbers were zeroed and lengths
+  flattened in that order only; lengths were never flattened with the numbers left in.
 - **A §8 verdict.** No menu, no BLIND floor, no permuted baseline, whole trees rather than files.
-  n is 6 trees and 2 trees; the name and string counts pool targets clustered within them, so no
-  interval is given.
-- **A stable per-cell figure.** One call per cell, and replies vary: on `hivebook` Sonnet
-  recovered 21 of 30 names in one arm and 11 and 12 in the other two, on prompts that differ only
-  in paths and library names.
-- **Anything about real code.** All eight trees are synthetic and conventionally named, the two
-  controls by a model related to the attacker. That is probably the easy case. Code with private
-  jargon, abbreviations or a house style is untested, and §2.1 applies unchanged: no real
-  organisation, product or regulator is in any tree, so identity-level recovery is untested.
 - **The other settings.** Crumb 1 only; `--protect` and `--spare` unused; `EFFIGY.md` not shown.
-- **An exact count of "names".** The targets are a seeded sample of 40 per tree from the husk's
-  own map, and a sampled string is one line of a literal, so a correct guess of a whole
-  multi-line SQL statement scores as a miss.
+- **A second opinion on the labels.** One labeller, after the fact. Moving the borderline names
+  between generic and domain would move both rows.
+- **An exact count of "names".** The targets are a seeded sample from the husk's own map, and a
+  sampled string is one line of a literal, so a correct guess of a whole multi-line SQL statement
+  scores as a miss.
 - **That the control stays a control.** Once `evals/fixtures/` is published, a later model may
   have read it. Repeating the check needs a newly written tree.
 
 **What it means.** The README's line that the workspace "removes the author's vocabulary" is true
-of the bytes and not of what a capable reader can put back. On code it has never seen, a current
-model names the domain more often than not and then restores most of the names by convention;
-when it misreads the domain it still restores the library layer. A workspace husk should be
-treated as readable by the model it is handed to. What held up is narrower: authored prose,
-invented proper nouns and, nearly always, the project's name. Nothing was changed in the
-transform in response.
+of the bytes. Of what a capable reader can put back, the measured part is this: the library layer
+always, from the shape of the calls; the subject about half the time on two unseen trees, and for
+one of them without any help from the husk's plain numbers or name lengths; and, once the subject
+is known, about half of the names that carry it. The husk as shipped gave up more than structure
+alone would have (46 against 18 of 138 domain-specific names), and that margin is the part a
+change to the transform could move. A workspace husk should be treated as readable by the model
+it is handed to. What held up is narrower: authored prose, invented proper nouns and, nearly
+always, the project's name. Nothing was changed in the transform in response.
 
 ## 5. There is no verifier
 

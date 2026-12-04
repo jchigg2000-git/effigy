@@ -107,13 +107,18 @@ a parked item as a blocker is misreading this file.
 > §4.1; choices recorded in `DECISIONS.md` 2026-12-03. Nothing here blocks another item.
 >
 > - 🐞 **Measured 2026-12-04, and it leaks, on unseen code too** (`LIMITATIONS.md` §4.2): on two
->   never-published trees Opus named the domain in 4 of 6 husk replies and gave back 131 of 180
->   sampled names exactly (Sonnet 3 of 6, 104); on the corpus, 15 of 18 and 425 of 540. Not fixed.
-> - 🔬 **Which channel carries it is read off the replies, not ablated.** They point at plain
->   numeric literals for the domain and name length for library names. Untested: the same attack
->   with numbers masked, and with pseudonym lengths padded. No paid key needed
->   (`evals/attack_workspace.py`); it needs a new arm and a newly written control tree, since
->   `evals/fixtures/` stops being unseen once published.
+>   never-published trees the domain was named in 7 of 12 husk replies, and of 23 sampled
+>   domain-specific names (each asked three times) Opus recovered 30 of 69 and Sonnet 16 of 69.
+>   Library and generic names came back far more often and were never the secret. Not fixed.
+> - 🔬 **Channel ablation: first result, n too small to size anything.** With numbers zeroed the
+>   domain was named in 3 of 12 replies, and with name lengths flattened as well in 5 of 12,
+>   against 7 of 12 as shipped; domain-specific names 22 and 18 of 138 against 46. Plain numbers
+>   gave `kilnledger` away (3 of 6, then 1 of 12) and were not needed for `hivebook` (Opus 9 of
+>   9). Library names survive everything (173 of 182 from structure alone). Open: more trees and
+>   repeated calls per cell (one call each so far, and replies swing from 0 to 8 names); a control
+>   tree not written by the attackers' model family; lengths flattened with numbers left in. No
+>   paid key needed (`evals/attack_workspace.py --arms`); a repeat needs a newly written control
+>   tree, since `evals/fixtures/` stops being unseen once published.
 > - ⬜ **Owner: ratify or reverse the defaults** — external import paths and numeric literals stay
 >   in plain text; `--keep-external-names` is opt-in; the run makes its own key when `FPE_KEY` is
 >   unset; non-source files are left out rather than husked.

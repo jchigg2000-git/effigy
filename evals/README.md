@@ -32,12 +32,12 @@ noticing.
 | `run_smell_loop.py` | The diagnostic-validity loop: does a husk still smell the same? |
 | `husk_tree.py` | Husks the whole corpus tree with one model, preserving directory structure, so repository-level defects stay visible to a multi-file reviewer. |
 | `husk_paths.py` | Husks the file paths of an already-husked tree and makes its imports resolve; writes `_path_map.json` (gitignored) beside the tree. |
-| `attack_workspace.py` | **The workspace attack.** Husks whole trees with the blind-edit workspace (`husk-api/app/workspace.py`), hands each to an attacker through the local `claude -p` CLI (no tools, no settings, an empty working directory) and scores what comes back against the husk's own maps: the domain in free text, business vocabulary, the names behind sampled pseudonyms and the text behind sampled placeholders, with the unhusked tree as the baseline arm. `build` makes no model call; `attack` resumes and holds an invocation budget for the life of the run directory; `score` writes `summary.md`. Not an RSCH-1 arm: whole trees, no menu, no BLIND floor. |
+| `attack_workspace.py` | **The workspace attack.** Husks whole trees with the blind-edit workspace (`husk-api/app/workspace.py`), hands each to an attacker through the local `claude -p` CLI (no tools, no settings, an empty working directory) and scores what comes back against the husk's own maps: the domain in free text, business vocabulary, the names behind sampled pseudonyms and the text behind sampled placeholders, with the unhusked tree as the baseline arm. Sampled names are scored in three kinds (library, generic, domain) from the hand labels in `fixtures/name_classes.json`; the domain kind is the headline. Opt-in ablation arms (`--arms husk.nonum,husk.shape,...`) zero every numeric literal and, for `.shape`, flatten every pseudonym to one width: the structure-only baseline. `build` makes no model call; `attack` resumes and holds an invocation budget for the life of the run directory; `score` writes `summary.md`. Not an RSCH-1 arm: whole trees, no menu, no BLIND floor. |
 | `canonicalize.py` + `canon/` | The RSCH-1B canonicaliser (pre-registration A4): strips identifiers, strings, comments and JSX text from one Go or TS/TSX file. `canon/canon_go` is a gitignored binary — build it with `(cd evals/canon && go build -o canon_go ./canon_go.go)`. |
 | `structure_probes.py` / `structure_probes.json` | Model-free probes of the canonicalised artifacts (RSCH-1B); the JSON is the script's committed output, regenerated 2026-11-27 after the 2026-09-26 gate fix (see below). |
 | `permutation_baseline.py` | Permuted-null correction for attacker answer bias; folded into `score_rsch1.py` §2b. p is (b+1)/(m+1); a cell whose files all carry one domain is reported as not computable. |
 | `domains.json` | The six declared source domains; read by `run_rsch1.py`, `kappa_judge.py` and `verify_domains.py`. |
-| `fixtures/` | Control trees for `attack_workspace.py --src`, outside the corpus and its manifest: `hivebook/` (Go and TSX) and `kilnledger/` (Python), each with a `<name>.json` beside it carrying its label and authored leak terms. They were written on 2026-12-04 and attacked before they were ever published, to tell inference from recall of the public corpus (`20261204T171000Z-workspace-attack-control/`); once they are published, a repeat of that check needs a newly written tree. |
+| `fixtures/` | Control trees for `attack_workspace.py --src`, outside the corpus and its manifest: `hivebook/` (Go and TSX) and `kilnledger/` (Python), each with a `<name>.json` beside it carrying its label and authored leak terms. They were written on 2026-12-04 and attacked before they were ever published, to tell inference from recall of the public corpus (`20261204T171000Z-workspace-attack-control/`); once they are published, a repeat of that check needs a newly written tree. `name_classes.json` holds one hand label (library, generic or domain) for every name the attack samples at its default seed, in the corpus trees as well as these two, with the rule it was assigned by. |
 | `tests/` | Offline pytest suite for the runner, scorer and canonicaliser — see *Tests* below. |
 | `runs/` | One directory per run. Layout depends on which script wrote it — see below. |
 
@@ -68,6 +68,7 @@ then `summary.json` and `summary.md`; the prompts themselves are rebuilt from th
     python3 evals/attack_workspace.py build  --run evals/runs/<id>   # no model call
     python3 evals/attack_workspace.py attack --run evals/runs/<id> --models sonnet,opus --budget 60
     python3 evals/attack_workspace.py score  --run evals/runs/<id>
+    # ablation arms are opt-in: add e.g. --arms husk.nonum,husk.shape to attack
 
     # RSCH-1, the pre-registered re-identification experiment
     python3 evals/verify_domains.py                                  # gate the corpus first
@@ -81,14 +82,14 @@ then `summary.json` and `summary.md`; the prompts themselves are rebuilt from th
 
 ## Tests
 
-`evals/tests/` holds 29 offline tests of the runners, the scorers and the canonicaliser. No test
+`evals/tests/` holds 30 offline tests of the runners, the scorers and the canonicaliser. No test
 makes a network call: every model client is replaced by a stub, and where a test sets an endpoint
 it is a closed local port. Run them from the repo root with the `husk-api` virtualenv, which has
 pytest; `conftest.py` puts `evals/` on `sys.path`, the way the scripts import each other.
 
     husk-api/.venv/bin/python -m pytest -q evals/tests
 
-Ten of the 29 skip on a fresh clone: three need Node and `corpus/stacks/app/node_modules/typescript`
+Ten of the 30 skip on a fresh clone: three need Node and `corpus/stacks/app/node_modules/typescript`
 (`npm ci --prefix corpus/stacks/app`), and seven need the gitignored `evals/canon/canon_go` binary and
 `gofmt`. Each test fails on the code as it stood before the fix it covers (2026-09-26, or
 2026-11-27 for HAR-7, the stale-binary check and G11's import paths), except one guard: a real
@@ -97,7 +98,7 @@ harness, not a fix.
 
 | file | covers |
 | --- | --- |
-| `test_attack_workspace.py` | the workspace attack with a scripted attacker: husk prompts hold no sampled original and the baseline holds them all; replies are scored by count; the invocation budget holds across resumes; a transport failure is re-asked and an answer is not |
+| `test_attack_workspace.py` | the workspace attack with a scripted attacker: husk prompts hold no sampled original and the baseline holds them all; replies are scored by count; the invocation budget holds across resumes; a transport failure is re-asked and an answer is not. A second test: ablation arms join an existing run without moving what it recorded, `.nonum` holds no number, `.shape` holds no pseudonym, and names are counted by kind |
 | `test_harness_gate_race.py` | each `llm-translation` arm keeps its own gate state under six worker threads |
 | `test_harness_attack_resume.py` | a transport failure neither spends the §6.1 retry nor stays cached |
 | `test_harness_resume_provenance.py` | a resume keeps the first `config.json`; gate refusals are kept and retried errors preserved |

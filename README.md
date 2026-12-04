@@ -197,21 +197,27 @@ Three things are enforced, and each has a test in
   conflict and is left alone.
 
 **What it does not do: hide the problem domain.** It removes the author's
-vocabulary from the bytes, and a capable reader puts much of it back. Structure
+vocabulary from the bytes; a capable reader works out the subject about half
+the time, and then puts back about half of the names that carry it. Structure
 is kept on purpose, and item 2 under *Status* below is the measurement that
 structure alone identifies the domain well above chance.
 ~~No experiment in this repository has attacked a workspace husk, so treat it as
 failing RSCH-1 until one does.~~ *[2026-12-04: one has, with two attacker tiers
 (Sonnet and Opus). On two synthetic trees written that day and never published,
-so not something a model could remember, Opus named the domain in 4 of 6
-replies and gave back 131 of 180 sampled names exactly (Sonnet: 3 of 6 and 104)
-and 22 of 90 sampled strings (Sonnet: 14). On the six public corpus trees the
-figures are higher: 15 of 18 replies, 425 of 540 names, 109 of 270 strings.
-The plain numbers give the domain away and the domain gives the names; when the
-domain is misread, library names still come back from length and call shape.
-Authored prose, invented proper nouns and, in 47 of 48 replies, the project's
-own name did not come back. `LIMITATIONS.md` §4.2. Treat a husk as readable by
-the model you hand it to.]* Numbers, external import paths, tool directives
+so not something a model could remember, the domain was named in 7 of 12
+replies across both tiers, about half. Of 23 sampled domain-specific names,
+each asked in three arms, Opus recovered 14, 9 and 7 exactly (43% overall) and
+Sonnet 5, 6 and 5 (23%); single replies ranged from 0 to 8 of the 10 or 13
+names in one tree. Library names came back almost always (180 of 182) and
+generic names such as `total` mostly (88 of 120): those were never the secret.
+With every number zeroed and every name length flattened, structure alone
+still named the domain in 5 of 12 replies and gave back 173 of 182 library
+names and 18 of 138 domain-specific ones. Authored prose, invented proper
+nouns and, in 47 of 48 replies, the project's own name did not come back. n is
+small (2 trees, one call per cell), the trees were written by a model related
+to the attacker, and the public corpus scored higher (about two thirds of its
+domain-specific names), which may be recall. `LIMITATIONS.md` §4.2. Treat a
+husk as readable by the model you hand it to.]* Numbers, external import paths, tool directives
 (`//go:embed schema.sql`) and each language's keyword and builtin lists stay in
 plain text; `effigy husk` prints what it left, measured on the husk it wrote.
 Files that are not source code in a supported language are left out, so the
@@ -320,9 +326,11 @@ The seven things a reader should know before trusting anything in this repo:
    recorded results was chained by the eval harness, not by the API.
    *[2026-12-03: the workspace CLI composes them and also hides comment prose.
    The API is unchanged, and the workspace's output is not what any RSCH-1 arm
-   measured. 2026-12-04: it has its own attack, outside RSCH-1, and 58% to 79%
-   of the sampled hidden names came back, on never-published code as well as
-   on the corpus: `LIMITATIONS.md` §4.2.]*
+   measured. 2026-12-04: it has its own attack, outside RSCH-1. On two
+   never-published trees 43% (Opus) and 23% (Sonnet) of the sampled
+   domain-specific names came back, with the domain named in 7 of 12 replies;
+   library and generic names, which were never the secret, came back far more
+   often. n is 2 trees and 23 such names: `LIMITATIONS.md` §4.2.]*
 5. **The verifier does not exist.** The design's own method section calls it
    "the load-bearing piece" and calls prompt-only enforcement of the
    pathology-anchor invariant "a category error." Nothing computes CPG
