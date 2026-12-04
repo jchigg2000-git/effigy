@@ -36,6 +36,7 @@ diagnosis of the husk stays valid for the source.
 | Path | What it is |
 |------|------------|
 | **`husk-api/`** | **The product.** A Python 3.11+ / FastAPI service that runs the husking transforms. Everything else in this repo is either a test corpus or design/research material. |
+| `effigy` | Launcher for the **workspace CLI** (`husk-api/app/cli.py`): husk a whole tree, let a model edit the husk, land its edits on the source. See [Blind-edit workspace](#blind-edit-workspace). |
 | `corpus/` | **The test corpus** — code the husker runs *against*, not part of effigy's product. `corpus/stacks/` is a synthetic public-library inter-branch catalog and circulation app (Go 1.22 + chi + SQLite, React/Vite/TypeScript SPA) generated from its own `SPEC.md`. |
 | `evals/` | The evaluation harness, its offline tests (`evals/tests/`) and its committed runs. Every empirical claim in this repo is sourced from `evals/runs/`. |
 | `docs/` + root `*.md` | Design and research docs (working paper, algorithm catalog, handoffs, architecture diagrams). |
@@ -79,7 +80,8 @@ All three are registered plugins in `husk-api/app/solutions/`, addressed by slug
 Read this before assuming any of them is a complete husk. The two deterministic
 solutions destroy exactly the half the other preserves, and they do **not**
 compose in the shipped service — `POST /husk/{slug}` runs exactly one solution
-and there is no pipeline.
+and there is no pipeline. (Since 2026-12-03 the [workspace CLI](#blind-edit-workspace)
+composes them over a directory tree, outside the HTTP API.)
 
 | | Identifiers | String literals | Comments | Import paths | Structure |
 |---|---|---|---|---|---|
@@ -148,6 +150,64 @@ The shipped default `LLM_MODEL` is `qwen2.5-coder:14b`, the model the service
 was first built against. The recorded evidence favours the 7B (item 6 under
 *Status* below), so set `LLM_MODEL` deliberately rather than relying on the
 default.
+
+## Blind-edit workspace
+
+The API takes one string and gives a diagnosis back. The workspace CLI is the
+write path: it husks a **whole tree**, a model (or you) edits the husk, and the
+edits land on the real source as an ordinary diff.
+
+```sh
+rsync -a --exclude node_modules corpus/stacks/ /tmp/stacks-src/   # scratch copy; the corpus is hash-pinned
+./effigy husk /tmp/stacks-src -o /tmp/stacks-husk
+find /tmp/stacks-husk -type f | head        # no source name left in a path
+
+# Stand in for the model: rename one method everywhere, seeing only the husk.
+old=$(grep -rhoE '^func \(s \*\w+\) [A-Za-z]\w*[0-9]\w*' /tmp/stacks-husk | head -1 | awk '{print $NF}')
+grep -rlw "$old" /tmp/stacks-husk | xargs perl -pi -e "s/\b$old\b/fetchShelvedItem/g"
+
+./effigy land /tmp/stacks-husk              # the diff, in real names, on real paths
+./effigy land /tmp/stacks-husk --apply && (cd /tmp/stacks-src/api && go test ./...)
+```
+
+`effigy husk` composes the deterministic transforms, which the API does not:
+comment prose and string literals become placeholders (`<CMT:4>`, `<SQL:65>`,
+`<TODO:0>`; one content, one placeholder, across every file), identifiers
+become `fpe` pseudonyms, and directory names, file names and in-tree import
+paths are enciphered with the same cipher as the identifiers, so
+`"app/internal/store"`, the `store/` directory and `store.Open` all carry one
+pseudonym and the husk resolves against itself. Code inside an f-string or a
+template literal stays code, so a rename reaches it. `effigy land` restores only the
+lines the editor changed and copies every other line from the source. Run on
+2026-12-03, the commands above landed the rename on the real method at its
+definition and each call site, and the scratch copy's own Go tests passed
+afterwards (an observation of one run, not a test in the suite).
+`--keep-external-names` leaves standard-library and third-party names readable
+(`http.StatusNotFound`), at a cost `LIMITATIONS.md` §4.1 spells out.
+
+Three things are enforced, and each has a test in
+`husk-api/tests/test_workspace.py`:
+
+- **Round trip.** A file is written to the husk only after its husk has been
+  reversed to its source byte for byte. All 80 Go and TS/TSX corpus files pass;
+  a file that does not is left out and reported, never shipped approximately.
+- **Protected terms.** `--protect TERM` refuses the whole run if `TERM` survives
+  anywhere in the husk, contents or paths.
+- **No silent overwrite.** A source file that changed after it was husked is a
+  conflict and is left alone.
+
+**What it does not do: hide the problem domain.** It removes the author's
+vocabulary. Structure is kept on purpose, and item 2 under *Status* below is
+the measurement that structure alone identifies the domain well above chance.
+No experiment in this repository has attacked a workspace husk, so treat it as
+failing RSCH-1 until one does. Numbers, external import paths, tool directives
+(`//go:embed schema.sql`) and each language's keyword and builtin lists stay in
+plain text; `effigy husk` prints what it left, measured on the husk it wrote.
+Files that are not source code in a supported language are left out, so the
+husk parses but does not build. The state directory written beside the husk
+(`OUT.effigy-state/`) holds every hidden name and string in plain text: it
+never goes where the husk goes. Full list: `LIMITATIONS.md` §4.1; usage and
+options: `husk-api/README.md`.
 
 ## Where to read next
 
@@ -226,7 +286,10 @@ The seven things a reader should know before trusting anything in this repo:
    failed** *(E11)* — it carried no source or blind arm, so its verdicts are NOT
    COMPUTABLE and these are permuted-baseline figures, not §8 verdicts. Coverage
    111 of 120 (forced choice).
-3. **Nothing husks file paths.** RSCH-1 shows its attacker the bytes and the
+3. **~~Nothing husks file paths.~~** *[2026-12-03: the workspace CLI enciphers
+   directory names, file names and in-tree import paths; the HTTP API still does
+   not, and no experiment here has measured the path channel either way.]*
+   RSCH-1 shows its attacker the bytes and the
    language and nothing else — no path, no filename, no directory layout —
    deliberately, and flatteringly to the husk. So no result here may be read as
    "the husk does not leak the source domain," only as its *contents*, at this
@@ -236,6 +299,9 @@ The seven things a reader should know before trusting anything in this repo:
    preserve comments verbatim. `POST /husk/{slug}` runs exactly one solution, so
    they do not compose in the shipped service — the `composed` arm in the
    recorded results was chained by the eval harness, not by the API.
+   *[2026-12-03: the workspace CLI composes them and also hides comment prose.
+   The API is unchanged, and the workspace's output is not what any RSCH-1 arm
+   measured.]*
 5. **The verifier does not exist.** The design's own method section calls it
    "the load-bearing piece" and calls prompt-only enforcement of the
    pathology-anchor invariant "a category error." Nothing computes CPG
@@ -248,7 +314,8 @@ The seven things a reader should know before trusting anything in this repo:
    caller's source verbatim where the 7B returned **15%**, so the 7B remains the
    recommendation. The `llm-translation` fidelity results rest on three single
    files; multi-file husking exists only as eval-side harnesses, never in the
-   shipped API, which takes one string and returns one string.
+   shipped API, which takes one string and returns one string. *[2026-12-03:
+   and in the workspace CLI, for the deterministic transforms only.]*
 7. **`llm-translation` output is not byte-stable**, so a husk cannot be
    reproduced on demand.
 

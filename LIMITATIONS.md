@@ -5,7 +5,8 @@ strict subset — if the two ever disagree, this file is correct and the README 
 applies to `docs/working-paper.md` and `docs/draft-1.md`.
 
 Last reviewed: 2026-09-26 — the audit errata below, and §5, §6, §10 and §11 updated. Previously
-2026-08-30. (§2.0.2 records RSCH-1B, run 2026-08-20.)
+2026-08-30. (§2.0.2 records RSCH-1B, run 2026-08-20.) 2026-12-03: §4.1 added for the workspace
+CLI, with dated pointers from §3 and §4; nothing else was re-reviewed.
 
 ---
 
@@ -556,7 +557,10 @@ of one source-domain term across the paths.
 
 **The source domain was recoverable from `ls -R` alone, without opening a single
 file.** Any deployment that husks a repository rather than a snippet has to
-rename the tree separately; nothing in this project does that for you.
+rename the tree separately; ~~nothing in this project does that for you.~~
+*[2026-12-03: the workspace CLI does, deterministically: §4.1. The HTTP API
+still does not, and the next paragraph stands as written: no experiment here has
+attacked a husk with its paths enciphered.]*
 
 **RSCH-1 deliberately closes this channel in its harness, and that is flattering
 to the husk.** The re-identification experiment shows its attacker the artifact's
@@ -576,6 +580,116 @@ measured above, not there.
 mode. The design catalog marks the O1×I4 pairing as invalid outright; O1×I3 (`fpe` after
 `literal-tagging`) is marked compatible, but you would have to chain the two calls yourself, and no
 recorded evaluation covers the composition.
+
+*[2026-12-03: all of the above is still true of the HTTP API. The workspace CLI composes the
+deterministic transforms over a tree; §4.1 says what that does and does not change.]*
+
+### 4.1 The workspace CLI composes them over a tree, and can land edits (2026-12-03)
+
+`./effigy husk SRC -o OUT` (`husk-api/app/workspace.py`) husks every supported source file under a
+directory: comment prose and string literals become placeholders, identifiers become `fpe`
+pseudonyms, and directory names, file names and in-tree import paths are enciphered with the same
+cipher. `./effigy land OUT` carries edits made to that husk back onto the source.
+
+**What is enforced, each by a test in `husk-api/tests/test_workspace.py`:**
+
+- A file is written only after its husk reverses to its source byte for byte. 80 of 80 corpus files
+  pass at crumb 1 (Go and TS/TSX, all six domains), and one deliberately awkward file for each other
+  lexer passes at every crumb level. A file that fails is left out and named, not shipped
+  approximately. (Run by hand on 2026-12-03 the corpus also passed at crumbs 0, 2 and 3; that is
+  not in the suite.)
+- Every transform keeps the newline count, so landing replaces only the lines the editor changed
+  and copies the rest from the source. A source that changed after husking is a conflict.
+- A term declared with `--protect` that survives anywhere in the husk, contents or paths, refuses
+  the run before anything is written. That includes the words of an in-tree import path that were
+  spared rather than enciphered.
+- Code embedded in a Python f-string stays in the husk as code, with its names enciphered and the
+  text around it hidden, so a rename made in the husk reaches it. A Go test file and an in-tree
+  import that the editor adds land under real names, short pseudonyms included.
+- `land --into` refuses a target that contains, or sits inside, the husk or the state directory.
+- On the corpus husk at crumb 1: every identifier left in plain text is on the spared lists of
+  item 2 below;
+  no comment or literal line of three or more words survives; no source path word survives in a
+  husked path; every Go husk parses (`gofmt -e`).
+
+**What it does not do.**
+
+1. **It does not hide the problem domain, and its privacy is unmeasured.** No RSCH-1 arm is this
+   transform. Its nearest measured relatives both fail: `composed` (§2, ceiling) and RSCH-1B's
+   structure-only form (§2.0.2), which had no identifier, literal or comment left and was still
+   identified well above its permuted baseline. The workspace preserves that same structure on
+   purpose. Treat a workspace husk as failing RSCH-1's §8 criterion until an attack on one is
+   recorded.
+2. **These stay in plain text**, and `effigy husk` prints them as measured on the husk it wrote:
+   - the keyword and builtin lists `fpe` spares, for every language present in the tree (in a
+     mixed tree the lists are unioned, so a name is treated the same in every file), plus the 100
+     two-letter string-prefix shapes (`rb`, `tt`, ...) when used as names. At crumb 3 `fpe`
+     also spares most short names, in paths as in code: 13 path words are enciphered across the
+     corpus at crumb 3 against 70 at crumb 1;
+   - **every numeric literal outside a string.** §3's finding that numeric keys are the strongest
+     re-identification handle applies in full: an account number written as an integer survives;
+   - external import paths. A private package named in one is exposed: this is what `--protect`
+     is for. `--protect` looks at what is plain, not inside pseudonyms, and only for the exact
+     term, case-insensitively: it is a backstop for names you know, not a detector;
+   - comments a tool reads (`//go:build`, `# type: ignore`, `// eslint-disable...`), with their
+     arguments. The corpus husk keeps `//go:embed schema.sql`, a source file name;
+   - one-character names, character literals, `'use client'`-style prologues, file extensions, the
+     stems `index`, `__init__`, `__main__`, `conftest` and `mod`, and Go's `_test` suffix;
+   - shape: directory depth, file count, file and line lengths. `fpe` is length-preserving, so the
+     length of every identifier and path word survives.
+3. **Other files are left out, not husked:** `go.mod`, `package.json`, SQL, HTML, CSS, Markdown,
+   data. 28 tracked files in the corpus. So a husk parses but does not build, and anything that lives only
+   in those files (a schema, a route table in JSON) is invisible to the reviewer.
+4. **Go husks parse; they do not compile.** Exportedness is capitalisation and `fpe` does not keep
+   case, and the module file is not there.
+5. **Code embedded in a literal is kept only where `fpe` can read it:** Python f- and t-strings,
+   JS/TS template literals, C# interpolated strings and Kotlin string templates. There the code
+   stays, enciphered, and each run of text around it becomes its own placeholder. The hole's
+   format spec stays in plain text (`:>10.2f`, `,-20:N2`, a date pattern). Every other
+   interpolation (Ruby `#{}`, shell, PHP, Scala, Swift) is hidden whole with its code, and so is
+   any literal that could not be split so that the lexer still sees the same holes. A name used
+   inside one of those is not in the husk, so **a rename made in the husk does not reach it and
+   lands as broken code.** Nothing counts or reports those literals. Only the Python case is in
+   the suite; C#, Kotlin and nested JS templates were run by hand on 2026-12-03.
+6. **`--keep-external-names` is a text scan, not a resolver**, and covers Go, JS/TS and Python
+   only. It spares the bindings of external imports and the members read off them, everywhere in
+   the tree. A local that shadows an import has its members spared too, and a source symbol that
+   shares a name with an external one is left plain: on the corpus it leaves the repository's own
+   `Server` type in plain text because `http.Server` is used. Without the flag, standard-library
+   names are pseudonyms too, so an editor can restructure code but cannot know which API it is
+   calling.
+7. **Landing is line-based and literal.** Whatever the editor typed is what lands; nothing checks
+   that it compiles or means what was intended. A pseudonym the editor mentions in a new comment or
+   string is restored, except one under five characters that is shaped like an ordinary word, which
+   is left as typed. A new import is restored as a path, every word of it, when it is a relative
+   JS/TS specifier or sits under the tree's Go module path; a new C include, and anything else, is
+   prose. **A new name the editor picks that happens to equal an existing pseudonym lands as that
+   pseudonym's original**; nothing detects it. A placeholder moved into a different kind of string
+   keeps its text but not that string's escaping rules. Deletions are held back unless `--delete`
+   is given. `--apply` writes file by file and is not atomic: if a write fails partway, the files
+   already written are recorded as landed and the rest are not, and a file whose state could not be
+   updated shows up as a conflict on the next `land`.
+8. **The state directory is the secret.** `OUT.effigy-state/manifest.json` holds every identifier,
+   literal and comment in plain text (mode 0600 in a 0700 directory), with a pristine copy of the
+   husk. Sending it with the husk undoes the husk. The run refuses a state directory inside the
+   husk; nothing stops a caller copying it there afterwards.
+9. **Two known tokenizer faults, not fixed.** Both were found by a code review on 2026-12-03 and
+   reproduced by hand.
+   - JS/TS import specifiers are found by a text scan that also reads comments. A specifier
+     quoted in a comment (`// copied from 'billingLedger'`) is counted as an import, so the first
+     string literal equal to it is left in plain text (or enciphered as a path, if it looks
+     relative). The run's report lists it under external imports.
+   - `fpe`'s tokenizer applies backslash escapes inside a C# verbatim string, so one that ends in a
+     backslash (`@"C:\exports\"`) never closes, and strings and code are swapped for the rest of
+     the file. Code is then hidden as text, and the words of later messages are treated as names:
+     enciphered, except any on a spared list, which stay in plain text. The husk still reverses
+     exactly, so the gate does not catch it. This predates the workspace and affects `/husk` with
+     `fpe` too.
+10. **Evidence is narrow.** The suite covers the corpus and one sample per other language. An
+   unrecorded soak over about 300 third-party Python and JS files in this checkout's own
+   dependencies refused none, across 25 keys; that is an observation, not a committed result.
+   When `FPE_KEY` is unset the run puts a random key in the process environment for its duration,
+   so `husk_tree` is not safe to call from several threads at once.
 
 ## 5. There is no verifier
 

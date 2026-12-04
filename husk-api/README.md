@@ -100,6 +100,71 @@ opt-in, returned only when you ask for it, and the (stateless) service never
 logs or persists it. The UI keeps the map in the browser tab and never sends
 it back.
 
+## Blind-edit workspace (CLI)
+
+`app/workspace.py`, driven by `app/cli.py`. Not an HTTP endpoint: it reads and
+writes directories. From a checkout run `../effigy` (the launcher at the repo
+root); after `pip install -e .` the same thing is on the path as `effigy`.
+
+    effigy husk SRC -o OUT [--state DIR] [--crumb 0-3] [--protect TERM]...
+                           [--spare WORD]... [--keep-external-names]
+    effigy land OUT [--state DIR] [--into SRC] [--apply] [--delete]
+
+`husk` writes two directories. `OUT` is the husk: one file per supported source
+file (`.py .pyi .go .js .jsx .mjs .cjs .ts .tsx .c .h .cc .cpp .cxx .hpp .hh
+.hxx .java .kt .kts .cs .rs`), under enciphered paths, plus `EFFIGY.md`, a note
+telling an editor what pseudonyms and placeholders are and how to treat them.
+`OUT.effigy-state/` (or `--state`) is private: `manifest.json` holds the
+pseudonym, placeholder, import-path, module-path and path-word maps in plain text, and
+`pristine/` holds a copy of the husk as written. Dot-directories,
+`node_modules`, `vendor`, `dist`, `build`, `target`, virtualenvs and symlinks
+are skipped; files of any other type are left out and counted.
+
+Per file, in order: comment prose becomes `<CMT:n>` (or `<TODO:n>`, `<FIXME:n>`,
+`<HACK:n>`, `<XXX:n>`, `<BUG:n>`, `<NOTE:n>`, `<WARNING:n>`, `<DEPRECATED:n>`
+when the comment opens with that marker; at crumb 0 always `<CMT:n>`); string
+literals become `literal-tagging`'s placeholders; then `fpe` enciphers the
+identifiers. Numbering is tree-wide, so the same text is the same placeholder
+in every file. A literal or comment of several lines keeps its line count:
+continuation lines read `<SQL:65+1>`, `<SQL:65+2>`. In a literal whose embedded
+code `fpe` reads (a Python f-/t-string, a JS/TS template, a C# interpolated
+string, a Kotlin template), the code stays and is enciphered, and each run of
+text around it gets its own placeholder: `f"<MSG:0>{Xq3ab!r}<MSG:1>"`. Comments a tool reads (`//go:build`,
+`# noqa`, `// @ts-ignore`, ...), shebangs, empty strings, character literals
+and `'use client'`-style prologues are kept. An import path that names
+something inside the tree (a Go path under the module in the nearest `go.mod`,
+a relative JS/TS specifier, a quoted `#include` that resolves) is enciphered
+segment by segment with the identifier cipher, as directory and file names
+are; any other import path is kept as written.
+
+| Option | Effect |
+| ------ | ------ |
+| `--crumb N` | As the API's `crumb_level`: which identifiers `fpe` spares and how much a literal placeholder says. Default 1. |
+| `--protect TERM` | Refuse the run, writing nothing, if `TERM` (3+ characters, case-insensitive) is anywhere in the husk or its paths. Repeatable. |
+| `--spare WORD` | Leave this identifier in plain text. Repeatable. |
+| `--keep-external-names` | Leave the bindings of external imports, and the members read off them (`http.StatusOK`, `useState`), in plain text. A text scan over Go, JS/TS and Python; see `LIMITATIONS.md` §4.1 item 6 before using it. |
+| `--apply` | (`land`) Write the changes. Without it `land` prints the diff and writes nothing. |
+| `--delete` | (`land`, with `--apply`) Also delete source files the husk deleted. |
+| `--into SRC` | (`land`) Land onto this tree instead of the one that was husked. |
+
+`FPE_KEY` is used when set. Otherwise the run enciphers under a random key that
+is discarded when it ends (`key: random-per-run`): the maps in the state
+directory are what reverse the husk, so the key is not needed again, and
+`FPE_DEMO_KEY` in a local `.env` is never what enciphers a tree.
+
+`land` compares the husk with `pristine/`. An unchanged file is skipped. For a
+changed file it restores the edited husk to real names and replaces, in the
+source, exactly the lines that differ from `pristine/`; every other line is the
+source's own. A file the editor added is restored whole and its path is mapped
+back word by word. `--apply` then records the edited husk as the new pristine
+copy, so the same husk can be edited and landed again. Exit status is 1 when a
+file was refused (`husk`) or a conflict was found (`land`), 2 when the run
+itself was refused.
+
+Guarantees, their tests and the limits are in the root `README.md` and
+`LIMITATIONS.md` §4.1. The short version: it removes vocabulary and proves it
+can put it back; it does not hide what kind of system the code is.
+
 ## Solutions
 
 Registered solutions (see `GET /solutions` for the live list):
@@ -123,6 +188,9 @@ What each solution adds to `meta`, beyond its counts:
 - `fpe` — `pseudonym_collisions` counts two identifiers that would share a
   pseudonym, and since 2026-09-26 also a crumb-3 pseudonym equal to a token
   left in plain text; with `options.emit_map` either one is refused.
+  `options.spare` (a list of strings) names extra identifiers to leave in
+  plain text, and no pseudonym is ever one of them; `meta.caller_spared_words`
+  counts the list. Anything but a list of strings is refused.
   `non_ascii_identifiers` counts distinct non-ASCII identifiers enciphered
   (always present, 0 for ASCII input). Some pseudonyms changed on 2026-09-26,
   so a map saved earlier under the same `FPE_KEY` goes stale for those tokens
@@ -281,13 +349,13 @@ Other variables:
 
     pytest
 
-173 tests, offline: model clients are mocked, and `tests/conftest.py` strips
+184 tests, offline: model clients are mocked, and `tests/conftest.py` strips
 every `HUSK_CHECK_*` and `LLM_*` variable, plus `FPE_KEY`, `FPE_DEMO_KEY`,
 `FPE_ALLOW_EPHEMERAL_KEY` and `EFFIGY_ENV`, that a local `.env` would set, so
 the suite runs against the documented defaults.
 By file: `test_fail_closed_acceptance.py` 65, `test_llm_translation.py` 27,
-`test_fpe.py` 26, `test_dehusk.py` 18, `test_literal_tagging.py` 19,
-`test_service_hardening.py` 12, `test_contract.py` 6.
+`test_fpe.py` 27, `test_dehusk.py` 18, `test_literal_tagging.py` 19,
+`test_service_hardening.py` 12, `test_workspace.py` 10, `test_contract.py` 6.
 
 ## Adding a solution
 

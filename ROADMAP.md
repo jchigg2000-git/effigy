@@ -86,6 +86,8 @@ a parked item as a blocker is misreading this file.
 >    would be refused. Cost: small, but it can only be calibrated on the Go/TS runs.
 > 5. **`literal-tagging` import-graph design (SOL-8).** Keyed import segments, opt-in. Cost: medium;
 >    relative imports need the file path, which the API does not carry.
+>    *2026-12-03:* the workspace CLI does this at tree scope, where the path is known (in-tree
+>    import paths are enciphered with the identifier cipher). The question for the API stands.
 > 6. **Cluster-aware intervals (STAT-8).** Replicated-cell Wilson brackets are ~30% too narrow
 >    (Kimi [0.68, 0.86] vs [0.65, 0.91]); §9 registers Wilson, so a descriptive column or a note.
 > 7. **JSX text in `fpe` (SOL-6):** pass it through, or encipher it under a separate key.
@@ -97,6 +99,28 @@ a parked item as a blocker is misreading this file.
 >
 > #### Next research action — unchanged
 > **Re-scope `docs/working-paper.md` §4.2 before RSCH-2.** E10 moves RSCH-1B's figures, not its answer.
+
+> ### 🔶 2026-12-03 — blind-edit workspace shipped, UNVERIFIED; built unattended, not ratified
+> `./effigy husk SRC -o OUT` composes the deterministic transforms over a tree (comments, literals,
+> identifiers, paths, in-tree imports) and `./effigy land OUT` carries edits made to the husk back
+> to the source. `husk-api/app/workspace.py`, `app/cli.py`, 10 tests; limits in `LIMITATIONS.md`
+> §4.1; choices recorded in `DECISIONS.md` 2026-12-03. Nothing here blocks another item.
+>
+> - 🔬 **Its privacy is unmeasured.** No RSCH-1 arm is this transform. An attack on workspace husks
+>   (contents, then contents with the enciphered paths shown) is paid model calls: owner's call.
+> - ⬜ **Owner: ratify or reverse the defaults** — external import paths and numeric literals stay
+>   in plain text; `--keep-external-names` is opt-in; the run makes its own key when `FPE_KEY` is
+>   unset; non-source files are left out rather than husked.
+> - ⬜ **Not built:** the same transform as an API solution (the API still runs one solution on one
+>   string); a real resolver behind `--keep-external-names` (the canonicaliser in `evals/canon` has
+>   one for Go and TS); husking `go.mod`, `package.json`, SQL and other non-source files; keeping
+>   Go exportedness so a husk compiles; a recorded run with a model, not a script, doing the edit.
+> - 🐞 **Known faults, open** (`LIMITATIONS.md` §4.1 items 5, 7, 9; found by review 2026-12-03):
+>   `fpe`'s tokenizer mis-reads a C# verbatim string ending in a backslash, which swaps strings and
+>   code for the rest of that file (also affects `/husk` with `fpe`); the JS/TS import scan reads
+>   comments; interpolation `fpe` cannot read (Ruby, shell, PHP, Scala, Swift) is hidden whole, so a
+>   rename in the husk misses names used inside it; `land --apply` is not atomic; a new name equal
+>   to an existing pseudonym is restored as that pseudonym's original.
 
 ## §1 Research track (unbuilt)
 
@@ -145,6 +169,9 @@ amendment A5 for the permutation denominator; gate calibration for copied commen
 `literal-tagging` import-graph design; cluster-aware intervals; JSX text in `fpe`. None blocks
 another item.
 
+**Open, owner (2026-12-03):** ratify or reverse the workspace CLI's defaults, and decide whether to
+pay for an attack on its husks — §0's 2026-12-03 block. Blocks nothing.
+
 Ratified decisions live in `DECISIONS.md` (append-only; cited by date + title):
 
 - 2026-04-30 (approx.) — Retire `crumb_level` as `llm-translation`'s target-selection knob
@@ -156,6 +183,7 @@ Ratified decisions live in `DECISIONS.md` (append-only; cited by date + title):
 - 2026-08-31 — Regenerate the one drifted manifest entry, having established it is bookkeeping
 - 2026-09-01 — Publication addendum: references that do not resolve in the published tree
 - 2026-09-26 — Audit fixes ship; affected published figures get errata, not rewrites
+- 2026-12-03 — Blind-edit workspace: choices made unattended, awaiting ratification
 
 ## Appendix — consolidation history
 

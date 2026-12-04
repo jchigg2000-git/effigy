@@ -242,3 +242,50 @@ dated amendment (A5), and the preregistration is append-only and the owner's. Wh
 written, and `evals/structure_probes.json` is not regenerated.
 
 Superseded by nothing.
+
+## 2026-12-03 — Blind-edit workspace: choices made unattended, awaiting ratification
+
+**Status: NOT RATIFIED.** Every choice below was made by a build agent working unattended, with
+no owner input. They are recorded so they can be reversed, not as settled policy.
+
+**Context.** The service husks one string and maps a diagnosis back. Three of the README's status
+items were about what that leaves out: nothing husked file paths, the deterministic solutions did
+not compose outside the eval harness, and multi-file husking existed only in `evals/`. A tree-level
+CLI closes those mechanically and adds a write path: edits made to the husk land on the source.
+
+**Decisions.**
+
+1. **A CLI and a module, not an API solution.** `husk-api/app/workspace.py` and `app/cli.py`, with
+   a launcher `./effigy`. The HTTP contract, the three solutions' output and the UI are unchanged.
+   `fpe` gained `options.spare` and two internal hooks; no pseudonym changes for existing callers.
+2. **Paths share the identifier cipher.** A directory, the import path that names it and the
+   package identifier in code get one pseudonym, so the husk resolves against itself without a
+   model call (`evals/husk_paths.py` needs one). The cost is that a path word and an identifier are
+   linkable, which is the point.
+3. **Line-preserving placeholders, tree-wide numbering.** A literal or comment of N lines stays N
+   lines, so husk line N is source line N and landing can copy untouched lines from the source
+   rather than re-derive them. One content gets one placeholder across files, so duplication
+   across files stays visible. Where `fpe` can read the code embedded in a literal (f-strings,
+   JS templates, C# holes, Kotlin templates) the code stays and only the text around it is hidden,
+   so a rename reaches it; the hole's format spec stays plain. Any other literal that embeds code
+   is hidden whole.
+4. **Fail closed per file on an exact round trip.** A file whose husk does not reverse byte for
+   byte is left out and reported. This is a reversibility check, not the verifier of
+   `docs/working-paper.md` §4.2 and not a privacy check.
+5. **Plain by default: external import paths, numeric literals, tool-directive comments.** Hiding
+   external imports would cost the reviewer the technology stack; changing numbers would change
+   behaviour. `--protect` is the backstop. This is the choice most worth a second look: §3 of
+   `LIMITATIONS.md` calls numeric keys the strongest re-identification handle.
+6. **`--keep-external-names` is opt-in and a text scan.** Stricter by default, in the spirit of
+   the allowlist's "when in doubt, strip".
+7. **A random key per run when `FPE_KEY` is unset**, rather than the service's process key or a
+   demo key from `.env`. The state directory reverses the husk, so the key is not needed again.
+8. **One spared list per tree.** The union of the lists `fpe` spares for each language present,
+   plus the two-letter string-prefix shapes, passed as `options.spare`. Without it a mixed-language
+   tree gave one name two treatments, and a two-letter pseudonym glued to a quote could read as a
+   string prefix (observed during the build: 2 of 40 keys refused one file of `evals/`).
+
+**What this does not decide.** Whether a workspace husk protects anything. It is unmeasured, and
+its nearest measured relatives fail RSCH-1 (`LIMITATIONS.md` §4.1 item 1).
+
+Superseded by nothing.
