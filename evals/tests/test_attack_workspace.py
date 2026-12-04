@@ -3,9 +3,12 @@
 Pins what a run's figures rest on: the husk prompts hold none of the sampled
 originals while the baseline prompt holds all of them; a reply is scored
 against the truth by count; the invocation budget holds across resumes; and a
-transport failure is re-asked while an answer is not.
+transport failure is re-asked while an answer is not. A second test pins the
+ablation arms (numbers zeroed; pseudonym lengths flattened) and the split of
+sampled names by kind.
 """
 import json
+import re
 
 import attack_workspace as aw
 
@@ -91,3 +94,65 @@ def test_scripted_attacker_is_scored_and_budgeted(tmp_path):
     assert husk["vocab_named_not_shown_mean"] >= 1
     assert cell["source"]["own"]["n"] == 0    # nothing to recover: it is all shown
     assert "| m | `husk+paths` | 2 | 1/2 (50.0%) |" in (run / "summary.md").read_text()
+
+
+KILN = '''import json
+
+PEAK_C = 1305
+
+
+def fire_kiln(cone_rating, soak_minutes):
+    ramp = {"cone": cone_rating, "soak": soak_minutes}
+    return json.dumps(ramp)
+'''
+
+
+def test_ablation_arms_join_a_run_and_names_are_scored_by_kind(tmp_path):
+    (tmp_path / "kiln").mkdir()
+    (tmp_path / "kiln" / "app.py").write_text(KILN)
+    fixtures = [aw.Fixture("kiln", tmp_path / "kiln", "kiln", ("kiln",))]
+    run = tmp_path / "run"
+    sizes = {"seed": 7, "n_own": 3, "n_external": 1, "n_literals": 1}
+    _, plain = aw.build(fixtures, run, **sizes)
+    assert {arm for _, arm in plain} == set(aw.BASE_ARMS)   # ablation arms are opt-in
+
+    # Asked for later, they join the run; nothing already recorded moves.
+    truth, prompts = aw.build(fixtures, run, **sizes, arms=["husk.nonum", "husk.shape"])
+    assert {k: prompts[k] for k in plain} == plain
+    on_disk = json.loads((run / "truth.json").read_text())["kiln"]["arms"]
+    assert set(on_disk) == {*aw.BASE_ARMS, "husk.nonum", "husk.shape"}
+    assert aw.build(fixtures, run, **sizes)[1] == prompts   # and they stay, unasked
+
+    def tree(arm):
+        return prompts["kiln", arm].split("## The tree")[1].split("## Your task")[0]
+
+    def shows(token, arm):
+        return re.search(rf"(?<!\w){re.escape(token)}(?!\w)", tree(arm)) is not None
+
+    # .nonum: the number is gone and the pseudonyms are not.
+    assert "1305" in tree("husk") and "1305" not in tree("husk.nonum")
+    arms = truth["kiln"]["arms"]
+    assert all(shows(t["pseudonym"], "husk.nonum") for t in arms["husk"]["identifiers"])
+    # .shape: every sampled name is asked under a fixed-width token, and no pseudonym is left.
+    assert "1305" not in tree("husk.shape")
+    for flat, was in zip(arms["husk.shape"]["identifiers"], arms["husk"]["identifiers"], strict=True):
+        assert flat["original"] == was["original"] and re.fullmatch(r"x\d{4}", flat["pseudonym"])
+        assert shows(flat["pseudonym"], "husk.shape") and not shows(was["pseudonym"], "husk.shape")
+
+    targets = arms["husk.shape"]["identifiers"]
+    own = [t for t in targets if t["class"] == "own"]
+
+    def attacker(prompt, model):
+        reply = {"domain": "a kiln", "identifiers": {own[0]["id"]: own[0]["original"]}}
+        return {"text": json.dumps(reply), "error": None, "model_ids": ["fake-1"], "usage": {}}
+
+    aw.attack(run, prompts, attacker, ["m"], ["husk.shape"], budget=1, workers=1)
+    kinds = {"kiln": {own[0]["original"]: "domain", own[1]["original"]: "generic"}}
+    (cell,) = aw.score(run, kinds)["cells"]
+    assert cell["arm"] == "husk.shape"
+    assert cell["domain"] == {"n": 1, "exact": 1, "partial": 0}
+    assert cell["generic"] == {"n": 1, "exact": 0, "partial": 0}
+    assert cell["unlabelled"]["n"] == len(own) - 2
+    # A name --keep-external-names leaves plain needs no label: it is library.
+    assert cell["library"]["n"] == len(targets) - len(own) >= 1
+    assert cell["domain_exact_per_reply"] == ["1/1"]

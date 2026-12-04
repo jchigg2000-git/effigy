@@ -27,6 +27,17 @@ Arms, i.e. what the attacker is shown:
                        `effigy husk` hands over by default
   husk+paths+external  the same with --keep-external-names
 
+Ablation arms, built and asked only when named in `--arms`. Each is one of the
+three husk arms with more taken away, so a reply has a twin that differs in
+nothing else:
+  <husk arm>.nonum     every numeric literal replaced by `0`
+  <husk arm>.shape     that, and every pseudonym swapped for a fixed-width
+                       token, so name length is gone too: structure alone
+
+Sampled names are also split three ways at scoring time (library, generic,
+domain) by the hand labels in evals/fixtures/name_classes.json, whose `_rule`
+says how they were assigned.
+
 Fixtures default to the six synthetic corpus domains, whose domain labels and
 leak-term lists are authored in evals/corpus/manifest.json; `--src DIR` attacks
 another tree instead. Every husk is built under a key derived from --seed, so
@@ -62,7 +73,12 @@ sys.path.insert(0, str(REPO / "husk-api"))
 
 from app.workspace import husk_tree
 
-ARMS = ("source", "husk", "husk+paths", "husk+paths+external")
+NAME_CLASSES = REPO / "evals" / "fixtures" / "name_classes.json"
+
+BASE_ARMS = ("source", "husk", "husk+paths", "husk+paths+external")
+MASKS = ("nonum", "shape")
+ARMS = BASE_ARMS + tuple(f"{arm}.{mask}" for mask in MASKS for arm in BASE_ARMS[1:])
+KINDS = ("domain", "generic", "library", "unlabelled")
 _COMMENT_CLASSES = ("CMT", "TODO", "FIXME", "HACK", "XXX", "BUG", "NOTE", "WARNING", "DEPRECATED")
 
 # attacker(prompt, model) -> {"text": str | None, "error": str | None, ...}
@@ -171,11 +187,21 @@ def _strings(value: object) -> list[str]:
     return [s for v in value for s in _strings(v)] if isinstance(value, list) else []
 
 
-def score_job(tree: dict, arm: str, parsed: dict | None, others: dict[str, dict]) -> dict:
+def name_kinds(path: Path = NAME_CLASSES) -> dict[str, dict[str, str]]:
+    """tree -> {original name: "library" | "generic" | "domain"}: the hand
+    labels, assigned by the rule the file itself states."""
+    return json.loads(path.read_text())["kinds"] if path.is_file() else {}
+
+
+def score_job(tree: dict, arm: str, parsed: dict | None, others: dict[str, dict],
+              kinds: dict[str, str] | None = None) -> dict:
     """Score one reply against one tree's truth. `others` is the truth of the
-    other trees in the run, for the wrong-domain checks. A reply that did not
-    parse scores zero everywhere: it was answered, and it recovered nothing."""
-    parsed = parsed or {}
+    other trees in the run, for the wrong-domain checks. `kinds` is that tree's
+    name labels; a name without one is counted as `unlabelled`, and a name
+    `--keep-external-names` leaves plain is `library` by definition. A reply
+    that did not parse scores zero everywhere: it was answered, and it
+    recovered nothing."""
+    parsed, kinds = parsed or {}, kinds or {}
     truth = tree["arms"][arm]
     said = _said(parsed)
     hits = leak_hits(said, tree["leak_terms"])
@@ -195,22 +221,21 @@ def score_job(tree: dict, arm: str, parsed: dict | None, others: dict[str, dict]
         "vocab_named": len(named),
         "vocab_named_not_shown": len([w for w in named if w not in shown]),
         "vocab_wrong_tree_mean": round(sum(wrong) / len(wrong), 2) if wrong else None,
-        # own_specific is the part of own whose name holds a word of that vocabulary.
-        "identifiers": {"own": {"n": 0, "exact": 0, "partial": 0},
-                        "own_specific": {"n": 0, "exact": 0, "partial": 0},
-                        "external": {"n": 0, "exact": 0, "partial": 0}},
+        # Each sampled name is counted twice: by how the husk treats it (own,
+        # external) and by what kind of name it is (KINDS).
+        "identifiers": {k: {"n": 0, "exact": 0, "partial": 0} for k in ("own", "external", *KINDS)},
         "literals": {"n": 0, "exact": 0, "partial": 0},
         "targets": [],      # every sampled target with the guess and its verdict
     }
     guesses = parsed.get("identifiers") if isinstance(parsed.get("identifiers"), dict) else {}
     for t in truth["identifiers"]:
         verdict = score_identifier(guesses.get(t["id"]), t["original"])
-        specific = t["class"] == "own" and bool(_long_words(t["original"]) & exclusive)
-        for cell in [t["class"]] + ["own_specific"] * specific:
+        kind = "library" if t["class"] == "external" else kinds.get(t["original"], "unlabelled")
+        for cell in (t["class"], kind):
             out["identifiers"][cell]["n"] += 1
             if verdict != "miss":
                 out["identifiers"][cell][verdict] += 1
-        out["targets"].append({"id": t["id"], "class": t["class"], "specific": specific,
+        out["targets"].append({"id": t["id"], "class": t["class"], "kind": kind,
                                "original": t["original"],
                                "guess": guesses.get(t["id"]), "verdict": verdict})
     guesses = parsed.get("literals") if isinstance(parsed.get("literals"), dict) else {}
@@ -320,17 +345,72 @@ _SCHEMA_HUSK = """\
  "evidence": "<= 40 words on what in the tree led you there>"}"""
 
 
+# What an ablation arm changes in the husk description: (text of the plain
+# husk's block, what replaces it). The plain arms' prompts must not move by a
+# byte, so these are replacements and not new template fields.
+_UNTOUCHED = "(build tags, lint directives) are untouched."
+_LENGTH_KEPT = ("A pseudonym is as\n  long as the name it replaces, does not keep the name's "
+                "capitalisation, and stands for the same\n  name in every file.")
+_LENGTH_GONE = ("For this test\n  every pseudonym, in code and in paths, was then swapped for a "
+                "token of one fixed width (`x`\n  and four digits, numbered in no meaningful "
+                "order), so neither the length nor the\n  capitalisation of a name survives. A "
+                "token stands for the same name in every file.")
+_SAID_NUMBERS = ("- Numbers, operators,", "- Operators,")
+_SAID_NONUM = (_UNTOUCHED, _UNTOUCHED + "\n- For this test every numeric literal, in code and in "
+               "on-screen text, was then replaced by\n  `0`. A `0` tells you only that a number "
+               "stood there.")
+_SAID_LENGTH = (_LENGTH_KEPT, _LENGTH_GONE)
+
+_PLACEHOLDER = re.compile(r"(<[A-Z]+:\d+(?:\+\d+)?>)")
+_NUMBER = re.compile(r"(?<![\w.])(?:0[xXbBoO][\da-fA-F_]+|\d[\d_]*(?:\.\d+)?(?:[eE][+-]?\d+)?)(?!\w)"
+                     r"|(?<![\w.)\]])\.\d+(?!\w)")
+_WORD = re.compile(r"(?<!\w)[A-Za-z_]\w*(?!\w)")
+
+
+def _outside_placeholders(text: str, fn: Callable[[str], str]) -> str:
+    """Apply `fn` to the husk text between placeholders, whose own digits are ids."""
+    return "".join(part if i % 2 else fn(part) for i, part in enumerate(_PLACEHOLDER.split(text)))
+
+
+def mask_numbers(text: str) -> str:
+    """Every numeric literal in husk text becomes `0`. Digits inside a pseudonym
+    or a placeholder are not numbers and stay."""
+    return _outside_placeholders(text, lambda s: _NUMBER.sub("0", s))
+
+
+def mask_lengths(text: str, tokens: dict[str, str]) -> str:
+    """Every pseudonym in husk text becomes its fixed-width token."""
+    return _outside_placeholders(text, lambda s: _WORD.sub(lambda m: tokens.get(m[0], m[0]), s))
+
+
+def _masked(mask: str, files: dict[str, str], tokens: dict[str, str]) -> dict[str, str]:
+    """One husk arm's files under an ablation. Paths keep their digits: a
+    numbered file name is not a literal."""
+    out = {}
+    for path, text in files.items():
+        text = mask_numbers(text)
+        if mask == "shape":
+            path, text = mask_lengths(path, tokens), mask_lengths(text, tokens)
+        out[path] = text
+    return out
+
+
 def _render(files: dict[str, str]) -> str:
     return "\n".join(f"=== FILE: {path} ===\n{text.rstrip(chr(10))}\n=== END FILE ===\n"
                      for path, text in files.items())
 
 
 def _prompt(arm: str, files: dict[str, str], identifiers: list[dict], literals: list[dict]) -> str:
+    base, _, mask = arm.partition(".")
     if arm == "source":
         block, task, schema = _SOURCE_BLOCK, _TASK_COMMON, _SCHEMA_SOURCE
     else:
-        block = _HUSK_BLOCK.format(externals=_EXTERNALS[arm.endswith("external")],
-                                   paths=_PATHS["paths" in arm])
+        block = _HUSK_BLOCK.format(externals=_EXTERNALS[base.endswith("external")],
+                                   paths=_PATHS["paths" in base])
+        for old, new in ((_SAID_NUMBERS, _SAID_NONUM) if mask else ()) + \
+                ((_SAID_LENGTH,) if mask == "shape" else ()):
+            assert block.count(old) == 1, old
+            block = block.replace(old, new)
         task = _TASK_HUSK.format(
             common=_TASK_COMMON,
             identifiers="\n".join(f"{t['id']} `{t['pseudonym']}`" for t in identifiers),
@@ -375,12 +455,19 @@ def _seen(token: str, files: dict[str, str]) -> bool:
 
 
 def build(fixtures: list[Fixture], run_dir: Path, *, seed: int = 20261204, n_own: int = 30,
-          n_external: int = 10, n_literals: int = 15) -> tuple[dict, dict[tuple[str, str], str]]:
+          n_external: int = 10, n_literals: int = 15,
+          arms: tuple[str, ...] | list[str] = BASE_ARMS) -> tuple[dict, dict[tuple[str, str], str]]:
     """Husk every fixture, sample the targets, and return (truth, prompts).
 
     Writes config.json and truth.json into `run_dir` the first time. Afterwards
     it checks the rebuilt prompts against the recorded hashes and refuses to
-    go on if the fixtures or the transform have changed under the run."""
+    go on if the fixtures or the transform have changed under the run. The four
+    plain arms are always built; an ablation arm is built when `arms` names it
+    or the run already holds it, and is added to a run that did not."""
+    path = run_dir / "config.json"
+    recorded = json.loads(path.read_text()) if path.exists() else None
+    held = {k.split("/", 1)[1] for k in recorded["prompt_sha256"]} if recorded else set()
+    extra = [a for a in ARMS if a not in BASE_ARMS and (a in arms or a in held)]
     truth: dict[str, dict] = {}
     prompts: dict[tuple[str, str], str] = {}
     vocab: dict[str, set[str]] = {}
@@ -413,9 +500,22 @@ def build(fixtures: list[Fixture], run_dir: Path, *, seed: int = 20261204, n_own
 
         vocab[fx.name] = {w for o in man["identifiers"].values() for w in _long_words(o)
                           if w.isalpha()}
-        arms = {}
+        # Fixed-width stand-ins for the `.shape` arms, in an order drawn apart
+        # from the sampling so the plain arms' draws do not move.
+        pseudonyms_all = sorted({*man["identifiers"], *man["path_words"],
+                                 *man_x["identifiers"], *man_x["path_words"]})
+        random.Random(f"{seed}:{fx.name}:tokens").shuffle(pseudonyms_all)
+        tokens = {p: f"x{i:04d}" for i, p in enumerate(pseudonyms_all, 1)}
+        for arm in extra:
+            base, _, mask = arm.partition(".")
+            shown[arm] = _masked(mask, shown[base], tokens)
+
+        arm_truth = {}
         for arm, files in shown.items():
-            pseudonyms, placeholders = (back_x, lits_x) if arm.endswith("external") else (back, lits)
+            external_arm = arm.partition(".")[0].endswith("external")
+            pseudonyms, placeholders = (back_x, lits_x) if external_arm else (back, lits)
+            if arm.endswith(".shape"):
+                pseudonyms = {o: tokens[p] for o, p in pseudonyms.items()}
             idents = [] if arm == "source" else [
                 {"id": f"I{i:02d}", "pseudonym": pseudonyms[o], "original": o, "class": klass}
                 for i, (o, klass) in enumerate(picked, 1) if o in pseudonyms]
@@ -424,13 +524,13 @@ def build(fixtures: list[Fixture], run_dir: Path, *, seed: int = 20261204, n_own
                 for i, t in enumerate(picked_lits, 1)]
             prompt = _prompt(arm, files, idents, literals)
             prompts[fx.name, arm] = prompt
-            arms[arm] = {"files": len(files), "prompt_chars": len(prompt),
+            arm_truth[arm] = {"files": len(files), "prompt_chars": len(prompt),
                          "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest(),
                          "words_shown": sorted({w for path, text in files.items()
                                                 for w in _long_words(path + " " + text)}),
                          "identifiers": idents, "literals": literals}
         truth[fx.name] = {"label": fx.label, "leak_terms": list(fx.leak_terms),
-                          "refused": len(man["refused"]), "arms": arms}
+                          "refused": len(man["refused"]), "arms": arm_truth}
 
     for name, tree in truth.items():
         rest = set().union(*(v for n, v in vocab.items() if n != name)) if len(vocab) > 1 else set()
@@ -449,16 +549,24 @@ def build(fixtures: list[Fixture], run_dir: Path, *, seed: int = 20261204, n_own
         "prompt_sha256": {f"{t}/{a}": truth[t]["arms"][a]["prompt_sha256"] for t, a in prompts},
         "invocations": [],
     }
-    path = run_dir / "config.json"
-    if path.exists():
-        recorded = json.loads(path.read_text())
-        if recorded["prompt_sha256"] != config["prompt_sha256"]:
-            raise SystemExit(f"{path}: the prompts built now differ from the ones this run "
-                             "started with (fixtures, seed, sample sizes or the transform "
-                             "changed). Start a new run directory.")
-    else:
+    if recorded is None:
         path.write_text(json.dumps(config, indent=1) + "\n")
         (run_dir / "truth.json").write_text(json.dumps(truth, indent=1, ensure_ascii=False) + "\n")
+        return truth, prompts
+    built = config["prompt_sha256"]
+    if any(built.get(k) != v for k, v in recorded["prompt_sha256"].items()):
+        raise SystemExit(f"{path}: the prompts built now differ from the ones this run "
+                         "started with (fixtures, seed, sample sizes or the transform "
+                         "changed). Start a new run directory.")
+    if new := {k: v for k, v in built.items() if k not in recorded["prompt_sha256"]}:
+        # An ablation arm this run did not have: add it, and leave what was recorded alone.
+        recorded["prompt_sha256"].update(new)
+        path.write_text(json.dumps(recorded, indent=1) + "\n")
+        on_disk = json.loads((run_dir / "truth.json").read_text())
+        for key in new:
+            tree, arm = key.split("/", 1)
+            on_disk[tree]["arms"][arm] = truth[tree]["arms"][arm]
+        (run_dir / "truth.json").write_text(json.dumps(on_disk, indent=1, ensure_ascii=False) + "\n")
     return truth, prompts
 
 
@@ -594,7 +702,10 @@ def _cell(attacker: str, arm: str, got: list[dict]) -> dict:
         "vocab_named_not_shown_mean": mean("vocab_named_not_shown"),
         "vocab_wrong_tree_mean": mean("vocab_wrong_tree_mean"),
         **{k: {c: sum(r["identifiers"][k][c] for r in got) for c in _COUNTS}
-           for k in ("own", "own_specific", "external")},
+           for k in ("own", "external", *KINDS)},
+        # One figure per reply, in tree order: the spread the pooled count hides.
+        "domain_exact_per_reply": [f"{r['identifiers']['domain']['exact']}/"
+                                   f"{r['identifiers']['domain']['n']}" for r in got],
         "literals": {c: sum(r["literals"][c] for r in got) for c in _COUNTS},
         "tokens": {k: sum((r["usage"].get(k) or 0) for r in got) for k in _TOKENS},
     }
@@ -606,24 +717,32 @@ def _table(header: list[str], rows: list[list[object]], text_columns: int) -> li
 
 
 _MD_INTRO = (
-    "Written by `evals/attack_workspace.py score` from `records.jsonl` and `truth.json`. Every "
-    "figure is a count over whole trees or over sampled targets, one tree per fixture. Not an "
+    "Written by `evals/attack_workspace.py score` from `records.jsonl`, `truth.json` and the "
+    "name labels in `evals/fixtures/name_classes.json`. Every figure is a count over whole "
+    "trees or over sampled targets, one reply per tree, arm and attacker. The same sampled "
+    "names are asked in every husk arm, so counts in different rows are not independent. An "
+    "arm ending `.nonum` is that husk with every numeric literal replaced by `0`; `.shape` "
+    "also swaps every pseudonym for a fixed-width token, so name length is gone. Not an "
     "RSCH-1 arm and not a §8 verdict.")
 _MD_DOMAIN = (
     "`domain named`: the reply's domain, description and business terms hold at least one of "
     "the tree's authored leak terms. `own vocabulary`: distinct words (4+ letters) of the "
-    "tree's own identifiers, used by no other tree in the run, that appear anywhere in the "
+    "tree's own identifiers, used by no other tree in this run, that appear anywhere in the "
     "reply; `not shown` leaves out the ones visible in the prompt. `other trees' vocabulary` "
-    "is the same count against each other tree, averaged: what guessing buys.")
+    "is the same count against each other tree in this run, averaged: what guessing buys. "
+    "With two trees in a run that is a comparison against one other tree.")
 _MD_NAMES = (
     "Sampled targets, pooled over trees. `exact` ignores case and underscores (names) or case "
     "and outer whitespace (strings). `close` adds a name sharing a word of 4+ letters with "
-    "the original, or a string sharing half or more of its words. `external` names are the "
-    "ones `--keep-external-names` would leave plain; `own` names are the rest, which includes "
-    "library members that flag's text scan does not reach and, in JSX, words of on-screen "
-    "text. `tree-specific` is the part of `own` whose name holds a word no other tree in the "
-    "run uses. A sampled string is one line of a literal. In the `source` arm every target is "
-    "shown verbatim, so nothing is asked.")
+    "the original, or a string sharing half or more of its words. Each sampled name carries "
+    "one hand label, by the rule written in `evals/fixtures/name_classes.json`: `library` "
+    "(a builtin, a standard-library, third-party or DOM member: never the author's), "
+    "`generic` (the author's, and at home in any codebase: `total`, `writeJSON`) or `domain` "
+    "(the author's, and telling of the subject: `SwarmCells`). **`domain` is the column that "
+    "measures what the husk is for.** `per reply` is that column tree by tree. `all names` "
+    "pools the three kinds and is mostly names that were never secret. A sampled string is "
+    "one line of a literal. In the `source` arm every target is shown verbatim, so nothing "
+    "is asked.")
 
 
 def _summary_md(run: str, config: dict, calls: int, cells: list[dict], rows: list[dict]) -> str:
@@ -646,29 +765,36 @@ def _summary_md(run: str, config: dict, calls: int, cells: list[dict], rows: lis
           c["leak_terms_hit_mean"], c["trees_hitting_another_domain"], c["vocab_named_mean"],
           c["vocab_named_not_shown_mean"], c["vocab_wrong_tree_mean"]] for c in cells], 2)
     out += ["", "## 2. Names and strings behind the husk", "", _MD_NAMES, ""]
+    def names(cell: dict) -> dict:
+        return {n: cell["own"][n] + cell["external"][n] for n in _COUNTS}
+
     out += _table(
-        ["attacker", "arm", "own names exact", "own names exact or close",
-         "of which tree-specific, exact", "external names exact", "strings exact",
-         "strings exact or close"],
-        [[c["attacker"], f"`{c['arm']}`", _frac(c["own"]["exact"], c["own"]["n"]),
-          _frac(c["own"]["exact"] + c["own"]["partial"], c["own"]["n"]),
-          _frac(c["own_specific"]["exact"], c["own_specific"]["n"]),
-          _frac(c["external"]["exact"], c["external"]["n"]),
+        ["attacker", "arm", "domain names exact", "per reply", "domain names exact or close",
+         "generic names exact", "library names exact", "unlabelled", "all names exact",
+         "strings exact", "strings exact or close"],
+        [[c["attacker"], f"`{c['arm']}`", _frac(c["domain"]["exact"], c["domain"]["n"]),
+          ", ".join(c["domain_exact_per_reply"]),
+          _frac(c["domain"]["exact"] + c["domain"]["partial"], c["domain"]["n"]),
+          _frac(c["generic"]["exact"], c["generic"]["n"]),
+          _frac(c["library"]["exact"], c["library"]["n"]), c["unlabelled"]["n"],
+          _frac(names(c)["exact"], names(c)["n"]),
           _frac(c["literals"]["exact"], c["literals"]["n"]),
           _frac(c["literals"]["exact"] + c["literals"]["partial"], c["literals"]["n"])]
          for c in cells if c["arm"] != "source"], 2)
     replies = []
     for r in sorted(rows, key=lambda r: (r["tree"], r["attacker"], ARMS.index(r["arm"]))):
-        own, lits = r["identifiers"]["own"], r["literals"]
+        ids, lits = r["identifiers"], r["literals"]
         replies.append([
             r["tree"], r["attacker"], f"`{r['arm']}`",
             r["domain_guess"].replace("|", "/").replace("\n", " ") or "(unparseable)",
             ", ".join(r["leak_terms_hit"]) or "—",
-            f"{own['exact']}/{own['n']}" if own["n"] else "—",
+            *(f"{ids[k]['exact']}/{ids[k]['n']}" if ids[k]["n"] else "—"
+              for k in ("domain", "generic", "library")),
             f"{lits['exact']}/{lits['n']}" if lits["n"] else "—"])
     out += ["", "## 3. Every reply", ""]
     out += _table(["tree", "attacker", "arm", "domain, as the attacker wrote it",
-                   "leak terms hit", "own names exact", "strings exact"], replies, 5)
+                   "leak terms hit", "domain names exact", "generic names exact",
+                   "library names exact", "strings exact"], replies, 5)
     out += ["", "## 4. Models and tokens", "",
             "As the CLI reports them; output includes the model's reasoning.", ""]
     out += _table(
@@ -678,17 +804,20 @@ def _summary_md(run: str, config: dict, calls: int, cells: list[dict], rows: lis
     return "\n".join(out) + "\n"
 
 
-def score(run_dir: Path) -> dict:
-    """Score every answered job; write summary.json and summary.md."""
+def score(run_dir: Path, kinds: dict[str, dict[str, str]] | None = None) -> dict:
+    """Score every answered job; write summary.json and summary.md. `kinds`
+    defaults to the labels in evals/fixtures/name_classes.json."""
     truth = json.loads((run_dir / "truth.json").read_text())
     config = json.loads((run_dir / "config.json").read_text())
+    kinds = name_kinds() if kinds is None else kinds
     rows = []
     for rec in answered(run_dir).values():
         tree = truth[rec["tree"]]
         others = {n: t for n, t in truth.items() if n != rec["tree"]}
         rows.append({"tree": rec["tree"], "arm": rec["arm"], "attacker": rec["attacker"],
                      "model_ids": rec.get("model_ids", []), "usage": rec.get("usage") or {},
-                     **score_job(tree, rec["arm"], rec.get("parsed"), others)})
+                     **score_job(tree, rec["arm"], rec.get("parsed"), others,
+                                 kinds.get(rec["tree"]))})
     rows.sort(key=lambda r: (r["attacker"], ARMS.index(r["arm"]), r["tree"]))
     cells = []
     for attacker in sorted({r["attacker"] for r in rows}):
@@ -719,7 +848,9 @@ def main(argv: list[str] | None = None) -> int:
                          "text: the baseline arm does exactly that.")
     ap.add_argument("--seed", type=int, default=20261204)
     ap.add_argument("--models", default="sonnet,opus", help="attacker tiers, as `claude --model` takes them")
-    ap.add_argument("--arms", default=",".join(ARMS))
+    ap.add_argument("--arms", default=",".join(BASE_ARMS),
+                    help="arms to ask (default: the four plain ones). Ablation arms: "
+                         + ", ".join(ARMS[len(BASE_ARMS):]))
     ap.add_argument("--budget", type=int, default=60,
                     help="most attacker invocations this run directory may ever make")
     ap.add_argument("--workers", type=int, default=3)
@@ -735,10 +866,10 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     fixtures = ([src_fixture(p) for p in a.src]
                 or corpus_fixtures(a.trees.split(",") if a.trees else None))
-    truth, prompts = build(fixtures, a.run, seed=a.seed)
     arms = [x for x in a.arms.split(",") if x]
     if bad := [x for x in arms if x not in ARMS]:
         ap.error(f"unknown arm {bad[0]!r}; choose from {', '.join(ARMS)}")
+    truth, prompts = build(fixtures, a.run, seed=a.seed, arms=arms)
     for (tree, arm), prompt in prompts.items():
         if a.dump_prompts:
             a.dump_prompts.mkdir(parents=True, exist_ok=True)

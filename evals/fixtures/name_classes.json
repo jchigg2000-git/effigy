@@ -1,0 +1,105 @@
+{
+  "_what": "One label for each name that evals/attack_workspace.py samples from a tree's enciphered names at seed 20261204 (30 per tree), so its scorer can report recovery of the names that carry the subject apart from the names that never were a secret. Read by `score`; a sampled name missing from here is counted as `unlabelled`. The 10 further names per tree that `--keep-external-names` leaves plain are `library` by definition and are not listed.",
+  "_rule": [
+    "library: the name belongs to something outside the tree and the tree uses it that way at least once: a language builtin or method, a standard-library or third-party member, a keyword argument of one, a DOM or HTML name (tag, attribute, event property), a React prop. One pseudonym covers every use of a spelling, so a name the tree also declares itself is still `library` (`header`: a Go parameter and an HTML tag).",
+    "Anything else is the author's: an identifier the tree declares, or a word of on-screen text, which the husk enciphers as if it were a name.",
+    "domain: the author's, and shown on its own it would narrow down what the project is about: it names something of the subject, or was coined for the project (`SwarmCells`, `GridSquare`, `PicksPerMin`, `hivebook`).",
+    "generic: the author's, and on its own it would not: every word is general programming or general English, even where it stands for an entity of the subject here (`total`, `writeJSON`, `Status`, `component`, `member`, `cells`, `the`).",
+    "A compound is `domain` if any one of its words is."
+  ],
+  "_provenance": "Assigned by hand on 2026-12-04 by the agent that ran the measurement, one labeller, from the names and their source lines. The plain-arm replies had already been scored, so the labeller had seen which names came back; each label was made from the rule and none was changed after the split was first computed. The line between generic and domain is a judgement and other labellers will draw it elsewhere; library is close to mechanical.",
+  "kinds": {
+    "hivebook": {
+      "click": "library", "window": "library", "Done": "library", "Shutdown": "library",
+      "preventDefault": "library", "hidden": "library", "RowsAffected": "library",
+      "ValidQueenStatus": "domain", "FeedOrder": "domain", "SwarmCells": "domain",
+      "SyrupFedSince": "domain", "queenCodeNone": "domain", "hiveTag": "domain",
+      "hivebook": "domain", "lateSummerMiteLine": "domain", "mitesPer100": "domain",
+      "YardName": "domain", "queenless": "domain", "InspectorCall": "domain", "Inspect": "domain",
+      "Winter": "generic", "writeJSON": "generic", "fed": "generic", "cells": "generic",
+      "risk": "generic", "Visits": "generic", "riskClass": "generic", "Tag": "generic",
+      "stores": "generic", "setNotice": "generic"
+    },
+    "kilnledger": {
+      "abs": "library", "__init__": "library", "items": "library", "property": "library",
+      "fetchall": "library", "dest": "library", "set_defaults": "library",
+      "ValueError": "library", "partition": "library", "prog": "library",
+      "kiln": "domain", "post_firing": "domain", "max_temp_c": "domain",
+      "PENCE_PER_KWH": "domain", "firing_no": "domain", "KILNS": "domain",
+      "firing_cost_pence": "domain", "GLAZE": "domain", "loadsheet": "domain",
+      "hold_minutes": "domain",
+      "line": "generic", "climb": "generic", "_spans": "generic", "member": "generic",
+      "short": "generic", "warnings": "generic", "hi": "generic", "seg": "generic",
+      "version": "generic", "total": "generic"
+    },
+    "stacks": {
+      "toMatchObject": "library", "header": "library", "Bytes": "library", "includes": "library",
+      "button": "library", "Done": "library", "section": "library", "detail": "library",
+      "Dublin": "domain", "Author": "domain", "HoldingDetail": "domain",
+      "effectiveStart": "generic", "dbPath": "generic", "contains": "generic",
+      "Coding": "generic", "Language": "generic", "Systems": "generic", "cancel": "generic",
+      "byBranch": "generic", "System": "generic", "Bin": "generic", "Start": "generic",
+      "materialCode": "generic", "Branches": "generic", "Collection": "generic",
+      "urns": "generic", "CodedTerm": "generic", "SearchForm": "generic",
+      "AvailabilityClass": "generic", "rec": "generic"
+    },
+    "qsolog": {
+      "headers": "library", "dt": "library", "Info": "library", "onChange": "library",
+      "ServeHTTP": "library", "target": "library", "onClick": "library", "Scan": "library",
+      "fetch": "library",
+      "getAwardProgress": "domain", "QTime": "domain", "signalReceived": "domain",
+      "GridSquare": "domain", "validBands": "domain",
+      "validModes": "generic", "what": "generic", "hasAnyFilter": "generic", "Wk": "generic",
+      "confirmedContacts": "generic", "envOr": "generic", "confirmResult": "generic",
+      "submitConfirmation": "generic", "match": "generic", "the": "generic",
+      "ContactDetail": "generic", "Entity": "generic", "EnsureSeeded": "generic",
+      "conds": "generic", "Time": "generic", "stop": "generic"
+    },
+    "meterworks": {
+      "RowsAffected": "library", "headers": "library", "ReadHeaderTimeout": "library",
+      "message": "library", "th": "library",
+      "Consumption": "domain", "buildRouteReadsUrl": "domain", "unitsUsed": "domain",
+      "servicePoint": "domain",
+      "path": "generic", "Recorded": "generic", "above": "generic", "routeCode": "generic",
+      "declaredCount": "generic", "sp": "generic", "err": "generic", "one": "generic",
+      "Prior": "generic", "UpperUnits": "generic", "rows": "generic",
+      "exceptionReason": "generic", "onFlag": "generic", "reference": "generic",
+      "code": "generic", "request": "generic", "data": "generic", "ReadDetailProps": "generic",
+      "size": "generic", "requeues": "generic", "Value": "generic"
+    },
+    "tremorline": {
+      "ReadHeaderTimeout": "library", "className": "library", "form": "library",
+      "Shutdown": "library", "Header": "library", "Addr": "library", "BeginTx": "library",
+      "Info": "library", "headers": "library", "Scan": "library",
+      "RateHz": "domain", "DetectionCount": "domain", "lat2": "domain", "dipDeg": "domain",
+      "setBounds": "generic", "arrival": "generic", "buildRequest": "generic", "rows": "generic",
+      "Detected": "generic", "parseFloatOr": "generic", "cur": "generic", "ep": "generic",
+      "derived": "generic", "estimates": "generic", "st": "generic", "channelId": "generic",
+      "Select": "generic", "validityStart": "generic", "EventDetailData": "generic",
+      "api": "generic"
+    },
+    "loomshed": {
+      "dl": "library", "constructor": "library", "Exec": "library", "label": "library",
+      "Query": "library", "ServeHTTP": "library", "Rollback": "library", "input": "library",
+      "h2": "library", "find": "library", "section": "library",
+      "ShiftCode": "domain", "handleLoomUtilisation": "domain", "LoomType": "domain",
+      "PicksPerMin": "domain",
+      "envOr": "generic", "handleSearchRuns": "generic", "badReq": "generic", "probe": "generic",
+      "scheduled": "generic", "saving": "generic", "model": "generic", "lr": "generic",
+      "openRun": "generic", "out": "generic", "describe": "generic", "order": "generic",
+      "Status": "generic", "shutdownCtx": "generic", "meters": "generic"
+    },
+    "tailwatch": {
+      "MatchString": "library", "stringify": "library", "Header": "library", "Info": "library",
+      "Encode": "library",
+      "applicabilityRule": "domain", "IntervalHours": "domain", "PN": "domain",
+      "complianceRow": "domain", "InstalledHours": "domain", "Fleet": "domain",
+      "corsAllowList": "generic", "remainingHours": "generic", "model": "generic",
+      "describe": "generic", "setState": "generic", "issuedBy": "generic",
+      "componentPatch": "generic", "DaysSince": "generic", "handleSearchComponents": "generic",
+      "Counts": "generic", "seedPath": "generic", "ApiError": "generic", "parsedFile": "generic",
+      "component": "generic", "totalHours": "generic", "handlePatchComponent": "generic",
+      "runSearch": "generic", "api": "generic", "FromFile": "generic"
+    }
+  }
+}
