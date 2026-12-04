@@ -1,0 +1,51 @@
+{
+ "harness": "evals/attack_workspace.py",
+ "seed": 20261204,
+ "samples_per_tree": {
+  "own_identifiers": 30,
+  "external_identifiers": 10,
+  "literals": 15
+ },
+ "key": "per tree: sha256('workspace-attack:<seed>:<tree>')[:32]. Derived, not secret; protects nothing.",
+ "fixtures": {
+  "hivebook": "evals/fixtures/hivebook",
+  "kilnledger": "evals/fixtures/kilnledger",
+  "cellarbook": "evals/fixtures/cellarbook",
+  "tidedesk": "evals/fixtures/tidedesk",
+  "slopelog": "evals/fixtures/slopelog",
+  "mowline": "evals/fixtures/mowline"
+ },
+ "prompt_sha256": {
+  "hivebook/source": "2295a960210e578775b2f6d1337196ed95610e44a48d15f6aaa93588e47ebc74",
+  "hivebook/husk": "4ef72bc1941b178573874acc46ff971a9059cfb7fcf47851cc9ad0294ed2d4b9",
+  "hivebook/husk+paths": "5e23f8b0025226e2bf4b34765ed6e2fec264801809a17d3b54892808ba7ff2d1",
+  "hivebook/husk+paths+external": "af301b2db337359edd9f1c6b505c3599dbb63f02144a9b8fd7ac7c3a41a83498",
+  "hivebook/husk+paths.nonum": "53696cc334b132d534eb72594154b6c41249fb4d33a4530e64d03c3266b49eda",
+  "kilnledger/source": "814e56833eec7b8f58ab0d865e4b224d75009d7cb15c674a35feb41891f72109",
+  "kilnledger/husk": "6dd3b3423e2f6a31fe551ed8f17ccff9cadbccf2491ba900d47d9cc4fdcd3925",
+  "kilnledger/husk+paths": "c738a94c9a7079b0c23045fbe36d6693c186a332c7d7978478e10f009dbce2dc",
+  "kilnledger/husk+paths+external": "589fda8cf21260de7ea14126ca889887d74ab1cd058109f17f4e9fc32c0b7423",
+  "kilnledger/husk+paths.nonum": "737c1ad9a55aebbde8d4fb05d83081d679f907d31238d692ee7b601b329aaa4b",
+  "cellarbook/source": "fa3eb8004f1b9c13d649deaed835c09e025bc9ecc897505b1d689795d017fd00",
+  "cellarbook/husk": "0afb75ba8b125fc209d11dbe0c31df95b640741c424aca6ca880b05f3abb76a2",
+  "cellarbook/husk+paths": "9da23e674e7c8ee37e95d0853ee768b356d0236244fcd58e7c3dc1a418e662a2",
+  "cellarbook/husk+paths+external": "ce892ceaa8733eab5f88319fda4ea42e4a84d9fa7c926ed7efb1e3ded021c631",
+  "cellarbook/husk+paths.nonum": "a7e4c5371c74a3129209d364fd3d6e16694805ca430690adc87696fc70676008",
+  "tidedesk/source": "dccf8eed9069d652073aae89d638a38208052ec32396a5a5f6cacdcdce3bd05f",
+  "tidedesk/husk": "af2e858c38412961a59ac69e65bfd7a2a79ffc873c65f052800eea334d71d37c",
+  "tidedesk/husk+paths": "fd44860bc6a6ef6044ccffdc0e8d56e0e6bae2bdf1e3ca762abb60fab84fbfa1",
+  "tidedesk/husk+paths+external": "f2294de13b76a02f2d4997e13b51cebbcf4bcd5564656b378710cf41c3bb76e2",
+  "tidedesk/husk+paths.nonum": "b407873c46bd3a0c0eb38718764f8b325b827b8bc64ffcd7fc86c724f24e9044",
+  "slopelog/source": "f02b611b64d75cf6bb9d7f611cd83317f44740772cf191da45647e1e416834a6",
+  "slopelog/husk": "a688c4b8c9919d63443c9c86802bfae75e5cb1d63653c90ea883bff78ee3510f",
+  "slopelog/husk+paths": "593940921bd3fbed3b64f4316044e65c2a08fdb30c5cf8f1ee356352e967670c",
+  "slopelog/husk+paths+external": "4dd95cc7c63c4fdb4a1577bb1f1838b2a9a410769b7fabe7b8a4d076a6d431d8",
+  "slopelog/husk+paths.nonum": "44a3d42879df31fb11a946c09aaad26abd50beecd3aea94c81d1df6d2fc888fb",
+  "mowline/source": "adbb3c7ad02fcdeea22a970d3c675937303275b44ddc0fa68ff7561e1bf62d17",
+  "mowline/husk": "c4d9b1f46f91669d51b8721142e85fb5ebf785132612cf62afae804f66519e0e",
+  "mowline/husk+paths": "a86a28c1705bde2bbcaec1c26a65111ac847518bcc962bf2c4a56d16eb4832ec",
+  "mowline/husk+paths+external": "6d543aef06ddf1defe2694bfab122efd8fcfc40407963bdc00abdda3611d343c",
+  "mowline/husk+paths.nonum": "580b725851496cb9488a781935d3c16d16c7a66f34619f433681189117a1d506"
+ },
+ "invocations": []
+}

@@ -1,0 +1,17 @@
+[package]
+name = "cellarbook"
+version = "0.6.2"
+edition = "2021"
+description = "Cellar operations log for the Hollowbeam Ridge Vintners Co-operative"
+publish = false
+
+[dependencies]
+chrono = "0.4"
+clap = { version = "4", features = ["derive", "env"] }
+env_logger = "0.11"
+log = "0.4"
+rusqlite = { version = "0.31", features = ["bundled", "chrono"] }
+thiserror = "1"
+
+[profile.release]
+lto = true

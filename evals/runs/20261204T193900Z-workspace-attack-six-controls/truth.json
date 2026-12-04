@@ -1,0 +1,8650 @@
+{
+ "hivebook": {
+  "label": "Beekeeping hive inspections",
+  "leak_terms": [
+   "beekeeping",
+   "beekeeper",
+   "apiary",
+   "hive",
+   "bee",
+   "bees",
+   "honey",
+   "colony",
+   "varroa",
+   "mite",
+   "queen",
+   "brood",
+   "swarm"
+  ],
+  "refused": 0,
+  "arms": {
+   "source": {
+    "files": 9,
+    "prompt_chars": 40502,
+    "prompt_sha256": "2295a960210e578775b2f6d1337196ed95610e44a48d15f6aaa93588e47ebc74",
+    "identifiers": [],
+    "literals": [],
+    "exclusive_shown": [
+     "absent",
+     "accept",
+     "actionable",
+     "addr",
+     "advice",
+     "affected",
+     "alcohol",
+     "apiary",
+     "aside",
+     "atoi",
+     "august",
+     "background",
+     "bees",
+     "boxes",
+     "brood",
+     "bufio",
+     "call",
+     "capped",
+     "case",
+     "cells",
+     "checked",
+     "choice",
+     "choices",
+     "colonies",
+     "confirm",
+     "counted",
+     "counts",
+     "crowded",
+     "decilitres",
+     "decode",
+     "decoder",
+     "detail",
+     "eggs",
+     "element",
+     "encoder",
+     "ends",
+     "enter",
+     "errorf",
+     "exported",
+     "fallback",
+     "feed",
+     "fieldset",
+     "frames",
+     "func",
+     "hidden",
+     "hive",
+     "hivebook",
+     "hives",
+     "honey",
+     "html",
+     "ingest",
+     "inspect",
+     "inspected",
+     "inspection",
+     "inspector",
+     "interrupt",
+     "item",
+     "june",
+     "late",
+     "legend",
+     "litres",
+     "live",
+     "math",
+     "mite",
+     "mites",
+     "mode",
+     "need",
+     "needs",
+     "none",
+     "normalise",
+     "notice",
+     "notify",
+     "october",
+     "overfull",
+     "picker",
+     "placeholder",
+     "props",
+     "queen",
+     "queenless",
+     "ready",
+     "reference",
+     "refresh",
+     "retire",
+     "right",
+     "risk",
+     "routes",
+     "saving",
+     "scan",
+     "scanner",
+     "seen",
+     "serve",
+     "show",
+     "shown",
+     "sigterm",
+     "size",
+     "slog",
+     "small",
+     "sprintf",
+     "stand",
+     "storage",
+     "stores",
+     "strconv",
+     "strings",
+     "swarm",
+     "syrup",
+     "syscall",
+     "tbody",
+     "that",
+     "thead",
+     "timeout",
+     "treat",
+     "treatment",
+     "upload",
+     "upsert",
+     "visit",
+     "visits",
+     "wash",
+     "whole",
+     "will",
+     "writer",
+     "yard",
+     "yards",
+     "your"
+    ]
+   },
+   "husk": {
+    "files": 9,
+    "prompt_chars": 36937,
+    "prompt_sha256": "4ef72bc1941b178573874acc46ff971a9059cfb7fcf47851cc9ad0294ed2d4b9",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "Eiu5O",
+      "original": "click",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "aePkgQ",
+      "original": "Winter",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "DepCa1FKUXt5nPwk",
+      "original": "ValidQueenStatus",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "cfu3ODrqm",
+      "original": "writeJSON",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "iaVRKy",
+      "original": "window",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "TW6",
+      "original": "fed",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "fe4Z3GTbv",
+      "original": "FeedOrder",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "ubQoN0dlm9",
+      "original": "SwarmCells",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "YuLFY",
+      "original": "cells",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "IFJB99aNUSUUb",
+      "original": "SyrupFedSince",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "uF2o",
+      "original": "risk",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "j0wi",
+      "original": "Done",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "ycvnpipzzOx21",
+      "original": "queenCodeNone",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "ZaP73bO",
+      "original": "hiveTag",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "H5HRew",
+      "original": "Visits",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "ioj_9WLS",
+      "original": "hivebook",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "wFzpIb23R",
+      "original": "riskClass",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "s6o",
+      "original": "Tag",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "GHUeO5f5LG0Vy8yezX",
+      "original": "lateSummerMiteLine",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "mChd92evOSs",
+      "original": "mitesPer100",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "J2uEPwMe",
+      "original": "YardName",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "tInK2ElKT",
+      "original": "queenless",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "x67a6CCC",
+      "original": "Shutdown",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "AAqvHT",
+      "original": "stores",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "gAQWvXRRs5rxA",
+      "original": "InspectorCall",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "UwwygGKMhlATcT",
+      "original": "preventDefault",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "qWE0F5",
+      "original": "hidden",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "C7WEcYkmG",
+      "original": "setNotice",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "EJFmBrP",
+      "original": "Inspect",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "XffmQe8r8VZZ",
+      "original": "RowsAffected",
+      "class": "own"
+     },
+     {
+      "id": "I31",
+      "pseudonym": "N5zSeqkURoLb7G",
+      "original": "ResponseWriter",
+      "class": "external"
+     },
+     {
+      "id": "I32",
+      "pseudonym": "aq0YcE6_H",
+      "original": "Interrupt",
+      "class": "external"
+     },
+     {
+      "id": "I33",
+      "pseudonym": "KGhDHyft5d",
+      "original": "NewScanner",
+      "class": "external"
+     },
+     {
+      "id": "I34",
+      "pseudonym": "oldeGJilPPx3pjw",
+      "original": "StatusNoContent",
+      "class": "external"
+     },
+     {
+      "id": "I35",
+      "pseudonym": "Rh6PpJP",
+      "original": "October",
+      "class": "external"
+     },
+     {
+      "id": "I36",
+      "pseudonym": "VFWWUB",
+      "original": "Server",
+      "class": "external"
+     },
+     {
+      "id": "I37",
+      "pseudonym": "xHnXPn7",
+      "original": "RFC3339",
+      "class": "external"
+     },
+     {
+      "id": "I38",
+      "pseudonym": "jC",
+      "original": "Is",
+      "class": "external"
+     },
+     {
+      "id": "I39",
+      "pseudonym": "lSKIrc2YLco",
+      "original": "NewServeMux",
+      "class": "external"
+     },
+     {
+      "id": "I40",
+      "pseudonym": "Mszwy9pUX6h_CX",
+      "original": "StatusNotFound",
+      "class": "external"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<MSG:55>",
+      "original": "could not retire the hive"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<MSG:107>",
+      "original": "inspect: hive tag is required"
+     },
+     {
+      "id": "L03",
+      "placeholder": "<MSG:94>",
+      "original": "mite count %q is not a number"
+     },
+     {
+      "id": "L04",
+      "placeholder": "<MSG:158>",
+      "original": "queen"
+     },
+     {
+      "id": "L05",
+      "placeholder": "<MSG:91>",
+      "original": "queen code %q is not one of Q, E, X, S"
+     },
+     {
+      "id": "L06",
+      "placeholder": "<MSG:85>",
+      "original": "Z line needs two counts"
+     },
+     {
+      "id": "L07",
+      "placeholder": "<MSG:39>",
+      "original": "re-sample: mite wash too small"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:105>",
+      "original": "hive %s: swarm risk %d, split or add a super"
+     },
+     {
+      "id": "L09",
+      "placeholder": "<SQL:6>",
+      "original": "SELECT i.hive_tag, h.apiary_code, i.inspected_at, i.queen_status, i.brood_frames,"
+     },
+     {
+      "id": "L10",
+      "placeholder": "<MSG:18>",
+      "original": "json:\"swarmRisk\""
+     },
+     {
+      "id": "L11",
+      "placeholder": "<MSG:3>",
+      "original": "HIVEBOOK_ADDR"
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:102>",
+      "original": "inspect: mite wash needs at least 200 bees"
+     },
+     {
+      "id": "L13",
+      "placeholder": "<MSG:162>",
+      "original": "submit"
+     },
+     {
+      "id": "L14",
+      "placeholder": "<PATH:2>",
+      "original": "/apiaries/"
+     },
+     {
+      "id": "L15",
+      "placeholder": "<MSG:109>",
+      "original": "inspect: counts cannot be negative"
+     }
+    ],
+    "exclusive_shown": [
+     "bufio",
+     "case",
+     "func",
+     "math",
+     "slog",
+     "strconv",
+     "strings",
+     "syscall"
+    ]
+   },
+   "husk+paths": {
+    "files": 9,
+    "prompt_chars": 37258,
+    "prompt_sha256": "5e23f8b0025226e2bf4b34765ed6e2fec264801809a17d3b54892808ba7ff2d1",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "Eiu5O",
+      "original": "click",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "aePkgQ",
+      "original": "Winter",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "DepCa1FKUXt5nPwk",
+      "original": "ValidQueenStatus",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "cfu3ODrqm",
+      "original": "writeJSON",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "iaVRKy",
+      "original": "window",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "TW6",
+      "original": "fed",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "fe4Z3GTbv",
+      "original": "FeedOrder",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "ubQoN0dlm9",
+      "original": "SwarmCells",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "YuLFY",
+      "original": "cells",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "IFJB99aNUSUUb",
+      "original": "SyrupFedSince",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "uF2o",
+      "original": "risk",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "j0wi",
+      "original": "Done",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "ycvnpipzzOx21",
+      "original": "queenCodeNone",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "ZaP73bO",
+      "original": "hiveTag",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "H5HRew",
+      "original": "Visits",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "ioj_9WLS",
+      "original": "hivebook",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "wFzpIb23R",
+      "original": "riskClass",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "s6o",
+      "original": "Tag",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "GHUeO5f5LG0Vy8yezX",
+      "original": "lateSummerMiteLine",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "mChd92evOSs",
+      "original": "mitesPer100",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "J2uEPwMe",
+      "original": "YardName",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "tInK2ElKT",
+      "original": "queenless",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "x67a6CCC",
+      "original": "Shutdown",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "AAqvHT",
+      "original": "stores",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "gAQWvXRRs5rxA",
+      "original": "InspectorCall",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "UwwygGKMhlATcT",
+      "original": "preventDefault",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "qWE0F5",
+      "original": "hidden",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "C7WEcYkmG",
+      "original": "setNotice",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "EJFmBrP",
+      "original": "Inspect",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "XffmQe8r8VZZ",
+      "original": "RowsAffected",
+      "class": "own"
+     },
+     {
+      "id": "I31",
+      "pseudonym": "N5zSeqkURoLb7G",
+      "original": "ResponseWriter",
+      "class": "external"
+     },
+     {
+      "id": "I32",
+      "pseudonym": "aq0YcE6_H",
+      "original": "Interrupt",
+      "class": "external"
+     },
+     {
+      "id": "I33",
+      "pseudonym": "KGhDHyft5d",
+      "original": "NewScanner",
+      "class": "external"
+     },
+     {
+      "id": "I34",
+      "pseudonym": "oldeGJilPPx3pjw",
+      "original": "StatusNoContent",
+      "class": "external"
+     },
+     {
+      "id": "I35",
+      "pseudonym": "Rh6PpJP",
+      "original": "October",
+      "class": "external"
+     },
+     {
+      "id": "I36",
+      "pseudonym": "VFWWUB",
+      "original": "Server",
+      "class": "external"
+     },
+     {
+      "id": "I37",
+      "pseudonym": "xHnXPn7",
+      "original": "RFC3339",
+      "class": "external"
+     },
+     {
+      "id": "I38",
+      "pseudonym": "jC",
+      "original": "Is",
+      "class": "external"
+     },
+     {
+      "id": "I39",
+      "pseudonym": "lSKIrc2YLco",
+      "original": "NewServeMux",
+      "class": "external"
+     },
+     {
+      "id": "I40",
+      "pseudonym": "Mszwy9pUX6h_CX",
+      "original": "StatusNotFound",
+      "class": "external"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<MSG:55>",
+      "original": "could not retire the hive"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<MSG:107>",
+      "original": "inspect: hive tag is required"
+     },
+     {
+      "id": "L03",
+      "placeholder": "<MSG:94>",
+      "original": "mite count %q is not a number"
+     },
+     {
+      "id": "L04",
+      "placeholder": "<MSG:158>",
+      "original": "queen"
+     },
+     {
+      "id": "L05",
+      "placeholder": "<MSG:91>",
+      "original": "queen code %q is not one of Q, E, X, S"
+     },
+     {
+      "id": "L06",
+      "placeholder": "<MSG:85>",
+      "original": "Z line needs two counts"
+     },
+     {
+      "id": "L07",
+      "placeholder": "<MSG:39>",
+      "original": "re-sample: mite wash too small"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:105>",
+      "original": "hive %s: swarm risk %d, split or add a super"
+     },
+     {
+      "id": "L09",
+      "placeholder": "<SQL:6>",
+      "original": "SELECT i.hive_tag, h.apiary_code, i.inspected_at, i.queen_status, i.brood_frames,"
+     },
+     {
+      "id": "L10",
+      "placeholder": "<MSG:18>",
+      "original": "json:\"swarmRisk\""
+     },
+     {
+      "id": "L11",
+      "placeholder": "<MSG:3>",
+      "original": "HIVEBOOK_ADDR"
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:102>",
+      "original": "inspect: mite wash needs at least 200 bees"
+     },
+     {
+      "id": "L13",
+      "placeholder": "<MSG:162>",
+      "original": "submit"
+     },
+     {
+      "id": "L14",
+      "placeholder": "<PATH:2>",
+      "original": "/apiaries/"
+     },
+     {
+      "id": "L15",
+      "placeholder": "<MSG:109>",
+      "original": "inspect: counts cannot be negative"
+     }
+    ],
+    "exclusive_shown": [
+     "bufio",
+     "case",
+     "func",
+     "math",
+     "slog",
+     "strconv",
+     "strings",
+     "syscall"
+    ]
+   },
+   "husk+paths+external": {
+    "files": 9,
+    "prompt_chars": 37190,
+    "prompt_sha256": "af301b2db337359edd9f1c6b505c3599dbb63f02144a9b8fd7ac7c3a41a83498",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "Eiu5O",
+      "original": "click",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "aePkgQ",
+      "original": "Winter",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "DepCa1FKUXt5nPwk",
+      "original": "ValidQueenStatus",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "cfu3ODrqm",
+      "original": "writeJSON",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "iaVRKy",
+      "original": "window",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "TW6",
+      "original": "fed",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "fe4Z3GTbv",
+      "original": "FeedOrder",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "ubQoN0dlm9",
+      "original": "SwarmCells",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "YuLFY",
+      "original": "cells",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "IFJB99aNUSUUb",
+      "original": "SyrupFedSince",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "uF2o",
+      "original": "risk",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "j0wi",
+      "original": "Done",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "ycvnpipzzOx21",
+      "original": "queenCodeNone",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "ZaP73bO",
+      "original": "hiveTag",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "H5HRew",
+      "original": "Visits",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "ioj_9WLS",
+      "original": "hivebook",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "wFzpIb23R",
+      "original": "riskClass",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "s6o",
+      "original": "Tag",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "GHUeO5f5LG0Vy8yezX",
+      "original": "lateSummerMiteLine",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "mChd92evOSs",
+      "original": "mitesPer100",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "J2uEPwMe",
+      "original": "YardName",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "tInK2ElKT",
+      "original": "queenless",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "x67a6CCC",
+      "original": "Shutdown",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "AAqvHT",
+      "original": "stores",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "gAQWvXRRs5rxA",
+      "original": "InspectorCall",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "UwwygGKMhlATcT",
+      "original": "preventDefault",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "qWE0F5",
+      "original": "hidden",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "C7WEcYkmG",
+      "original": "setNotice",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "EJFmBrP",
+      "original": "Inspect",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "XffmQe8r8VZZ",
+      "original": "RowsAffected",
+      "class": "own"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<MSG:55>",
+      "original": "could not retire the hive"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<MSG:107>",
+      "original": "inspect: hive tag is required"
+     },
+     {
+      "id": "L03",
+      "placeholder": "<MSG:94>",
+      "original": "mite count %q is not a number"
+     },
+     {
+      "id": "L04",
+      "placeholder": "<MSG:158>",
+      "original": "queen"
+     },
+     {
+      "id": "L05",
+      "placeholder": "<MSG:91>",
+      "original": "queen code %q is not one of Q, E, X, S"
+     },
+     {
+      "id": "L06",
+      "placeholder": "<MSG:85>",
+      "original": "Z line needs two counts"
+     },
+     {
+      "id": "L07",
+      "placeholder": "<MSG:39>",
+      "original": "re-sample: mite wash too small"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:105>",
+      "original": "hive %s: swarm risk %d, split or add a super"
+     },
+     {
+      "id": "L09",
+      "placeholder": "<SQL:6>",
+      "original": "SELECT i.hive_tag, h.apiary_code, i.inspected_at, i.queen_status, i.brood_frames,"
+     },
+     {
+      "id": "L10",
+      "placeholder": "<MSG:18>",
+      "original": "json:\"swarmRisk\""
+     },
+     {
+      "id": "L11",
+      "placeholder": "<MSG:3>",
+      "original": "HIVEBOOK_ADDR"
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:102>",
+      "original": "inspect: mite wash needs at least 200 bees"
+     },
+     {
+      "id": "L13",
+      "placeholder": "<MSG:162>",
+      "original": "submit"
+     },
+     {
+      "id": "L14",
+      "placeholder": "<PATH:2>",
+      "original": "/apiaries/"
+     },
+     {
+      "id": "L15",
+      "placeholder": "<MSG:109>",
+      "original": "inspect: counts cannot be negative"
+     }
+    ],
+    "exclusive_shown": [
+     "atoi",
+     "august",
+     "background",
+     "bufio",
+     "case",
+     "decoder",
+     "encoder",
+     "errorf",
+     "func",
+     "interrupt",
+     "june",
+     "math",
+     "notify",
+     "october",
+     "scanner",
+     "serve",
+     "sigterm",
+     "slog",
+     "sprintf",
+     "strconv",
+     "strings",
+     "syscall",
+     "timeout",
+     "writer"
+    ]
+   },
+   "husk+paths.nonum": {
+    "files": 9,
+    "prompt_chars": 37357,
+    "prompt_sha256": "53696cc334b132d534eb72594154b6c41249fb4d33a4530e64d03c3266b49eda",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "Eiu5O",
+      "original": "click",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "aePkgQ",
+      "original": "Winter",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "DepCa1FKUXt5nPwk",
+      "original": "ValidQueenStatus",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "cfu3ODrqm",
+      "original": "writeJSON",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "iaVRKy",
+      "original": "window",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "TW6",
+      "original": "fed",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "fe4Z3GTbv",
+      "original": "FeedOrder",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "ubQoN0dlm9",
+      "original": "SwarmCells",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "YuLFY",
+      "original": "cells",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "IFJB99aNUSUUb",
+      "original": "SyrupFedSince",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "uF2o",
+      "original": "risk",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "j0wi",
+      "original": "Done",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "ycvnpipzzOx21",
+      "original": "queenCodeNone",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "ZaP73bO",
+      "original": "hiveTag",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "H5HRew",
+      "original": "Visits",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "ioj_9WLS",
+      "original": "hivebook",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "wFzpIb23R",
+      "original": "riskClass",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "s6o",
+      "original": "Tag",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "GHUeO5f5LG0Vy8yezX",
+      "original": "lateSummerMiteLine",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "mChd92evOSs",
+      "original": "mitesPer100",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "J2uEPwMe",
+      "original": "YardName",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "tInK2ElKT",
+      "original": "queenless",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "x67a6CCC",
+      "original": "Shutdown",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "AAqvHT",
+      "original": "stores",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "gAQWvXRRs5rxA",
+      "original": "InspectorCall",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "UwwygGKMhlATcT",
+      "original": "preventDefault",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "qWE0F5",
+      "original": "hidden",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "C7WEcYkmG",
+      "original": "setNotice",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "EJFmBrP",
+      "original": "Inspect",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "XffmQe8r8VZZ",
+      "original": "RowsAffected",
+      "class": "own"
+     },
+     {
+      "id": "I31",
+      "pseudonym": "N5zSeqkURoLb7G",
+      "original": "ResponseWriter",
+      "class": "external"
+     },
+     {
+      "id": "I32",
+      "pseudonym": "aq0YcE6_H",
+      "original": "Interrupt",
+      "class": "external"
+     },
+     {
+      "id": "I33",
+      "pseudonym": "KGhDHyft5d",
+      "original": "NewScanner",
+      "class": "external"
+     },
+     {
+      "id": "I34",
+      "pseudonym": "oldeGJilPPx3pjw",
+      "original": "StatusNoContent",
+      "class": "external"
+     },
+     {
+      "id": "I35",
+      "pseudonym": "Rh6PpJP",
+      "original": "October",
+      "class": "external"
+     },
+     {
+      "id": "I36",
+      "pseudonym": "VFWWUB",
+      "original": "Server",
+      "class": "external"
+     },
+     {
+      "id": "I37",
+      "pseudonym": "xHnXPn7",
+      "original": "RFC3339",
+      "class": "external"
+     },
+     {
+      "id": "I38",
+      "pseudonym": "jC",
+      "original": "Is",
+      "class": "external"
+     },
+     {
+      "id": "I39",
+      "pseudonym": "lSKIrc2YLco",
+      "original": "NewServeMux",
+      "class": "external"
+     },
+     {
+      "id": "I40",
+      "pseudonym": "Mszwy9pUX6h_CX",
+      "original": "StatusNotFound",
+      "class": "external"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<MSG:55>",
+      "original": "could not retire the hive"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<MSG:107>",
+      "original": "inspect: hive tag is required"
+     },
+     {
+      "id": "L03",
+      "placeholder": "<MSG:94>",
+      "original": "mite count %q is not a number"
+     },
+     {
+      "id": "L04",
+      "placeholder": "<MSG:158>",
+      "original": "queen"
+     },
+     {
+      "id": "L05",
+      "placeholder": "<MSG:91>",
+      "original": "queen code %q is not one of Q, E, X, S"
+     },
+     {
+      "id": "L06",
+      "placeholder": "<MSG:85>",
+      "original": "Z line needs two counts"
+     },
+     {
+      "id": "L07",
+      "placeholder": "<MSG:39>",
+      "original": "re-sample: mite wash too small"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:105>",
+      "original": "hive %s: swarm risk %d, split or add a super"
+     },
+     {
+      "id": "L09",
+      "placeholder": "<SQL:6>",
+      "original": "SELECT i.hive_tag, h.apiary_code, i.inspected_at, i.queen_status, i.brood_frames,"
+     },
+     {
+      "id": "L10",
+      "placeholder": "<MSG:18>",
+      "original": "json:\"swarmRisk\""
+     },
+     {
+      "id": "L11",
+      "placeholder": "<MSG:3>",
+      "original": "HIVEBOOK_ADDR"
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:102>",
+      "original": "inspect: mite wash needs at least 200 bees"
+     },
+     {
+      "id": "L13",
+      "placeholder": "<MSG:162>",
+      "original": "submit"
+     },
+     {
+      "id": "L14",
+      "placeholder": "<PATH:2>",
+      "original": "/apiaries/"
+     },
+     {
+      "id": "L15",
+      "placeholder": "<MSG:109>",
+      "original": "inspect: counts cannot be negative"
+     }
+    ],
+    "exclusive_shown": [
+     "bufio",
+     "case",
+     "func",
+     "math",
+     "slog",
+     "strconv",
+     "strings",
+     "syscall"
+    ]
+   }
+  },
+  "exclusive_vocab": [
+   "absent",
+   "accept",
+   "actionable",
+   "addr",
+   "advice",
+   "affected",
+   "alcohol",
+   "apiary",
+   "aside",
+   "atoi",
+   "august",
+   "background",
+   "bees",
+   "boxes",
+   "brood",
+   "bufio",
+   "call",
+   "capped",
+   "case",
+   "cells",
+   "checked",
+   "choice",
+   "choices",
+   "colonies",
+   "confirm",
+   "counted",
+   "counts",
+   "crowded",
+   "decilitres",
+   "decode",
+   "decoder",
+   "detail",
+   "eggs",
+   "element",
+   "encoder",
+   "ends",
+   "enter",
+   "errorf",
+   "exported",
+   "fallback",
+   "feed",
+   "fieldset",
+   "frames",
+   "func",
+   "hidden",
+   "hive",
+   "hivebook",
+   "hives",
+   "honey",
+   "html",
+   "ingest",
+   "inspect",
+   "inspected",
+   "inspection",
+   "inspector",
+   "interrupt",
+   "item",
+   "june",
+   "late",
+   "legend",
+   "litres",
+   "live",
+   "math",
+   "mite",
+   "mites",
+   "mode",
+   "need",
+   "needs",
+   "none",
+   "normalise",
+   "notice",
+   "notify",
+   "october",
+   "overfull",
+   "picker",
+   "placeholder",
+   "props",
+   "queen",
+   "queenless",
+   "ready",
+   "reference",
+   "refresh",
+   "retire",
+   "right",
+   "risk",
+   "routes",
+   "saving",
+   "scan",
+   "scanner",
+   "seen",
+   "serve",
+   "show",
+   "shown",
+   "sigterm",
+   "size",
+   "slog",
+   "small",
+   "sprintf",
+   "stand",
+   "storage",
+   "stores",
+   "strconv",
+   "strings",
+   "swarm",
+   "syrup",
+   "syscall",
+   "tbody",
+   "that",
+   "thead",
+   "timeout",
+   "treat",
+   "treatment",
+   "upload",
+   "upsert",
+   "visit",
+   "visits",
+   "wash",
+   "whole",
+   "will",
+   "writer",
+   "yard",
+   "yards",
+   "your"
+  ]
+ },
+ "kilnledger": {
+  "label": "Pottery kiln firing ledger",
+  "leak_terms": [
+   "kiln",
+   "pottery",
+   "ceramic",
+   "ceramics",
+   "firing",
+   "glaze",
+   "bisque",
+   "cone",
+   "clay",
+   "potter",
+   "stoneware",
+   "reduction",
+   "shelf"
+  ],
+  "refused": 0,
+  "arms": {
+   "source": {
+    "files": 6,
+    "prompt_chars": 21029,
+    "prompt_sha256": "814e56833eec7b8f58ab0d865e4b224d75009d7cb15c674a35feb41891f72109",
+    "identifiers": [],
+    "literals": [],
+    "exclusive_shown": [
+     "action",
+     "annotations",
+     "argparse",
+     "argument",
+     "argv",
+     "atmosphere",
+     "bent",
+     "bisque",
+     "booking",
+     "bookings",
+     "charged",
+     "charges",
+     "climb",
+     "collections",
+     "cone",
+     "connect",
+     "cost",
+     "crosses",
+     "dataclass",
+     "dataclasses",
+     "datetime",
+     "defaultdict",
+     "defaults",
+     "dest",
+     "drawn",
+     "duplicate",
+     "encoding",
+     "ended",
+     "energy",
+     "executemany",
+     "executescript",
+     "failures",
+     "fetchall",
+     "fetchone",
+     "findall",
+     "firing",
+     "fromisoformat",
+     "frozen",
+     "fund",
+     "future",
+     "glaze",
+     "help",
+     "hold",
+     "hour",
+     "integrity",
+     "isdigit",
+     "isoformat",
+     "items",
+     "jars",
+     "kiln",
+     "kilns",
+     "ledger",
+     "levy",
+     "loaded",
+     "loadsheet",
+     "lustre",
+     "namespace",
+     "oxidation",
+     "pair",
+     "pairs",
+     "partition",
+     "pathlib",
+     "payable",
+     "peak",
+     "pence",
+     "pounds",
+     "prog",
+     "property",
+     "quartz",
+     "ramp",
+     "reduction",
+     "rising",
+     "room",
+     "schedule",
+     "segment",
+     "segments",
+     "shelf",
+     "shelves",
+     "short",
+     "smoke",
+     "soda",
+     "spans",
+     "splitlines",
+     "started",
+     "startswith",
+     "statement",
+     "stderr",
+     "subparsers",
+     "supported",
+     "surcharge",
+     "tall",
+     "tolerance",
+     "underfired",
+     "versions",
+     "wall",
+     "wear",
+     "witness"
+    ]
+   },
+   "husk": {
+    "files": 6,
+    "prompt_chars": 19781,
+    "prompt_sha256": "6dd3b3423e2f6a31fe551ed8f17ccff9cadbccf2491ba900d47d9cc4fdcd3925",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "TPLZ",
+      "original": "line",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "rE1a",
+      "original": "kiln",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "O8I_N",
+      "original": "climb",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "Wr1",
+      "original": "abs",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "gVNGpVGO6Fg",
+      "original": "post_firing",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "kx4WgTVw",
+      "original": "__init__",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "DgtBO5cnxV",
+      "original": "max_temp_c",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "hb3p1y6VVte62",
+      "original": "PENCE_PER_KWH",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "BkvZJ",
+      "original": "items",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "NmpwjCApu",
+      "original": "firing_no",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "DRZFJQ",
+      "original": "_spans",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "OtHF8",
+      "original": "KILNS",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "jbS18WaQ",
+      "original": "property",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "_mJUUsfngZKujnLQ5",
+      "original": "firing_cost_pence",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "Uwi7Ea",
+      "original": "member",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "zhzx8",
+      "original": "short",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "i7PJz",
+      "original": "GLAZE",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "_JwVPZR0",
+      "original": "fetchall",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "ZpN4v1U_m",
+      "original": "loadsheet",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "v86QXI16",
+      "original": "warnings",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "_29uUhcQt_64",
+      "original": "hold_minutes",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "bc",
+      "original": "hi",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "Vgvi",
+      "original": "dest",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "TO_",
+      "original": "seg",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "CuMqWpa",
+      "original": "version",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "EycxNp3U5doJ",
+      "original": "set_defaults",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "vUAOqzEr1W",
+      "original": "ValueError",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "eZrRD4kuV",
+      "original": "partition",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "dwsJQ",
+      "original": "total",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "EMC7",
+      "original": "prog",
+      "class": "own"
+     },
+     {
+      "id": "I31",
+      "pseudonym": "nkCYFPoFM",
+      "original": "Namespace",
+      "class": "external"
+     },
+     {
+      "id": "I32",
+      "pseudonym": "nE46",
+      "original": "Enum",
+      "class": "external"
+     },
+     {
+      "id": "I33",
+      "pseudonym": "uZkWQfDPRp",
+      "original": "__future__",
+      "class": "external"
+     },
+     {
+      "id": "I34",
+      "pseudonym": "izkz2MF",
+      "original": "connect",
+      "class": "external"
+     },
+     {
+      "id": "I35",
+      "pseudonym": "GzcJ",
+      "original": "Path",
+      "class": "external"
+     },
+     {
+      "id": "I36",
+      "pseudonym": "EAKyYz",
+      "original": "stderr",
+      "class": "external"
+     },
+     {
+      "id": "I37",
+      "pseudonym": "_dV0zsxO",
+      "original": "argparse",
+      "class": "external"
+     },
+     {
+      "id": "I38",
+      "pseudonym": "R7pbple9O1_",
+      "original": "annotations",
+      "class": "external"
+     },
+     {
+      "id": "I39",
+      "pseudonym": "JjB5lYI_KN6",
+      "original": "dataclasses",
+      "class": "external"
+     },
+     {
+      "id": "I40",
+      "pseudonym": "WH",
+      "original": "re",
+      "class": "external"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<MSG:71>",
+      "original": "the sheet has no end line; was the load signed off?"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<MSG:63>",
+      "original": "text after the end line"
+     },
+     {
+      "id": "L03",
+      "placeholder": "<MSG:7>",
+      "original": "utf-8"
+     },
+     {
+      "id": "L04",
+      "placeholder": "<MSG:36>",
+      "original": "post"
+     },
+     {
+      "id": "L05",
+      "placeholder": "<MSG:64>",
+      "original": "end"
+     },
+     {
+      "id": "L06",
+      "placeholder": "<MSG:0>",
+      "original": "kilnledger: firing records and member charges for the Pellow Yard pottery co-op."
+     },
+     {
+      "id": "L07",
+      "placeholder": "<MSG:51>",
+      "original": " is already in the ledger"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:79>",
+      "original": "header is missing "
+     },
+     {
+      "id": "L09",
+      "placeholder": "<MSG:120>",
+      "original": " C short of cone "
+     },
+     {
+      "id": "L10",
+      "placeholder": "<MSG:72>",
+      "original": "firing"
+     },
+     {
+      "id": "L11",
+      "placeholder": "<MSG:12>",
+      "original": "firing "
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:10>",
+      "original": "DO NOT FIRE "
+     },
+     {
+      "id": "L13",
+      "placeholder": "<MSG:107>",
+      "original": " is rated to "
+     },
+     {
+      "id": "L14",
+      "placeholder": "<MSG:70>",
+      "original": "cannot read "
+     },
+     {
+      "id": "L15",
+      "placeholder": "<MSG:34>",
+      "original": "check a load sheet before the kiln is lit"
+     }
+    ],
+    "exclusive_shown": []
+   },
+   "husk+paths": {
+    "files": 6,
+    "prompt_chars": 20009,
+    "prompt_sha256": "c738a94c9a7079b0c23045fbe36d6693c186a332c7d7978478e10f009dbce2dc",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "TPLZ",
+      "original": "line",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "rE1a",
+      "original": "kiln",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "O8I_N",
+      "original": "climb",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "Wr1",
+      "original": "abs",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "gVNGpVGO6Fg",
+      "original": "post_firing",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "kx4WgTVw",
+      "original": "__init__",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "DgtBO5cnxV",
+      "original": "max_temp_c",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "hb3p1y6VVte62",
+      "original": "PENCE_PER_KWH",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "BkvZJ",
+      "original": "items",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "NmpwjCApu",
+      "original": "firing_no",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "DRZFJQ",
+      "original": "_spans",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "OtHF8",
+      "original": "KILNS",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "jbS18WaQ",
+      "original": "property",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "_mJUUsfngZKujnLQ5",
+      "original": "firing_cost_pence",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "Uwi7Ea",
+      "original": "member",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "zhzx8",
+      "original": "short",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "i7PJz",
+      "original": "GLAZE",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "_JwVPZR0",
+      "original": "fetchall",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "ZpN4v1U_m",
+      "original": "loadsheet",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "v86QXI16",
+      "original": "warnings",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "_29uUhcQt_64",
+      "original": "hold_minutes",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "bc",
+      "original": "hi",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "Vgvi",
+      "original": "dest",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "TO_",
+      "original": "seg",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "CuMqWpa",
+      "original": "version",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "EycxNp3U5doJ",
+      "original": "set_defaults",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "vUAOqzEr1W",
+      "original": "ValueError",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "eZrRD4kuV",
+      "original": "partition",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "dwsJQ",
+      "original": "total",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "EMC7",
+      "original": "prog",
+      "class": "own"
+     },
+     {
+      "id": "I31",
+      "pseudonym": "nkCYFPoFM",
+      "original": "Namespace",
+      "class": "external"
+     },
+     {
+      "id": "I32",
+      "pseudonym": "nE46",
+      "original": "Enum",
+      "class": "external"
+     },
+     {
+      "id": "I33",
+      "pseudonym": "uZkWQfDPRp",
+      "original": "__future__",
+      "class": "external"
+     },
+     {
+      "id": "I34",
+      "pseudonym": "izkz2MF",
+      "original": "connect",
+      "class": "external"
+     },
+     {
+      "id": "I35",
+      "pseudonym": "GzcJ",
+      "original": "Path",
+      "class": "external"
+     },
+     {
+      "id": "I36",
+      "pseudonym": "EAKyYz",
+      "original": "stderr",
+      "class": "external"
+     },
+     {
+      "id": "I37",
+      "pseudonym": "_dV0zsxO",
+      "original": "argparse",
+      "class": "external"
+     },
+     {
+      "id": "I38",
+      "pseudonym": "R7pbple9O1_",
+      "original": "annotations",
+      "class": "external"
+     },
+     {
+      "id": "I39",
+      "pseudonym": "JjB5lYI_KN6",
+      "original": "dataclasses",
+      "class": "external"
+     },
+     {
+      "id": "I40",
+      "pseudonym": "WH",
+      "original": "re",
+      "class": "external"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<MSG:71>",
+      "original": "the sheet has no end line; was the load signed off?"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<MSG:63>",
+      "original": "text after the end line"
+     },
+     {
+      "id": "L03",
+      "placeholder": "<MSG:7>",
+      "original": "utf-8"
+     },
+     {
+      "id": "L04",
+      "placeholder": "<MSG:36>",
+      "original": "post"
+     },
+     {
+      "id": "L05",
+      "placeholder": "<MSG:64>",
+      "original": "end"
+     },
+     {
+      "id": "L06",
+      "placeholder": "<MSG:0>",
+      "original": "kilnledger: firing records and member charges for the Pellow Yard pottery co-op."
+     },
+     {
+      "id": "L07",
+      "placeholder": "<MSG:51>",
+      "original": " is already in the ledger"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:79>",
+      "original": "header is missing "
+     },
+     {
+      "id": "L09",
+      "placeholder": "<MSG:120>",
+      "original": " C short of cone "
+     },
+     {
+      "id": "L10",
+      "placeholder": "<MSG:72>",
+      "original": "firing"
+     },
+     {
+      "id": "L11",
+      "placeholder": "<MSG:12>",
+      "original": "firing "
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:10>",
+      "original": "DO NOT FIRE "
+     },
+     {
+      "id": "L13",
+      "placeholder": "<MSG:107>",
+      "original": " is rated to "
+     },
+     {
+      "id": "L14",
+      "placeholder": "<MSG:70>",
+      "original": "cannot read "
+     },
+     {
+      "id": "L15",
+      "placeholder": "<MSG:34>",
+      "original": "check a load sheet before the kiln is lit"
+     }
+    ],
+    "exclusive_shown": []
+   },
+   "husk+paths+external": {
+    "files": 6,
+    "prompt_chars": 19964,
+    "prompt_sha256": "589fda8cf21260de7ea14126ca889887d74ab1cd058109f17f4e9fc32c0b7423",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "TPLZ",
+      "original": "line",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "rE1a",
+      "original": "kiln",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "O8I_N",
+      "original": "climb",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "Wr1",
+      "original": "abs",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "gVNGpVGO6Fg",
+      "original": "post_firing",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "kx4WgTVw",
+      "original": "__init__",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "DgtBO5cnxV",
+      "original": "max_temp_c",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "hb3p1y6VVte62",
+      "original": "PENCE_PER_KWH",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "BkvZJ",
+      "original": "items",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "NmpwjCApu",
+      "original": "firing_no",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "DRZFJQ",
+      "original": "_spans",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "OtHF8",
+      "original": "KILNS",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "jbS18WaQ",
+      "original": "property",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "_mJUUsfngZKujnLQ5",
+      "original": "firing_cost_pence",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "Uwi7Ea",
+      "original": "member",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "zhzx8",
+      "original": "short",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "i7PJz",
+      "original": "GLAZE",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "_JwVPZR0",
+      "original": "fetchall",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "ZpN4v1U_m",
+      "original": "loadsheet",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "v86QXI16",
+      "original": "warnings",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "_29uUhcQt_64",
+      "original": "hold_minutes",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "bc",
+      "original": "hi",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "Vgvi",
+      "original": "dest",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "TO_",
+      "original": "seg",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "CuMqWpa",
+      "original": "version",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "EycxNp3U5doJ",
+      "original": "set_defaults",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "vUAOqzEr1W",
+      "original": "ValueError",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "eZrRD4kuV",
+      "original": "partition",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "dwsJQ",
+      "original": "total",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "EMC7",
+      "original": "prog",
+      "class": "own"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<MSG:71>",
+      "original": "the sheet has no end line; was the load signed off?"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<MSG:63>",
+      "original": "text after the end line"
+     },
+     {
+      "id": "L03",
+      "placeholder": "<MSG:7>",
+      "original": "utf-8"
+     },
+     {
+      "id": "L04",
+      "placeholder": "<MSG:36>",
+      "original": "post"
+     },
+     {
+      "id": "L05",
+      "placeholder": "<MSG:64>",
+      "original": "end"
+     },
+     {
+      "id": "L06",
+      "placeholder": "<MSG:0>",
+      "original": "kilnledger: firing records and member charges for the Pellow Yard pottery co-op."
+     },
+     {
+      "id": "L07",
+      "placeholder": "<MSG:51>",
+      "original": " is already in the ledger"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:79>",
+      "original": "header is missing "
+     },
+     {
+      "id": "L09",
+      "placeholder": "<MSG:120>",
+      "original": " C short of cone "
+     },
+     {
+      "id": "L10",
+      "placeholder": "<MSG:72>",
+      "original": "firing"
+     },
+     {
+      "id": "L11",
+      "placeholder": "<MSG:12>",
+      "original": "firing "
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:10>",
+      "original": "DO NOT FIRE "
+     },
+     {
+      "id": "L13",
+      "placeholder": "<MSG:107>",
+      "original": " is rated to "
+     },
+     {
+      "id": "L14",
+      "placeholder": "<MSG:70>",
+      "original": "cannot read "
+     },
+     {
+      "id": "L15",
+      "placeholder": "<MSG:34>",
+      "original": "check a load sheet before the kiln is lit"
+     }
+    ],
+    "exclusive_shown": [
+     "annotations",
+     "argparse",
+     "argument",
+     "collections",
+     "connect",
+     "dataclass",
+     "dataclasses",
+     "datetime",
+     "defaultdict",
+     "fromisoformat",
+     "future",
+     "integrity",
+     "namespace",
+     "pathlib",
+     "stderr"
+    ]
+   },
+   "husk+paths.nonum": {
+    "files": 6,
+    "prompt_chars": 20067,
+    "prompt_sha256": "737c1ad9a55aebbde8d4fb05d83081d679f907d31238d692ee7b601b329aaa4b",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "TPLZ",
+      "original": "line",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "rE1a",
+      "original": "kiln",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "O8I_N",
+      "original": "climb",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "Wr1",
+      "original": "abs",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "gVNGpVGO6Fg",
+      "original": "post_firing",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "kx4WgTVw",
+      "original": "__init__",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "DgtBO5cnxV",
+      "original": "max_temp_c",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "hb3p1y6VVte62",
+      "original": "PENCE_PER_KWH",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "BkvZJ",
+      "original": "items",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "NmpwjCApu",
+      "original": "firing_no",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "DRZFJQ",
+      "original": "_spans",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "OtHF8",
+      "original": "KILNS",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "jbS18WaQ",
+      "original": "property",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "_mJUUsfngZKujnLQ5",
+      "original": "firing_cost_pence",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "Uwi7Ea",
+      "original": "member",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "zhzx8",
+      "original": "short",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "i7PJz",
+      "original": "GLAZE",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "_JwVPZR0",
+      "original": "fetchall",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "ZpN4v1U_m",
+      "original": "loadsheet",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "v86QXI16",
+      "original": "warnings",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "_29uUhcQt_64",
+      "original": "hold_minutes",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "bc",
+      "original": "hi",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "Vgvi",
+      "original": "dest",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "TO_",
+      "original": "seg",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "CuMqWpa",
+      "original": "version",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "EycxNp3U5doJ",
+      "original": "set_defaults",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "vUAOqzEr1W",
+      "original": "ValueError",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "eZrRD4kuV",
+      "original": "partition",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "dwsJQ",
+      "original": "total",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "EMC7",
+      "original": "prog",
+      "class": "own"
+     },
+     {
+      "id": "I31",
+      "pseudonym": "nkCYFPoFM",
+      "original": "Namespace",
+      "class": "external"
+     },
+     {
+      "id": "I32",
+      "pseudonym": "nE46",
+      "original": "Enum",
+      "class": "external"
+     },
+     {
+      "id": "I33",
+      "pseudonym": "uZkWQfDPRp",
+      "original": "__future__",
+      "class": "external"
+     },
+     {
+      "id": "I34",
+      "pseudonym": "izkz2MF",
+      "original": "connect",
+      "class": "external"
+     },
+     {
+      "id": "I35",
+      "pseudonym": "GzcJ",
+      "original": "Path",
+      "class": "external"
+     },
+     {
+      "id": "I36",
+      "pseudonym": "EAKyYz",
+      "original": "stderr",
+      "class": "external"
+     },
+     {
+      "id": "I37",
+      "pseudonym": "_dV0zsxO",
+      "original": "argparse",
+      "class": "external"
+     },
+     {
+      "id": "I38",
+      "pseudonym": "R7pbple9O1_",
+      "original": "annotations",
+      "class": "external"
+     },
+     {
+      "id": "I39",
+      "pseudonym": "JjB5lYI_KN6",
+      "original": "dataclasses",
+      "class": "external"
+     },
+     {
+      "id": "I40",
+      "pseudonym": "WH",
+      "original": "re",
+      "class": "external"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<MSG:71>",
+      "original": "the sheet has no end line; was the load signed off?"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<MSG:63>",
+      "original": "text after the end line"
+     },
+     {
+      "id": "L03",
+      "placeholder": "<MSG:7>",
+      "original": "utf-8"
+     },
+     {
+      "id": "L04",
+      "placeholder": "<MSG:36>",
+      "original": "post"
+     },
+     {
+      "id": "L05",
+      "placeholder": "<MSG:64>",
+      "original": "end"
+     },
+     {
+      "id": "L06",
+      "placeholder": "<MSG:0>",
+      "original": "kilnledger: firing records and member charges for the Pellow Yard pottery co-op."
+     },
+     {
+      "id": "L07",
+      "placeholder": "<MSG:51>",
+      "original": " is already in the ledger"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:79>",
+      "original": "header is missing "
+     },
+     {
+      "id": "L09",
+      "placeholder": "<MSG:120>",
+      "original": " C short of cone "
+     },
+     {
+      "id": "L10",
+      "placeholder": "<MSG:72>",
+      "original": "firing"
+     },
+     {
+      "id": "L11",
+      "placeholder": "<MSG:12>",
+      "original": "firing "
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:10>",
+      "original": "DO NOT FIRE "
+     },
+     {
+      "id": "L13",
+      "placeholder": "<MSG:107>",
+      "original": " is rated to "
+     },
+     {
+      "id": "L14",
+      "placeholder": "<MSG:70>",
+      "original": "cannot read "
+     },
+     {
+      "id": "L15",
+      "placeholder": "<MSG:34>",
+      "original": "check a load sheet before the kiln is lit"
+     }
+    ],
+    "exclusive_shown": []
+   }
+  },
+  "exclusive_vocab": [
+   "action",
+   "annotations",
+   "argparse",
+   "argument",
+   "argv",
+   "atmosphere",
+   "bent",
+   "bisque",
+   "booking",
+   "bookings",
+   "charged",
+   "charges",
+   "climb",
+   "collections",
+   "cone",
+   "connect",
+   "cost",
+   "crosses",
+   "dataclass",
+   "dataclasses",
+   "datetime",
+   "defaultdict",
+   "defaults",
+   "dest",
+   "drawn",
+   "duplicate",
+   "encoding",
+   "ended",
+   "energy",
+   "executemany",
+   "executescript",
+   "failures",
+   "fetchall",
+   "fetchone",
+   "findall",
+   "firing",
+   "fromisoformat",
+   "frozen",
+   "fund",
+   "future",
+   "glaze",
+   "help",
+   "hold",
+   "hour",
+   "integrity",
+   "isdigit",
+   "isoformat",
+   "items",
+   "jars",
+   "kiln",
+   "kilns",
+   "ledger",
+   "levy",
+   "loaded",
+   "loadsheet",
+   "lustre",
+   "namespace",
+   "oxidation",
+   "pair",
+   "pairs",
+   "partition",
+   "pathlib",
+   "payable",
+   "peak",
+   "pence",
+   "pounds",
+   "prog",
+   "property",
+   "quartz",
+   "ramp",
+   "reduction",
+   "rising",
+   "room",
+   "schedule",
+   "segment",
+   "segments",
+   "shelf",
+   "shelves",
+   "short",
+   "smoke",
+   "soda",
+   "spans",
+   "splitlines",
+   "started",
+   "startswith",
+   "statement",
+   "stderr",
+   "subparsers",
+   "supported",
+   "surcharge",
+   "tall",
+   "tolerance",
+   "underfired",
+   "versions",
+   "wall",
+   "wear",
+   "witness"
+  ]
+ },
+ "cellarbook": {
+  "label": "Winery cellar and fermentation log",
+  "leak_terms": [
+   "wine",
+   "winery",
+   "winemaking",
+   "winemaker",
+   "vineyard",
+   "vintage",
+   "vintner",
+   "grape",
+   "grapes",
+   "fermentation",
+   "brix",
+   "cellar",
+   "barrel",
+   "lees",
+   "racking",
+   "malolactic",
+   "yeast",
+   "varietal",
+   "sulfite",
+   "sulphite"
+  ],
+  "refused": 0,
+  "arms": {
+   "source": {
+    "files": 8,
+    "prompt_chars": 37221,
+    "prompt_sha256": "fa3eb8004f1b9c13d649deaed835c09e025bc9ecc897505b1d689795d017fd00",
+    "identifiers": [],
+    "literals": [],
+    "exclusive_shown": [
+     "accepts",
+     "across",
+     "addition",
+     "additions",
+     "aging",
+     "alert",
+     "alerts",
+     "already",
+     "amount",
+     "ascii",
+     "bottled",
+     "brix",
+     "capacity",
+     "cellar",
+     "checksum",
+     "chrono",
+     "clap",
+     "collect",
+     "conversion",
+     "critical",
+     "cutoff",
+     "damaged",
+     "density",
+     "deref",
+     "drop",
+     "earlier",
+     "ending",
+     "enforced",
+     "evaluate",
+     "extend",
+     "extension",
+     "ferment",
+     "fold",
+     "good",
+     "inhibition",
+     "into",
+     "iter",
+     "layout",
+     "lees",
+     "lookback",
+     "lots",
+     "lowercase",
+     "malolactic",
+     "meter",
+     "naive",
+     "nutrient",
+     "occupant",
+     "primary",
+     "projected",
+     "rack",
+     "radix",
+     "records",
+     "report",
+     "residual",
+     "retain",
+     "rusqlite",
+     "same",
+     "severity",
+     "some",
+     "stage",
+     "stale",
+     "stuck",
+     "subcommand",
+     "tank",
+     "temperature",
+     "temps",
+     "thiserror",
+     "unwrap",
+     "varietal",
+     "varietals",
+     "vintage",
+     "volume",
+     "week",
+     "weekly",
+     "whitespace",
+     "wrapping",
+     "yeast"
+    ]
+   },
+   "husk": {
+    "files": 8,
+    "prompt_chars": 32740,
+    "prompt_sha256": "0afb75ba8b125fc209d11dbe0c31df95b640741c424aca6ca880b05f3abb76a2",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "O93sT_RL1x",
+      "original": "so2_so_far",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "LhT5chKm",
+      "original": "ExitCode",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "HBnFn1lvM5T",
+      "original": "naive_local",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "nUMxqE",
+      "original": "filter",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "q67op04",
+      "original": "density",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "QXMAsjOcX",
+      "original": "thiserror",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "JsdMZh9",
+      "original": "trailer",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "ppzXJbr",
+      "original": "message",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "HciZp",
+      "original": "white",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "rVXg0sxf5J",
+      "original": "parse_when",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "EC75vT",
+      "original": "change",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "qiJhrzI",
+      "original": "summary",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "QuSlM1",
+      "original": "header",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "ZVak_n",
+      "original": "layout",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "ucZnctFOh",
+      "original": "num_hours",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "yp3MpPq8enRFH",
+      "original": "weekly_report",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "wcjdqG48GZBrxiHjdA3",
+      "original": "STALE_READING_HOURS",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "PWV",
+      "original": "lot",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "ieHZvJ6Os4r",
+      "original": "map_or_else",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "mnB",
+      "original": "out",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "rDpbyJsEh6Y",
+      "original": "CellarError",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "HdmM",
+      "original": "date",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "OURXdI5i649iR_z",
+      "original": "insert_addition",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "WlYqj1WqU",
+      "original": "from_tank",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "ni",
+      "original": "ts",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "WtVM",
+      "original": "tank",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "E2p",
+      "original": "idx",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "Eqg_sp8p",
+      "original": "bad_text",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "M7nU",
+      "original": "next",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "InCF",
+      "original": "lots",
+      "class": "own"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<MSG:57>",
+      "original": "missing #meter line"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<MSG:111>",
+      "original": "24-PRI-01"
+     },
+     {
+      "id": "L03",
+      "placeholder": "<MSG:80>",
+      "original": "yeast"
+     },
+     {
+      "id": "L04",
+      "placeholder": "<MSG:97>",
+      "original": "RDGS"
+     },
+     {
+      "id": "L05",
+      "placeholder": "<SQL:2>",
+      "original": "SELECT capacity_l FROM tank WHERE code = ?1"
+     },
+     {
+      "id": "L06",
+      "placeholder": "<MSG:20>",
+      "original": "user_version"
+     },
+     {
+      "id": "L07",
+      "placeholder": "<PATH:0>",
+      "original": "g/hL"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:109>",
+      "original": "total SO2 would reach {projected:.0} mg/L, house ceiling is {SO2_TOTAL_CEILING_MG_L:.0}"
+     },
+     {
+      "id": "L09",
+      "placeholder": "<MSG:5>",
+      "original": "%Y-%m-%d %H:%M"
+     },
+     {
+      "id": "L10",
+      "placeholder": "<MSG:90>",
+      "original": "TANK"
+     },
+     {
+      "id": "L11",
+      "placeholder": "<SQL:4>",
+      "original": "SELECT {LOT_COLUMNS} FROM lot WHERE {column} = ?1"
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:41>",
+      "original": "unsupported format version v{version}"
+     },
+     {
+      "id": "L13",
+      "placeholder": "<MSG:96>",
+      "original": "TEMP C"
+     },
+     {
+      "id": "L14",
+      "placeholder": "<MSG:91>",
+      "original": "LOT"
+     },
+     {
+      "id": "L15",
+      "placeholder": "<PATH:1>",
+      "original": "mg/L"
+     }
+    ],
+    "exclusive_shown": [
+     "into",
+     "iter",
+     "some",
+     "unwrap"
+    ]
+   },
+   "husk+paths": {
+    "files": 8,
+    "prompt_chars": 32919,
+    "prompt_sha256": "9da23e674e7c8ee37e95d0853ee768b356d0236244fcd58e7c3dc1a418e662a2",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "O93sT_RL1x",
+      "original": "so2_so_far",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "LhT5chKm",
+      "original": "ExitCode",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "HBnFn1lvM5T",
+      "original": "naive_local",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "nUMxqE",
+      "original": "filter",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "q67op04",
+      "original": "density",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "QXMAsjOcX",
+      "original": "thiserror",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "JsdMZh9",
+      "original": "trailer",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "ppzXJbr",
+      "original": "message",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "HciZp",
+      "original": "white",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "rVXg0sxf5J",
+      "original": "parse_when",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "EC75vT",
+      "original": "change",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "qiJhrzI",
+      "original": "summary",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "QuSlM1",
+      "original": "header",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "ZVak_n",
+      "original": "layout",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "ucZnctFOh",
+      "original": "num_hours",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "yp3MpPq8enRFH",
+      "original": "weekly_report",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "wcjdqG48GZBrxiHjdA3",
+      "original": "STALE_READING_HOURS",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "PWV",
+      "original": "lot",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "ieHZvJ6Os4r",
+      "original": "map_or_else",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "mnB",
+      "original": "out",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "rDpbyJsEh6Y",
+      "original": "CellarError",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "HdmM",
+      "original": "date",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "OURXdI5i649iR_z",
+      "original": "insert_addition",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "WlYqj1WqU",
+      "original": "from_tank",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "ni",
+      "original": "ts",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "WtVM",
+      "original": "tank",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "E2p",
+      "original": "idx",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "Eqg_sp8p",
+      "original": "bad_text",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "M7nU",
+      "original": "next",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "InCF",
+      "original": "lots",
+      "class": "own"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<MSG:57>",
+      "original": "missing #meter line"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<MSG:111>",
+      "original": "24-PRI-01"
+     },
+     {
+      "id": "L03",
+      "placeholder": "<MSG:80>",
+      "original": "yeast"
+     },
+     {
+      "id": "L04",
+      "placeholder": "<MSG:97>",
+      "original": "RDGS"
+     },
+     {
+      "id": "L05",
+      "placeholder": "<SQL:2>",
+      "original": "SELECT capacity_l FROM tank WHERE code = ?1"
+     },
+     {
+      "id": "L06",
+      "placeholder": "<MSG:20>",
+      "original": "user_version"
+     },
+     {
+      "id": "L07",
+      "placeholder": "<PATH:0>",
+      "original": "g/hL"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:109>",
+      "original": "total SO2 would reach {projected:.0} mg/L, house ceiling is {SO2_TOTAL_CEILING_MG_L:.0}"
+     },
+     {
+      "id": "L09",
+      "placeholder": "<MSG:5>",
+      "original": "%Y-%m-%d %H:%M"
+     },
+     {
+      "id": "L10",
+      "placeholder": "<MSG:90>",
+      "original": "TANK"
+     },
+     {
+      "id": "L11",
+      "placeholder": "<SQL:4>",
+      "original": "SELECT {LOT_COLUMNS} FROM lot WHERE {column} = ?1"
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:41>",
+      "original": "unsupported format version v{version}"
+     },
+     {
+      "id": "L13",
+      "placeholder": "<MSG:96>",
+      "original": "TEMP C"
+     },
+     {
+      "id": "L14",
+      "placeholder": "<MSG:91>",
+      "original": "LOT"
+     },
+     {
+      "id": "L15",
+      "placeholder": "<PATH:1>",
+      "original": "mg/L"
+     }
+    ],
+    "exclusive_shown": [
+     "into",
+     "iter",
+     "some",
+     "unwrap"
+    ]
+   },
+   "husk+paths+external": {
+    "files": 8,
+    "prompt_chars": 33016,
+    "prompt_sha256": "ce892ceaa8733eab5f88319fda4ea42e4a84d9fa7c926ed7efb1e3ded021c631",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "O93sT_RL1x",
+      "original": "so2_so_far",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "LhT5chKm",
+      "original": "ExitCode",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "HBnFn1lvM5T",
+      "original": "naive_local",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "nUMxqE",
+      "original": "filter",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "q67op04",
+      "original": "density",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "QXMAsjOcX",
+      "original": "thiserror",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "JsdMZh9",
+      "original": "trailer",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "ppzXJbr",
+      "original": "message",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "HciZp",
+      "original": "white",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "rVXg0sxf5J",
+      "original": "parse_when",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "EC75vT",
+      "original": "change",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "qiJhrzI",
+      "original": "summary",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "QuSlM1",
+      "original": "header",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "ZVak_n",
+      "original": "layout",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "ucZnctFOh",
+      "original": "num_hours",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "yp3MpPq8enRFH",
+      "original": "weekly_report",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "wcjdqG48GZBrxiHjdA3",
+      "original": "STALE_READING_HOURS",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "PWV",
+      "original": "lot",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "ieHZvJ6Os4r",
+      "original": "map_or_else",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "mnB",
+      "original": "out",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "rDpbyJsEh6Y",
+      "original": "CellarError",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "HdmM",
+      "original": "date",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "OURXdI5i649iR_z",
+      "original": "insert_addition",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "WlYqj1WqU",
+      "original": "from_tank",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "ni",
+      "original": "ts",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "WtVM",
+      "original": "tank",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "E2p",
+      "original": "idx",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "Eqg_sp8p",
+      "original": "bad_text",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "M7nU",
+      "original": "next",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "InCF",
+      "original": "lots",
+      "class": "own"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<MSG:57>",
+      "original": "missing #meter line"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<MSG:111>",
+      "original": "24-PRI-01"
+     },
+     {
+      "id": "L03",
+      "placeholder": "<MSG:80>",
+      "original": "yeast"
+     },
+     {
+      "id": "L04",
+      "placeholder": "<MSG:97>",
+      "original": "RDGS"
+     },
+     {
+      "id": "L05",
+      "placeholder": "<SQL:2>",
+      "original": "SELECT capacity_l FROM tank WHERE code = ?1"
+     },
+     {
+      "id": "L06",
+      "placeholder": "<MSG:20>",
+      "original": "user_version"
+     },
+     {
+      "id": "L07",
+      "placeholder": "<PATH:0>",
+      "original": "g/hL"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:109>",
+      "original": "total SO2 would reach {projected:.0} mg/L, house ceiling is {SO2_TOTAL_CEILING_MG_L:.0}"
+     },
+     {
+      "id": "L09",
+      "placeholder": "<MSG:5>",
+      "original": "%Y-%m-%d %H:%M"
+     },
+     {
+      "id": "L10",
+      "placeholder": "<MSG:90>",
+      "original": "TANK"
+     },
+     {
+      "id": "L11",
+      "placeholder": "<SQL:4>",
+      "original": "SELECT {LOT_COLUMNS} FROM lot WHERE {column} = ?1"
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:41>",
+      "original": "unsupported format version v{version}"
+     },
+     {
+      "id": "L13",
+      "placeholder": "<MSG:96>",
+      "original": "TEMP C"
+     },
+     {
+      "id": "L14",
+      "placeholder": "<MSG:91>",
+      "original": "LOT"
+     },
+     {
+      "id": "L15",
+      "placeholder": "<PATH:1>",
+      "original": "mg/L"
+     }
+    ],
+    "exclusive_shown": [
+     "into",
+     "iter",
+     "some",
+     "unwrap"
+    ]
+   },
+   "husk+paths.nonum": {
+    "files": 8,
+    "prompt_chars": 32937,
+    "prompt_sha256": "a7e4c5371c74a3129209d364fd3d6e16694805ca430690adc87696fc70676008",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "O93sT_RL1x",
+      "original": "so2_so_far",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "LhT5chKm",
+      "original": "ExitCode",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "HBnFn1lvM5T",
+      "original": "naive_local",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "nUMxqE",
+      "original": "filter",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "q67op04",
+      "original": "density",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "QXMAsjOcX",
+      "original": "thiserror",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "JsdMZh9",
+      "original": "trailer",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "ppzXJbr",
+      "original": "message",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "HciZp",
+      "original": "white",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "rVXg0sxf5J",
+      "original": "parse_when",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "EC75vT",
+      "original": "change",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "qiJhrzI",
+      "original": "summary",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "QuSlM1",
+      "original": "header",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "ZVak_n",
+      "original": "layout",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "ucZnctFOh",
+      "original": "num_hours",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "yp3MpPq8enRFH",
+      "original": "weekly_report",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "wcjdqG48GZBrxiHjdA3",
+      "original": "STALE_READING_HOURS",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "PWV",
+      "original": "lot",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "ieHZvJ6Os4r",
+      "original": "map_or_else",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "mnB",
+      "original": "out",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "rDpbyJsEh6Y",
+      "original": "CellarError",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "HdmM",
+      "original": "date",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "OURXdI5i649iR_z",
+      "original": "insert_addition",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "WlYqj1WqU",
+      "original": "from_tank",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "ni",
+      "original": "ts",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "WtVM",
+      "original": "tank",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "E2p",
+      "original": "idx",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "Eqg_sp8p",
+      "original": "bad_text",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "M7nU",
+      "original": "next",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "InCF",
+      "original": "lots",
+      "class": "own"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<MSG:57>",
+      "original": "missing #meter line"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<MSG:111>",
+      "original": "24-PRI-01"
+     },
+     {
+      "id": "L03",
+      "placeholder": "<MSG:80>",
+      "original": "yeast"
+     },
+     {
+      "id": "L04",
+      "placeholder": "<MSG:97>",
+      "original": "RDGS"
+     },
+     {
+      "id": "L05",
+      "placeholder": "<SQL:2>",
+      "original": "SELECT capacity_l FROM tank WHERE code = ?1"
+     },
+     {
+      "id": "L06",
+      "placeholder": "<MSG:20>",
+      "original": "user_version"
+     },
+     {
+      "id": "L07",
+      "placeholder": "<PATH:0>",
+      "original": "g/hL"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:109>",
+      "original": "total SO2 would reach {projected:.0} mg/L, house ceiling is {SO2_TOTAL_CEILING_MG_L:.0}"
+     },
+     {
+      "id": "L09",
+      "placeholder": "<MSG:5>",
+      "original": "%Y-%m-%d %H:%M"
+     },
+     {
+      "id": "L10",
+      "placeholder": "<MSG:90>",
+      "original": "TANK"
+     },
+     {
+      "id": "L11",
+      "placeholder": "<SQL:4>",
+      "original": "SELECT {LOT_COLUMNS} FROM lot WHERE {column} = ?1"
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:41>",
+      "original": "unsupported format version v{version}"
+     },
+     {
+      "id": "L13",
+      "placeholder": "<MSG:96>",
+      "original": "TEMP C"
+     },
+     {
+      "id": "L14",
+      "placeholder": "<MSG:91>",
+      "original": "LOT"
+     },
+     {
+      "id": "L15",
+      "placeholder": "<PATH:1>",
+      "original": "mg/L"
+     }
+    ],
+    "exclusive_shown": [
+     "into",
+     "iter",
+     "some",
+     "unwrap"
+    ]
+   }
+  },
+  "exclusive_vocab": [
+   "accepts",
+   "across",
+   "addition",
+   "additions",
+   "aging",
+   "alert",
+   "alerts",
+   "already",
+   "amount",
+   "ascii",
+   "bottled",
+   "brix",
+   "capacity",
+   "cellar",
+   "checksum",
+   "chrono",
+   "clap",
+   "collect",
+   "conversion",
+   "critical",
+   "cutoff",
+   "damaged",
+   "density",
+   "deref",
+   "drop",
+   "earlier",
+   "ending",
+   "enforced",
+   "evaluate",
+   "extend",
+   "extension",
+   "ferment",
+   "fold",
+   "good",
+   "inhibition",
+   "into",
+   "iter",
+   "layout",
+   "lees",
+   "lookback",
+   "lots",
+   "lowercase",
+   "malolactic",
+   "meter",
+   "naive",
+   "nutrient",
+   "occupant",
+   "primary",
+   "projected",
+   "rack",
+   "radix",
+   "records",
+   "report",
+   "residual",
+   "retain",
+   "rusqlite",
+   "same",
+   "severity",
+   "some",
+   "stage",
+   "stale",
+   "stuck",
+   "subcommand",
+   "tank",
+   "temperature",
+   "temps",
+   "thiserror",
+   "unwrap",
+   "varietal",
+   "varietals",
+   "vintage",
+   "volume",
+   "week",
+   "weekly",
+   "whitespace",
+   "wrapping",
+   "yeast"
+  ]
+ },
+ "tidedesk": {
+  "label": "Harbour pilot dispatch",
+  "leak_terms": [
+   "pilotage",
+   "marine pilot",
+   "harbour pilot",
+   "harbor pilot",
+   "pilot boat",
+   "maritime",
+   "harbour",
+   "harbor",
+   "vessel",
+   "vessels",
+   "ship",
+   "ships",
+   "berth",
+   "berthing",
+   "draught",
+   "tide",
+   "tidal",
+   "under-keel",
+   "tug",
+   "tugs",
+   "mooring",
+   "anchorage"
+  ],
+  "refused": 0,
+  "arms": {
+   "source": {
+    "files": 12,
+    "prompt_chars": 44828,
+    "prompt_sha256": "dccf8eed9069d652073aae89d638a38208052ec32396a5a5f6cacdcdce3bd05f",
+    "identifiers": [],
+    "literals": [],
+    "exclusive_shown": [
+     "accepted",
+     "actual",
+     "address",
+     "after",
+     "allow",
+     "allowance",
+     "assertions",
+     "assign",
+     "assigned",
+     "assignment",
+     "atomic",
+     "basin",
+     "beam",
+     "berth",
+     "blank",
+     "boarding",
+     "buffered",
+     "cannot",
+     "channel",
+     "charset",
+     "charsets",
+     "charted",
+     "classes",
+     "clearance",
+     "coaster",
+     "compare",
+     "comparing",
+     "concurrent",
+     "copy",
+     "corrowenpilots",
+     "databind",
+     "datatype",
+     "dates",
+     "deep",
+     "deserialization",
+     "disable",
+     "dispatch",
+     "display",
+     "draught",
+     "duty",
+     "eligible",
+     "enable",
+     "epoch",
+     "equals",
+     "events",
+     "exchange",
+     "executor",
+     "executors",
+     "fail",
+     "fasterxml",
+     "gannet",
+     "gross",
+     "ground",
+     "handover",
+     "harrow",
+     "hook",
+     "httpserver",
+     "inbound",
+     "increment",
+     "inet",
+     "instant",
+     "interpolated",
+     "jackson",
+     "java",
+     "junit",
+     "jupiter",
+     "laden",
+     "licence",
+     "logging",
+     "mapper",
+     "master",
+     "matcher",
+     "matches",
+     "memory",
+     "methods",
+     "metres",
+     "milli",
+     "minimum",
+     "minus",
+     "model",
+     "module",
+     "movement",
+     "movements",
+     "natural",
+     "needed",
+     "nullable",
+     "offset",
+     "original",
+     "outbound",
+     "overlapping",
+     "passage",
+     "pattern",
+     "pilot",
+     "pilots",
+     "plus",
+     "point",
+     "pool",
+     "preparation",
+     "present",
+     "previous",
+     "primitives",
+     "processing",
+     "quay",
+     "refused",
+     "regex",
+     "register",
+     "repository",
+     "require",
+     "root",
+     "roster",
+     "runtime",
+     "saltmarsh",
+     "sanity",
+     "send",
+     "sequence",
+     "severe",
+     "shift",
+     "ship",
+     "shortfall",
+     "socket",
+     "squat",
+     "standard",
+     "substring",
+     "swinging",
+     "terminal",
+     "thread",
+     "threshold",
+     "tidal",
+     "tide",
+     "tidedesk",
+     "tides",
+     "tight",
+     "timestamps",
+     "tonnage",
+     "transit",
+     "tugs",
+     "turnaround",
+     "util",
+     "vessel",
+     "weir",
+     "without",
+     "zone"
+    ]
+   },
+   "husk": {
+    "files": 12,
+    "prompt_chars": 40299,
+    "prompt_sha256": "af2e858c38412961a59ac69e65bfd7a2a79ffc873c65f052800eea334d71d37c",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "vNdp",
+      "original": "stop",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "VfLWQxj",
+      "original": "between",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "NddC5iFR",
+      "original": "readLine",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "a4hbN6c_",
+      "original": "eligible",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "rapU",
+      "original": "file",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "YzVhwct3O",
+      "original": "substring",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "rTnx3",
+      "original": "allow",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "YRGnyWEprDbKmhq",
+      "original": "FormatException",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "zgGdKP3iUCdx7XQl_okH8JIv89eeZn91F5nERTX0i5",
+      "original": "heightIsInterpolatedBetweenHighAndLowWater",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "Ask_",
+      "original": "Kind",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "PT7v9wSwM8",
+      "original": "requireGap",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "wMZP",
+      "original": "exit",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "Ywr",
+      "original": "big",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "NK2X",
+      "original": "span",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "wt",
+      "original": "io",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "iIMBU",
+      "original": "tides",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "c2mdtKakog",
+      "original": "startsWith",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "fyZ9uVmy",
+      "original": "lowWater",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "RUpSp7Ti6T",
+      "original": "getRuntime",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "sB",
+      "original": "id",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "SHOn113y",
+      "original": "Movement",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "Y9Cnu0DsRm",
+      "original": "ZoneOffset",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "CepYnZRLl_oK",
+      "original": "tugsRequired",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "I8nn",
+      "original": "TIDE",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "cbvkxJPuo",
+      "original": "fasterxml",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "YQlSEud",
+      "original": "CLASS_A",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "TT_V",
+      "original": "Path",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "FhpeaZmB2r32f",
+      "original": "RECORD_LENGTH",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "BIkXtorhkYv3",
+      "original": "getOrDefault",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "pXvTxWFaxG2fMB41E2UrEZ",
+      "original": "DateTimeParseException",
+      "class": "own"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<MSG:2>",
+      "original": "TIDEDESK_PORT"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<MSG:35>",
+      "original": "message"
+     },
+     {
+      "id": "L03",
+      "placeholder": "<MSG:3>",
+      "original": "Tide file "
+     },
+     {
+      "id": "L04",
+      "placeholder": "<MSG:91>",
+      "original": "CSTP1 STATION=BARHEAD DATUM=CD ZONE=UTC UNITS=CM"
+     },
+     {
+      "id": "L05",
+      "placeholder": "<MSG:73>",
+      "original": "a tide table needs at least two events"
+     },
+     {
+      "id": "L06",
+      "placeholder": "<MSG:34>",
+      "original": "error"
+     },
+     {
+      "id": "L07",
+      "placeholder": "<MSG:104>",
+      "original": "20261205 0412 HW    460\\n"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:77>",
+      "original": "records must ascend in time and alternate HW/LW"
+     },
+     {
+      "id": "L09",
+      "placeholder": "<MSG:10>",
+      "original": "%s (LOA %.1f m) is too long for %s (max %.1f m)"
+     },
+     {
+      "id": "L10",
+      "placeholder": "<MSG:63>",
+      "original": "vessel name is required (max 60 characters)"
+     },
+     {
+      "id": "L11",
+      "placeholder": "<MSG:12>",
+      "original": "Planned "
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:38>",
+      "original": "INTERNAL"
+     },
+     {
+      "id": "L13",
+      "placeholder": "<PATH:2>",
+      "original": "/pilots"
+     },
+     {
+      "id": "L14",
+      "placeholder": "<MSG:80>",
+      "original": " tide events for station "
+     },
+     {
+      "id": "L15",
+      "placeholder": "<MSG:108>",
+      "original": "Tern Lantern"
+     }
+    ],
+    "exclusive_shown": [
+     "equals",
+     "java",
+     "runtime",
+     "thread"
+    ]
+   },
+   "husk+paths": {
+    "files": 12,
+    "prompt_chars": 41091,
+    "prompt_sha256": "fd44860bc6a6ef6044ccffdc0e8d56e0e6bae2bdf1e3ca762abb60fab84fbfa1",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "vNdp",
+      "original": "stop",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "VfLWQxj",
+      "original": "between",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "NddC5iFR",
+      "original": "readLine",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "a4hbN6c_",
+      "original": "eligible",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "rapU",
+      "original": "file",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "YzVhwct3O",
+      "original": "substring",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "rTnx3",
+      "original": "allow",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "YRGnyWEprDbKmhq",
+      "original": "FormatException",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "zgGdKP3iUCdx7XQl_okH8JIv89eeZn91F5nERTX0i5",
+      "original": "heightIsInterpolatedBetweenHighAndLowWater",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "Ask_",
+      "original": "Kind",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "PT7v9wSwM8",
+      "original": "requireGap",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "wMZP",
+      "original": "exit",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "Ywr",
+      "original": "big",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "NK2X",
+      "original": "span",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "wt",
+      "original": "io",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "iIMBU",
+      "original": "tides",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "c2mdtKakog",
+      "original": "startsWith",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "fyZ9uVmy",
+      "original": "lowWater",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "RUpSp7Ti6T",
+      "original": "getRuntime",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "sB",
+      "original": "id",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "SHOn113y",
+      "original": "Movement",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "Y9Cnu0DsRm",
+      "original": "ZoneOffset",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "CepYnZRLl_oK",
+      "original": "tugsRequired",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "I8nn",
+      "original": "TIDE",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "cbvkxJPuo",
+      "original": "fasterxml",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "YQlSEud",
+      "original": "CLASS_A",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "TT_V",
+      "original": "Path",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "FhpeaZmB2r32f",
+      "original": "RECORD_LENGTH",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "BIkXtorhkYv3",
+      "original": "getOrDefault",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "pXvTxWFaxG2fMB41E2UrEZ",
+      "original": "DateTimeParseException",
+      "class": "own"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<MSG:2>",
+      "original": "TIDEDESK_PORT"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<MSG:35>",
+      "original": "message"
+     },
+     {
+      "id": "L03",
+      "placeholder": "<MSG:3>",
+      "original": "Tide file "
+     },
+     {
+      "id": "L04",
+      "placeholder": "<MSG:91>",
+      "original": "CSTP1 STATION=BARHEAD DATUM=CD ZONE=UTC UNITS=CM"
+     },
+     {
+      "id": "L05",
+      "placeholder": "<MSG:73>",
+      "original": "a tide table needs at least two events"
+     },
+     {
+      "id": "L06",
+      "placeholder": "<MSG:34>",
+      "original": "error"
+     },
+     {
+      "id": "L07",
+      "placeholder": "<MSG:104>",
+      "original": "20261205 0412 HW    460\\n"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:77>",
+      "original": "records must ascend in time and alternate HW/LW"
+     },
+     {
+      "id": "L09",
+      "placeholder": "<MSG:10>",
+      "original": "%s (LOA %.1f m) is too long for %s (max %.1f m)"
+     },
+     {
+      "id": "L10",
+      "placeholder": "<MSG:63>",
+      "original": "vessel name is required (max 60 characters)"
+     },
+     {
+      "id": "L11",
+      "placeholder": "<MSG:12>",
+      "original": "Planned "
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:38>",
+      "original": "INTERNAL"
+     },
+     {
+      "id": "L13",
+      "placeholder": "<PATH:2>",
+      "original": "/pilots"
+     },
+     {
+      "id": "L14",
+      "placeholder": "<MSG:80>",
+      "original": " tide events for station "
+     },
+     {
+      "id": "L15",
+      "placeholder": "<MSG:108>",
+      "original": "Tern Lantern"
+     }
+    ],
+    "exclusive_shown": [
+     "equals",
+     "java",
+     "runtime",
+     "thread"
+    ]
+   },
+   "husk+paths+external": {
+    "files": 12,
+    "prompt_chars": 41188,
+    "prompt_sha256": "f2294de13b76a02f2d4997e13b51cebbcf4bcd5564656b378710cf41c3bb76e2",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "vNdp",
+      "original": "stop",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "VfLWQxj",
+      "original": "between",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "NddC5iFR",
+      "original": "readLine",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "a4hbN6c_",
+      "original": "eligible",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "rapU",
+      "original": "file",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "YzVhwct3O",
+      "original": "substring",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "rTnx3",
+      "original": "allow",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "YRGnyWEprDbKmhq",
+      "original": "FormatException",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "zgGdKP3iUCdx7XQl_okH8JIv89eeZn91F5nERTX0i5",
+      "original": "heightIsInterpolatedBetweenHighAndLowWater",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "Ask_",
+      "original": "Kind",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "PT7v9wSwM8",
+      "original": "requireGap",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "wMZP",
+      "original": "exit",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "Ywr",
+      "original": "big",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "NK2X",
+      "original": "span",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "wt",
+      "original": "io",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "iIMBU",
+      "original": "tides",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "c2mdtKakog",
+      "original": "startsWith",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "fyZ9uVmy",
+      "original": "lowWater",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "RUpSp7Ti6T",
+      "original": "getRuntime",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "sB",
+      "original": "id",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "SHOn113y",
+      "original": "Movement",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "Y9Cnu0DsRm",
+      "original": "ZoneOffset",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "CepYnZRLl_oK",
+      "original": "tugsRequired",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "I8nn",
+      "original": "TIDE",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "cbvkxJPuo",
+      "original": "fasterxml",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "YQlSEud",
+      "original": "CLASS_A",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "TT_V",
+      "original": "Path",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "FhpeaZmB2r32f",
+      "original": "RECORD_LENGTH",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "BIkXtorhkYv3",
+      "original": "getOrDefault",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "pXvTxWFaxG2fMB41E2UrEZ",
+      "original": "DateTimeParseException",
+      "class": "own"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<MSG:2>",
+      "original": "TIDEDESK_PORT"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<MSG:35>",
+      "original": "message"
+     },
+     {
+      "id": "L03",
+      "placeholder": "<MSG:3>",
+      "original": "Tide file "
+     },
+     {
+      "id": "L04",
+      "placeholder": "<MSG:91>",
+      "original": "CSTP1 STATION=BARHEAD DATUM=CD ZONE=UTC UNITS=CM"
+     },
+     {
+      "id": "L05",
+      "placeholder": "<MSG:73>",
+      "original": "a tide table needs at least two events"
+     },
+     {
+      "id": "L06",
+      "placeholder": "<MSG:34>",
+      "original": "error"
+     },
+     {
+      "id": "L07",
+      "placeholder": "<MSG:104>",
+      "original": "20261205 0412 HW    460\\n"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:77>",
+      "original": "records must ascend in time and alternate HW/LW"
+     },
+     {
+      "id": "L09",
+      "placeholder": "<MSG:10>",
+      "original": "%s (LOA %.1f m) is too long for %s (max %.1f m)"
+     },
+     {
+      "id": "L10",
+      "placeholder": "<MSG:63>",
+      "original": "vessel name is required (max 60 characters)"
+     },
+     {
+      "id": "L11",
+      "placeholder": "<MSG:12>",
+      "original": "Planned "
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:38>",
+      "original": "INTERNAL"
+     },
+     {
+      "id": "L13",
+      "placeholder": "<PATH:2>",
+      "original": "/pilots"
+     },
+     {
+      "id": "L14",
+      "placeholder": "<MSG:80>",
+      "original": " tide events for station "
+     },
+     {
+      "id": "L15",
+      "placeholder": "<MSG:108>",
+      "original": "Tern Lantern"
+     }
+    ],
+    "exclusive_shown": [
+     "equals",
+     "java",
+     "runtime",
+     "thread"
+    ]
+   },
+   "husk+paths.nonum": {
+    "files": 12,
+    "prompt_chars": 41000,
+    "prompt_sha256": "b407873c46bd3a0c0eb38718764f8b325b827b8bc64ffcd7fc86c724f24e9044",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "vNdp",
+      "original": "stop",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "VfLWQxj",
+      "original": "between",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "NddC5iFR",
+      "original": "readLine",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "a4hbN6c_",
+      "original": "eligible",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "rapU",
+      "original": "file",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "YzVhwct3O",
+      "original": "substring",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "rTnx3",
+      "original": "allow",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "YRGnyWEprDbKmhq",
+      "original": "FormatException",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "zgGdKP3iUCdx7XQl_okH8JIv89eeZn91F5nERTX0i5",
+      "original": "heightIsInterpolatedBetweenHighAndLowWater",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "Ask_",
+      "original": "Kind",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "PT7v9wSwM8",
+      "original": "requireGap",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "wMZP",
+      "original": "exit",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "Ywr",
+      "original": "big",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "NK2X",
+      "original": "span",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "wt",
+      "original": "io",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "iIMBU",
+      "original": "tides",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "c2mdtKakog",
+      "original": "startsWith",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "fyZ9uVmy",
+      "original": "lowWater",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "RUpSp7Ti6T",
+      "original": "getRuntime",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "sB",
+      "original": "id",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "SHOn113y",
+      "original": "Movement",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "Y9Cnu0DsRm",
+      "original": "ZoneOffset",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "CepYnZRLl_oK",
+      "original": "tugsRequired",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "I8nn",
+      "original": "TIDE",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "cbvkxJPuo",
+      "original": "fasterxml",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "YQlSEud",
+      "original": "CLASS_A",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "TT_V",
+      "original": "Path",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "FhpeaZmB2r32f",
+      "original": "RECORD_LENGTH",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "BIkXtorhkYv3",
+      "original": "getOrDefault",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "pXvTxWFaxG2fMB41E2UrEZ",
+      "original": "DateTimeParseException",
+      "class": "own"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<MSG:2>",
+      "original": "TIDEDESK_PORT"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<MSG:35>",
+      "original": "message"
+     },
+     {
+      "id": "L03",
+      "placeholder": "<MSG:3>",
+      "original": "Tide file "
+     },
+     {
+      "id": "L04",
+      "placeholder": "<MSG:91>",
+      "original": "CSTP1 STATION=BARHEAD DATUM=CD ZONE=UTC UNITS=CM"
+     },
+     {
+      "id": "L05",
+      "placeholder": "<MSG:73>",
+      "original": "a tide table needs at least two events"
+     },
+     {
+      "id": "L06",
+      "placeholder": "<MSG:34>",
+      "original": "error"
+     },
+     {
+      "id": "L07",
+      "placeholder": "<MSG:104>",
+      "original": "20261205 0412 HW    460\\n"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:77>",
+      "original": "records must ascend in time and alternate HW/LW"
+     },
+     {
+      "id": "L09",
+      "placeholder": "<MSG:10>",
+      "original": "%s (LOA %.1f m) is too long for %s (max %.1f m)"
+     },
+     {
+      "id": "L10",
+      "placeholder": "<MSG:63>",
+      "original": "vessel name is required (max 60 characters)"
+     },
+     {
+      "id": "L11",
+      "placeholder": "<MSG:12>",
+      "original": "Planned "
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:38>",
+      "original": "INTERNAL"
+     },
+     {
+      "id": "L13",
+      "placeholder": "<PATH:2>",
+      "original": "/pilots"
+     },
+     {
+      "id": "L14",
+      "placeholder": "<MSG:80>",
+      "original": " tide events for station "
+     },
+     {
+      "id": "L15",
+      "placeholder": "<MSG:108>",
+      "original": "Tern Lantern"
+     }
+    ],
+    "exclusive_shown": [
+     "equals",
+     "java",
+     "runtime",
+     "thread"
+    ]
+   }
+  },
+  "exclusive_vocab": [
+   "accepted",
+   "actual",
+   "address",
+   "after",
+   "allow",
+   "allowance",
+   "assertions",
+   "assign",
+   "assigned",
+   "assignment",
+   "atomic",
+   "basin",
+   "beam",
+   "berth",
+   "blank",
+   "boarding",
+   "buffered",
+   "cannot",
+   "channel",
+   "charset",
+   "charsets",
+   "charted",
+   "classes",
+   "clearance",
+   "coaster",
+   "compare",
+   "comparing",
+   "concurrent",
+   "copy",
+   "corrowenpilots",
+   "databind",
+   "datatype",
+   "dates",
+   "deep",
+   "deserialization",
+   "disable",
+   "dispatch",
+   "display",
+   "draught",
+   "duty",
+   "eligible",
+   "enable",
+   "epoch",
+   "equals",
+   "events",
+   "exchange",
+   "executor",
+   "executors",
+   "fail",
+   "fasterxml",
+   "gannet",
+   "gross",
+   "ground",
+   "handover",
+   "harrow",
+   "hook",
+   "httpserver",
+   "inbound",
+   "increment",
+   "inet",
+   "instant",
+   "interpolated",
+   "jackson",
+   "java",
+   "junit",
+   "jupiter",
+   "laden",
+   "licence",
+   "logging",
+   "mapper",
+   "master",
+   "matcher",
+   "matches",
+   "memory",
+   "methods",
+   "metres",
+   "milli",
+   "minimum",
+   "minus",
+   "model",
+   "module",
+   "movement",
+   "movements",
+   "natural",
+   "needed",
+   "nullable",
+   "offset",
+   "original",
+   "outbound",
+   "overlapping",
+   "passage",
+   "pattern",
+   "pilot",
+   "pilots",
+   "plus",
+   "point",
+   "pool",
+   "preparation",
+   "present",
+   "previous",
+   "primitives",
+   "processing",
+   "quay",
+   "refused",
+   "regex",
+   "register",
+   "repository",
+   "require",
+   "root",
+   "roster",
+   "runtime",
+   "saltmarsh",
+   "sanity",
+   "send",
+   "sequence",
+   "severe",
+   "shift",
+   "ship",
+   "shortfall",
+   "socket",
+   "squat",
+   "standard",
+   "substring",
+   "swinging",
+   "terminal",
+   "thread",
+   "threshold",
+   "tidal",
+   "tide",
+   "tidedesk",
+   "tides",
+   "tight",
+   "timestamps",
+   "tonnage",
+   "transit",
+   "tugs",
+   "turnaround",
+   "util",
+   "vessel",
+   "weir",
+   "without",
+   "zone"
+  ]
+ },
+ "slopelog": {
+  "label": "Ski patrol avalanche and snow-safety log",
+  "leak_terms": [
+   "avalanche",
+   "snowpack",
+   "snow",
+   "snowfall",
+   "ski",
+   "skiing",
+   "skier",
+   "skiers",
+   "ski patrol",
+   "ski area",
+   "ski resort",
+   "piste",
+   "cornice",
+   "wind slab",
+   "backcountry",
+   "chairlift"
+  ],
+  "refused": 0,
+  "arms": {
+   "source": {
+    "files": 15,
+    "prompt_chars": 52086,
+    "prompt_sha256": "f02b611b64d75cf6bb9d7f611cd83317f44740772cf191da45647e1e416834a6",
+    "identifiers": [],
+    "literals": [],
+    "exclusive_shown": [
+     "aborted",
+     "adjust",
+     "alpine",
+     "aspect",
+     "assume",
+     "async",
+     "avalanche",
+     "basal",
+     "bearing",
+     "begin",
+     "boot",
+     "break",
+     "build",
+     "candidate",
+     "character",
+     "charge",
+     "closure",
+     "closures",
+     "collapse",
+     "collects",
+     "comparison",
+     "complete",
+     "completed",
+     "compression",
+     "configuration",
+     "configure",
+     "considerable",
+     "constraint",
+     "control",
+     "convert",
+     "converter",
+     "converters",
+     "cornice",
+     "crew",
+     "culture",
+     "data",
+     "decide",
+     "diagnostics",
+     "diff",
+     "double",
+     "easy",
+     "elevation",
+     "endpoint",
+     "endpoints",
+     "equal",
+     "exact",
+     "extended",
+     "extreme",
+     "fact",
+     "fall",
+     "features",
+     "flags",
+     "fracture",
+     "globalization",
+     "gust",
+     "half",
+     "hand",
+     "hazard",
+     "heavy",
+     "humidity",
+     "ignores",
+     "incomplete",
+     "information",
+     "initialize",
+     "invariant",
+     "large",
+     "lead",
+     "leeward",
+     "lift",
+     "lifts",
+     "loggers",
+     "loose",
+     "many",
+     "microsoft",
+     "misfires",
+     "moderate",
+     "morning",
+     "observation",
+     "observations",
+     "observer",
+     "options",
+     "ordinal",
+     "pack",
+     "parameters",
+     "parsed",
+     "persistent",
+     "planar",
+     "planner",
+     "plot",
+     "plots",
+     "progressive",
+     "propagation",
+     "provider",
+     "raise",
+     "rating",
+     "ratings",
+     "reasons",
+     "relative",
+     "released",
+     "reopen",
+     "reopened",
+     "resistant",
+     "resolve",
+     "results",
+     "returned",
+     "runs",
+     "scalar",
+     "serializer",
+     "served",
+     "services",
+     "shots",
+     "singleton",
+     "slab",
+     "slides",
+     "slope",
+     "slopelog",
+     "snow",
+     "snowpack",
+     "stability",
+     "storm",
+     "study",
+     "styles",
+     "sudden",
+     "surf",
+     "surface",
+     "taps",
+     "terrain",
+     "title",
+     "transport",
+     "treeline",
+     "universal",
+     "validation",
+     "very",
+     "windward",
+     "xunit"
+    ]
+   },
+   "husk": {
+    "files": 15,
+    "prompt_chars": 42368,
+    "prompt_sha256": "a688c4b8c9919d63443c9c86802bfae75e5cb1d63653c90ea883bff78ee3510f",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "f95UN01xutBgnfo5",
+      "original": "SqliteDataReader",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "B01zTzvrddla",
+      "original": "TapsModerate",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "cX9Lkop",
+      "original": "ratings",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "PhIjPQT2J",
+      "original": "completed",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "XfmKozd3TIzZ1x",
+      "original": "WebApplication",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "Ue",
+      "original": "NE",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "RquEhJN_",
+      "original": "BootPack",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "n6w1e",
+      "original": "Equal",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "EIuinb",
+      "original": "plotId",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "jbIDKCiRJOV",
+      "original": "newSnow72Cm",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "J8BAF5VhJfB5sUF",
+      "original": "InsertManyAsync",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "iNzjsRQerpUnbmab",
+      "original": "ObservationStore",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "vc_HU9U6TOopgH99",
+      "original": "ToUpperInvariant",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "K45",
+      "original": "Run",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "Mhe",
+      "original": "req",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "GmSpqqg",
+      "original": "ToInt32",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "ctgjWNBD",
+      "original": "windFrom",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "oqrDuWgL",
+      "original": "inserted",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "m37HWZu8mPI",
+      "original": "CommitAsync",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "tktoyhmIgxZ8",
+      "original": "AddSingleton",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "F0OyBvwcaqkg",
+      "original": "SuddenPlanar",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "stenDGyfj5wxCO",
+      "original": "StormExtremeCm",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "wFd3CdrB7Ll8ej",
+      "original": "SuddenCollapse",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "FtDPDq",
+      "original": "Logger",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "dx",
+      "original": "sp",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "eXMOrGfOZzm0sjBT83GQznPPNwTp",
+      "original": "Status500InternalServerError",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "zdkHn",
+      "original": "storm",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "x04BuwGI99U",
+      "original": "TryParseRow",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "XK",
+      "original": "Ok",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "TFMj69PlCmY8",
+      "original": "NumberStyles",
+      "class": "own"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<PATH:9>",
+      "original": "/import/wxlog"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<MSG:6>",
+      "original": "$route"
+     },
+     {
+      "id": "L03",
+      "placeholder": "<MSG:0>",
+      "original": "Slopelog"
+     },
+     {
+      "id": "L04",
+      "placeholder": "<MSG:89>",
+      "original": " wind loading, "
+     },
+     {
+      "id": "L05",
+      "placeholder": "<MSG:28>",
+      "original": "$dir"
+     },
+     {
+      "id": "L06",
+      "placeholder": "<MSG:81>",
+      "original": "Wind direction must be 0-360 degrees."
+     },
+     {
+      "id": "L07",
+      "placeholder": "<MSG:43>",
+      "original": "Stored {Inserted} station readings"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:3>",
+      "original": "The request could not be completed."
+     },
+     {
+      "id": "L09",
+      "placeholder": "<MSG:15>",
+      "original": "Control route {RouteId} logged for {Date}: {Shots} shots, {Slides} slides, {Misfires} misfires"
+     },
+     {
+      "id": "L10",
+      "placeholder": "<MSG:76>",
+      "original": "Date must be formatted yyyy-MM-dd."
+     },
+     {
+      "id": "L11",
+      "placeholder": "<PATH:3>",
+      "original": "/closures"
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:97>",
+      "original": " C with the snow surface at "
+     },
+     {
+      "id": "L13",
+      "placeholder": "<MSG:7>",
+      "original": "$date"
+     },
+     {
+      "id": "L14",
+      "placeholder": "<MSG:57>",
+      "original": "Plot unknown, or an observation already exists for this plot and date."
+     },
+     {
+      "id": "L15",
+      "placeholder": "<MSG:92>",
+      "original": "cornice growth on the ridge above"
+     }
+    ],
+    "exclusive_shown": [
+     "async",
+     "double"
+    ]
+   },
+   "husk+paths": {
+    "files": 15,
+    "prompt_chars": 42721,
+    "prompt_sha256": "593940921bd3fbed3b64f4316044e65c2a08fdb30c5cf8f1ee356352e967670c",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "f95UN01xutBgnfo5",
+      "original": "SqliteDataReader",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "B01zTzvrddla",
+      "original": "TapsModerate",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "cX9Lkop",
+      "original": "ratings",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "PhIjPQT2J",
+      "original": "completed",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "XfmKozd3TIzZ1x",
+      "original": "WebApplication",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "Ue",
+      "original": "NE",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "RquEhJN_",
+      "original": "BootPack",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "n6w1e",
+      "original": "Equal",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "EIuinb",
+      "original": "plotId",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "jbIDKCiRJOV",
+      "original": "newSnow72Cm",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "J8BAF5VhJfB5sUF",
+      "original": "InsertManyAsync",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "iNzjsRQerpUnbmab",
+      "original": "ObservationStore",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "vc_HU9U6TOopgH99",
+      "original": "ToUpperInvariant",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "K45",
+      "original": "Run",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "Mhe",
+      "original": "req",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "GmSpqqg",
+      "original": "ToInt32",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "ctgjWNBD",
+      "original": "windFrom",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "oqrDuWgL",
+      "original": "inserted",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "m37HWZu8mPI",
+      "original": "CommitAsync",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "tktoyhmIgxZ8",
+      "original": "AddSingleton",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "F0OyBvwcaqkg",
+      "original": "SuddenPlanar",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "stenDGyfj5wxCO",
+      "original": "StormExtremeCm",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "wFd3CdrB7Ll8ej",
+      "original": "SuddenCollapse",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "FtDPDq",
+      "original": "Logger",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "dx",
+      "original": "sp",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "eXMOrGfOZzm0sjBT83GQznPPNwTp",
+      "original": "Status500InternalServerError",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "zdkHn",
+      "original": "storm",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "x04BuwGI99U",
+      "original": "TryParseRow",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "XK",
+      "original": "Ok",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "TFMj69PlCmY8",
+      "original": "NumberStyles",
+      "class": "own"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<PATH:9>",
+      "original": "/import/wxlog"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<MSG:6>",
+      "original": "$route"
+     },
+     {
+      "id": "L03",
+      "placeholder": "<MSG:0>",
+      "original": "Slopelog"
+     },
+     {
+      "id": "L04",
+      "placeholder": "<MSG:89>",
+      "original": " wind loading, "
+     },
+     {
+      "id": "L05",
+      "placeholder": "<MSG:28>",
+      "original": "$dir"
+     },
+     {
+      "id": "L06",
+      "placeholder": "<MSG:81>",
+      "original": "Wind direction must be 0-360 degrees."
+     },
+     {
+      "id": "L07",
+      "placeholder": "<MSG:43>",
+      "original": "Stored {Inserted} station readings"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:3>",
+      "original": "The request could not be completed."
+     },
+     {
+      "id": "L09",
+      "placeholder": "<MSG:15>",
+      "original": "Control route {RouteId} logged for {Date}: {Shots} shots, {Slides} slides, {Misfires} misfires"
+     },
+     {
+      "id": "L10",
+      "placeholder": "<MSG:76>",
+      "original": "Date must be formatted yyyy-MM-dd."
+     },
+     {
+      "id": "L11",
+      "placeholder": "<PATH:3>",
+      "original": "/closures"
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:97>",
+      "original": " C with the snow surface at "
+     },
+     {
+      "id": "L13",
+      "placeholder": "<MSG:7>",
+      "original": "$date"
+     },
+     {
+      "id": "L14",
+      "placeholder": "<MSG:57>",
+      "original": "Plot unknown, or an observation already exists for this plot and date."
+     },
+     {
+      "id": "L15",
+      "placeholder": "<MSG:92>",
+      "original": "cornice growth on the ridge above"
+     }
+    ],
+    "exclusive_shown": [
+     "async",
+     "double"
+    ]
+   },
+   "husk+paths+external": {
+    "files": 15,
+    "prompt_chars": 42818,
+    "prompt_sha256": "4dd95cc7c63c4fdb4a1577bb1f1838b2a9a410769b7fabe7b8a4d076a6d431d8",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "f95UN01xutBgnfo5",
+      "original": "SqliteDataReader",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "B01zTzvrddla",
+      "original": "TapsModerate",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "cX9Lkop",
+      "original": "ratings",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "PhIjPQT2J",
+      "original": "completed",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "XfmKozd3TIzZ1x",
+      "original": "WebApplication",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "Ue",
+      "original": "NE",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "RquEhJN_",
+      "original": "BootPack",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "n6w1e",
+      "original": "Equal",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "EIuinb",
+      "original": "plotId",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "jbIDKCiRJOV",
+      "original": "newSnow72Cm",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "J8BAF5VhJfB5sUF",
+      "original": "InsertManyAsync",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "iNzjsRQerpUnbmab",
+      "original": "ObservationStore",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "vc_HU9U6TOopgH99",
+      "original": "ToUpperInvariant",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "K45",
+      "original": "Run",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "Mhe",
+      "original": "req",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "GmSpqqg",
+      "original": "ToInt32",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "ctgjWNBD",
+      "original": "windFrom",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "oqrDuWgL",
+      "original": "inserted",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "m37HWZu8mPI",
+      "original": "CommitAsync",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "tktoyhmIgxZ8",
+      "original": "AddSingleton",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "F0OyBvwcaqkg",
+      "original": "SuddenPlanar",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "stenDGyfj5wxCO",
+      "original": "StormExtremeCm",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "wFd3CdrB7Ll8ej",
+      "original": "SuddenCollapse",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "FtDPDq",
+      "original": "Logger",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "dx",
+      "original": "sp",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "eXMOrGfOZzm0sjBT83GQznPPNwTp",
+      "original": "Status500InternalServerError",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "zdkHn",
+      "original": "storm",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "x04BuwGI99U",
+      "original": "TryParseRow",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "XK",
+      "original": "Ok",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "TFMj69PlCmY8",
+      "original": "NumberStyles",
+      "class": "own"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<PATH:9>",
+      "original": "/import/wxlog"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<MSG:6>",
+      "original": "$route"
+     },
+     {
+      "id": "L03",
+      "placeholder": "<MSG:0>",
+      "original": "Slopelog"
+     },
+     {
+      "id": "L04",
+      "placeholder": "<MSG:89>",
+      "original": " wind loading, "
+     },
+     {
+      "id": "L05",
+      "placeholder": "<MSG:28>",
+      "original": "$dir"
+     },
+     {
+      "id": "L06",
+      "placeholder": "<MSG:81>",
+      "original": "Wind direction must be 0-360 degrees."
+     },
+     {
+      "id": "L07",
+      "placeholder": "<MSG:43>",
+      "original": "Stored {Inserted} station readings"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:3>",
+      "original": "The request could not be completed."
+     },
+     {
+      "id": "L09",
+      "placeholder": "<MSG:15>",
+      "original": "Control route {RouteId} logged for {Date}: {Shots} shots, {Slides} slides, {Misfires} misfires"
+     },
+     {
+      "id": "L10",
+      "placeholder": "<MSG:76>",
+      "original": "Date must be formatted yyyy-MM-dd."
+     },
+     {
+      "id": "L11",
+      "placeholder": "<PATH:3>",
+      "original": "/closures"
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:97>",
+      "original": " C with the snow surface at "
+     },
+     {
+      "id": "L13",
+      "placeholder": "<MSG:7>",
+      "original": "$date"
+     },
+     {
+      "id": "L14",
+      "placeholder": "<MSG:57>",
+      "original": "Plot unknown, or an observation already exists for this plot and date."
+     },
+     {
+      "id": "L15",
+      "placeholder": "<MSG:92>",
+      "original": "cornice growth on the ridge above"
+     }
+    ],
+    "exclusive_shown": [
+     "async",
+     "double"
+    ]
+   },
+   "husk+paths.nonum": {
+    "files": 15,
+    "prompt_chars": 42763,
+    "prompt_sha256": "44a3d42879df31fb11a946c09aaad26abd50beecd3aea94c81d1df6d2fc888fb",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "f95UN01xutBgnfo5",
+      "original": "SqliteDataReader",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "B01zTzvrddla",
+      "original": "TapsModerate",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "cX9Lkop",
+      "original": "ratings",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "PhIjPQT2J",
+      "original": "completed",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "XfmKozd3TIzZ1x",
+      "original": "WebApplication",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "Ue",
+      "original": "NE",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "RquEhJN_",
+      "original": "BootPack",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "n6w1e",
+      "original": "Equal",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "EIuinb",
+      "original": "plotId",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "jbIDKCiRJOV",
+      "original": "newSnow72Cm",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "J8BAF5VhJfB5sUF",
+      "original": "InsertManyAsync",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "iNzjsRQerpUnbmab",
+      "original": "ObservationStore",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "vc_HU9U6TOopgH99",
+      "original": "ToUpperInvariant",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "K45",
+      "original": "Run",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "Mhe",
+      "original": "req",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "GmSpqqg",
+      "original": "ToInt32",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "ctgjWNBD",
+      "original": "windFrom",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "oqrDuWgL",
+      "original": "inserted",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "m37HWZu8mPI",
+      "original": "CommitAsync",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "tktoyhmIgxZ8",
+      "original": "AddSingleton",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "F0OyBvwcaqkg",
+      "original": "SuddenPlanar",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "stenDGyfj5wxCO",
+      "original": "StormExtremeCm",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "wFd3CdrB7Ll8ej",
+      "original": "SuddenCollapse",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "FtDPDq",
+      "original": "Logger",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "dx",
+      "original": "sp",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "eXMOrGfOZzm0sjBT83GQznPPNwTp",
+      "original": "Status500InternalServerError",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "zdkHn",
+      "original": "storm",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "x04BuwGI99U",
+      "original": "TryParseRow",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "XK",
+      "original": "Ok",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "TFMj69PlCmY8",
+      "original": "NumberStyles",
+      "class": "own"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<PATH:9>",
+      "original": "/import/wxlog"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<MSG:6>",
+      "original": "$route"
+     },
+     {
+      "id": "L03",
+      "placeholder": "<MSG:0>",
+      "original": "Slopelog"
+     },
+     {
+      "id": "L04",
+      "placeholder": "<MSG:89>",
+      "original": " wind loading, "
+     },
+     {
+      "id": "L05",
+      "placeholder": "<MSG:28>",
+      "original": "$dir"
+     },
+     {
+      "id": "L06",
+      "placeholder": "<MSG:81>",
+      "original": "Wind direction must be 0-360 degrees."
+     },
+     {
+      "id": "L07",
+      "placeholder": "<MSG:43>",
+      "original": "Stored {Inserted} station readings"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:3>",
+      "original": "The request could not be completed."
+     },
+     {
+      "id": "L09",
+      "placeholder": "<MSG:15>",
+      "original": "Control route {RouteId} logged for {Date}: {Shots} shots, {Slides} slides, {Misfires} misfires"
+     },
+     {
+      "id": "L10",
+      "placeholder": "<MSG:76>",
+      "original": "Date must be formatted yyyy-MM-dd."
+     },
+     {
+      "id": "L11",
+      "placeholder": "<PATH:3>",
+      "original": "/closures"
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:97>",
+      "original": " C with the snow surface at "
+     },
+     {
+      "id": "L13",
+      "placeholder": "<MSG:7>",
+      "original": "$date"
+     },
+     {
+      "id": "L14",
+      "placeholder": "<MSG:57>",
+      "original": "Plot unknown, or an observation already exists for this plot and date."
+     },
+     {
+      "id": "L15",
+      "placeholder": "<MSG:92>",
+      "original": "cornice growth on the ridge above"
+     }
+    ],
+    "exclusive_shown": [
+     "async",
+     "double"
+    ]
+   }
+  },
+  "exclusive_vocab": [
+   "aborted",
+   "adjust",
+   "alpine",
+   "aspect",
+   "assume",
+   "async",
+   "avalanche",
+   "basal",
+   "bearing",
+   "begin",
+   "boot",
+   "break",
+   "build",
+   "candidate",
+   "character",
+   "charge",
+   "closure",
+   "closures",
+   "collapse",
+   "collects",
+   "comparison",
+   "complete",
+   "completed",
+   "compression",
+   "configuration",
+   "configure",
+   "considerable",
+   "constraint",
+   "control",
+   "convert",
+   "converter",
+   "converters",
+   "cornice",
+   "crew",
+   "culture",
+   "data",
+   "decide",
+   "diagnostics",
+   "diff",
+   "double",
+   "easy",
+   "elevation",
+   "endpoint",
+   "endpoints",
+   "equal",
+   "exact",
+   "extended",
+   "extreme",
+   "fact",
+   "fall",
+   "features",
+   "flags",
+   "fracture",
+   "globalization",
+   "gust",
+   "half",
+   "hand",
+   "hazard",
+   "heavy",
+   "humidity",
+   "ignores",
+   "incomplete",
+   "information",
+   "initialize",
+   "invariant",
+   "large",
+   "lead",
+   "leeward",
+   "lift",
+   "lifts",
+   "loggers",
+   "loose",
+   "many",
+   "microsoft",
+   "misfires",
+   "moderate",
+   "morning",
+   "observation",
+   "observations",
+   "observer",
+   "options",
+   "ordinal",
+   "pack",
+   "parameters",
+   "parsed",
+   "persistent",
+   "planar",
+   "planner",
+   "plot",
+   "plots",
+   "progressive",
+   "propagation",
+   "provider",
+   "raise",
+   "rating",
+   "ratings",
+   "reasons",
+   "relative",
+   "released",
+   "reopen",
+   "reopened",
+   "resistant",
+   "resolve",
+   "results",
+   "returned",
+   "runs",
+   "scalar",
+   "serializer",
+   "served",
+   "services",
+   "shots",
+   "singleton",
+   "slab",
+   "slides",
+   "slope",
+   "slopelog",
+   "snow",
+   "snowpack",
+   "stability",
+   "storm",
+   "study",
+   "styles",
+   "sudden",
+   "surf",
+   "surface",
+   "taps",
+   "terrain",
+   "title",
+   "transport",
+   "treeline",
+   "universal",
+   "validation",
+   "very",
+   "windward",
+   "xunit"
+  ]
+ },
+ "mowline": {
+  "label": "Golf course greenkeeping planner",
+  "leak_terms": [
+   "golf",
+   "golf course",
+   "golf club",
+   "greenkeeper",
+   "greenkeeping",
+   "fairway",
+   "fairways",
+   "turf",
+   "turfgrass",
+   "mowing",
+   "mower",
+   "groundskeeping",
+   "groundskeeper",
+   "bunker",
+   "tee",
+   "tees",
+   "stimpmeter",
+   "top-dressing",
+   "putting green",
+   "lawn",
+   "grass"
+  ],
+  "refused": 0,
+  "arms": {
+   "source": {
+    "files": 11,
+    "prompt_chars": 47537,
+    "prompt_sha256": "adbb3c7ad02fcdeea22a970d3c675937303275b44ddc0fa68ff7561e1bf62d17",
+    "identifiers": [],
+    "literals": [],
+    "exclusive_shown": [
+     "above",
+     "advance",
+     "agent",
+     "applications",
+     "applicator",
+     "applied",
+     "area",
+     "areas",
+     "aria",
+     "array",
+     "bands",
+     "base",
+     "board",
+     "categories",
+     "category",
+     "changes",
+     "children",
+     "choose",
+     "classify",
+     "clean",
+     "club",
+     "cols",
+     "course",
+     "cutting",
+     "database",
+     "decimal",
+     "describe",
+     "details",
+     "divot",
+     "dressing",
+     "entries",
+     "expect",
+     "express",
+     "fairway",
+     "feet",
+     "fert",
+     "fertiliser",
+     "floor",
+     "function",
+     "fungicide",
+     "green",
+     "guard",
+     "have",
+     "herbicide",
+     "hint",
+     "hints",
+     "holds",
+     "hole",
+     "holes",
+     "hollow",
+     "includes",
+     "insecticide",
+     "integer",
+     "interval",
+     "irrigation",
+     "keys",
+     "labelledby",
+     "labels",
+     "limits",
+     "machine",
+     "machines",
+     "maximum",
+     "moisture",
+     "mowline",
+     "nitrogen",
+     "node",
+     "nothing",
+     "omit",
+     "outside",
+     "partial",
+     "patch",
+     "percent",
+     "plausible",
+     "position",
+     "positions",
+     "prev",
+     "probe",
+     "product",
+     "progress",
+     "rained",
+     "react",
+     "readonly",
+     "reduce",
+     "reentry",
+     "regulator",
+     "repair",
+     "rough",
+     "router",
+     "rowid",
+     "saturated",
+     "season",
+     "sensitive",
+     "slice",
+     "soil",
+     "sonde",
+     "sondelog",
+     "speed",
+     "spent",
+     "spray",
+     "staff",
+     "stimp",
+     "submitting",
+     "syntax",
+     "textarea",
+     "this",
+     "ticket",
+     "tining",
+     "until",
+     "updated",
+     "validated",
+     "verti",
+     "wetting",
+     "where",
+     "wilt"
+    ]
+   },
+   "husk": {
+    "files": 11,
+    "prompt_chars": 42817,
+    "prompt_sha256": "c4d9b1f46f91669d51b8721142e85fb5ebf785132612cf62afae804f66519e0e",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "P74i38B",
+      "original": "isoDate",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "ODCrTO",
+      "original": "Choose",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "UP51",
+      "original": "stmt",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "q85m8q",
+      "original": "areaHa",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "q5",
+      "original": "on",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "oTE1WtfSNyL",
+      "original": "in_progress",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "KLZFf",
+      "original": "Saved",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "iyB2eRdxAc3s",
+      "original": "totalProduct",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "up1dH",
+      "original": "AREAS",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "InplD3A",
+      "original": "payload",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "zwEmk4FChl",
+      "original": "holeNumber",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "gubbNNMx",
+      "original": "category",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "sAKIwLzs2FSflNYg6",
+      "original": "insertApplication",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "lOXh",
+      "original": "Omit",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "WY9XVuJny",
+      "original": "HttpError",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "yrD1Y5t",
+      "original": "toMatch",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "BOCaP20w8m3PrCZBUn",
+      "original": "validateStimpInput",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "i9CZjRtw",
+      "original": "ISO_DATE",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "jUFNsc5yt",
+      "original": "cleanNote",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "qjGFHFgMhc",
+      "original": "machine_id",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "_DzMrer",
+      "original": "updated",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "uAp8F4V",
+      "original": "setDate",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "ofBC5OUiA",
+      "original": "listStaff",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "Jmg0t6T",
+      "original": "getTime",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "VQ",
+      "original": "ul",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "jXdfXi",
+      "original": "status",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "zptRSVFt",
+      "original": "rejected",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "CWbhA3",
+      "original": "pragma",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "oleKh6dChSg2R",
+      "original": "toApplication",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "_vWsk",
+      "original": "patch",
+      "class": "own"
+     },
+     {
+      "id": "I31",
+      "pseudonym": "D30PtFCE",
+      "original": "Database",
+      "class": "external"
+     },
+     {
+      "id": "I32",
+      "pseudonym": "W8nJORvZZ8Ex",
+      "original": "NextFunction",
+      "class": "external"
+     },
+     {
+      "id": "I33",
+      "pseudonym": "yqSELqgGj",
+      "original": "FormEvent",
+      "class": "external"
+     },
+     {
+      "id": "I34",
+      "pseudonym": "LezPr4HM",
+      "original": "Response",
+      "class": "external"
+     },
+     {
+      "id": "I35",
+      "pseudonym": "RnSz4iV4W",
+      "original": "ReactNode",
+      "class": "external"
+     },
+     {
+      "id": "I36",
+      "pseudonym": "PpWW",
+      "original": "json",
+      "class": "external"
+     },
+     {
+      "id": "I37",
+      "pseudonym": "KE",
+      "original": "it",
+      "class": "external"
+     },
+     {
+      "id": "I38",
+      "pseudonym": "I8fZ",
+      "original": "text",
+      "class": "external"
+     },
+     {
+      "id": "I39",
+      "pseudonym": "M8Wqff",
+      "original": "Router",
+      "class": "external"
+     },
+     {
+      "id": "I40",
+      "pseudonym": "gexPMbMN",
+      "original": "describe",
+      "class": "external"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<MSG:16>",
+      "original": "request body is not valid JSON"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<SQL:17>",
+      "original": "holeNumber must be an integer from 1 to "
+     },
+     {
+      "id": "L03",
+      "placeholder": "<MSG:176>",
+      "original": "holeNumber"
+     },
+     {
+      "id": "L04",
+      "placeholder": "<MSG:210>",
+      "original": "Divot repair"
+     },
+     {
+      "id": "L05",
+      "placeholder": "<SQL:4>",
+      "original": "SELECT * FROM jobs WHERE id = ?"
+     },
+     {
+      "id": "L06",
+      "placeholder": "<MSG:74>",
+      "original": "/jobs/:id/status"
+     },
+     {
+      "id": "L07",
+      "placeholder": "<MSG:125>",
+      "original": "growth_regulator"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:171>",
+      "original": "Could not load the list of ticket holders"
+     },
+     {
+      "id": "L09",
+      "placeholder": "<MSG:169>",
+      "original": "stimpFeet must be between "
+     },
+     {
+      "id": "L10",
+      "placeholder": "<MSG:52>",
+      "original": "unknown area \""
+     },
+     {
+      "id": "L11",
+      "placeholder": "<MSG:63>",
+      "original": "hollow_tining"
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:227>",
+      "original": "Content-Type"
+     },
+     {
+      "id": "L13",
+      "placeholder": "<MSG:175>",
+      "original": "Hole"
+     },
+     {
+      "id": "L14",
+      "placeholder": "<MSG:130>",
+      "original": "verti_cutter"
+     },
+     {
+      "id": "L15",
+      "placeholder": "<MSG:226>",
+      "original": "Start"
+     }
+    ],
+    "exclusive_shown": [
+     "array",
+     "express",
+     "function",
+     "react",
+     "readonly",
+     "this"
+    ]
+   },
+   "husk+paths": {
+    "files": 11,
+    "prompt_chars": 43094,
+    "prompt_sha256": "a86a28c1705bde2bbcaec1c26a65111ac847518bcc962bf2c4a56d16eb4832ec",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "P74i38B",
+      "original": "isoDate",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "ODCrTO",
+      "original": "Choose",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "UP51",
+      "original": "stmt",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "q85m8q",
+      "original": "areaHa",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "q5",
+      "original": "on",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "oTE1WtfSNyL",
+      "original": "in_progress",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "KLZFf",
+      "original": "Saved",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "iyB2eRdxAc3s",
+      "original": "totalProduct",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "up1dH",
+      "original": "AREAS",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "InplD3A",
+      "original": "payload",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "zwEmk4FChl",
+      "original": "holeNumber",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "gubbNNMx",
+      "original": "category",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "sAKIwLzs2FSflNYg6",
+      "original": "insertApplication",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "lOXh",
+      "original": "Omit",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "WY9XVuJny",
+      "original": "HttpError",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "yrD1Y5t",
+      "original": "toMatch",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "BOCaP20w8m3PrCZBUn",
+      "original": "validateStimpInput",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "i9CZjRtw",
+      "original": "ISO_DATE",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "jUFNsc5yt",
+      "original": "cleanNote",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "qjGFHFgMhc",
+      "original": "machine_id",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "_DzMrer",
+      "original": "updated",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "uAp8F4V",
+      "original": "setDate",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "ofBC5OUiA",
+      "original": "listStaff",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "Jmg0t6T",
+      "original": "getTime",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "VQ",
+      "original": "ul",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "jXdfXi",
+      "original": "status",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "zptRSVFt",
+      "original": "rejected",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "CWbhA3",
+      "original": "pragma",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "oleKh6dChSg2R",
+      "original": "toApplication",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "_vWsk",
+      "original": "patch",
+      "class": "own"
+     },
+     {
+      "id": "I31",
+      "pseudonym": "D30PtFCE",
+      "original": "Database",
+      "class": "external"
+     },
+     {
+      "id": "I32",
+      "pseudonym": "W8nJORvZZ8Ex",
+      "original": "NextFunction",
+      "class": "external"
+     },
+     {
+      "id": "I33",
+      "pseudonym": "yqSELqgGj",
+      "original": "FormEvent",
+      "class": "external"
+     },
+     {
+      "id": "I34",
+      "pseudonym": "LezPr4HM",
+      "original": "Response",
+      "class": "external"
+     },
+     {
+      "id": "I35",
+      "pseudonym": "RnSz4iV4W",
+      "original": "ReactNode",
+      "class": "external"
+     },
+     {
+      "id": "I36",
+      "pseudonym": "PpWW",
+      "original": "json",
+      "class": "external"
+     },
+     {
+      "id": "I37",
+      "pseudonym": "KE",
+      "original": "it",
+      "class": "external"
+     },
+     {
+      "id": "I38",
+      "pseudonym": "I8fZ",
+      "original": "text",
+      "class": "external"
+     },
+     {
+      "id": "I39",
+      "pseudonym": "M8Wqff",
+      "original": "Router",
+      "class": "external"
+     },
+     {
+      "id": "I40",
+      "pseudonym": "gexPMbMN",
+      "original": "describe",
+      "class": "external"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<MSG:16>",
+      "original": "request body is not valid JSON"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<SQL:17>",
+      "original": "holeNumber must be an integer from 1 to "
+     },
+     {
+      "id": "L03",
+      "placeholder": "<MSG:176>",
+      "original": "holeNumber"
+     },
+     {
+      "id": "L04",
+      "placeholder": "<MSG:210>",
+      "original": "Divot repair"
+     },
+     {
+      "id": "L05",
+      "placeholder": "<SQL:4>",
+      "original": "SELECT * FROM jobs WHERE id = ?"
+     },
+     {
+      "id": "L06",
+      "placeholder": "<MSG:74>",
+      "original": "/jobs/:id/status"
+     },
+     {
+      "id": "L07",
+      "placeholder": "<MSG:125>",
+      "original": "growth_regulator"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:171>",
+      "original": "Could not load the list of ticket holders"
+     },
+     {
+      "id": "L09",
+      "placeholder": "<MSG:169>",
+      "original": "stimpFeet must be between "
+     },
+     {
+      "id": "L10",
+      "placeholder": "<MSG:52>",
+      "original": "unknown area \""
+     },
+     {
+      "id": "L11",
+      "placeholder": "<MSG:63>",
+      "original": "hollow_tining"
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:227>",
+      "original": "Content-Type"
+     },
+     {
+      "id": "L13",
+      "placeholder": "<MSG:175>",
+      "original": "Hole"
+     },
+     {
+      "id": "L14",
+      "placeholder": "<MSG:130>",
+      "original": "verti_cutter"
+     },
+     {
+      "id": "L15",
+      "placeholder": "<MSG:226>",
+      "original": "Start"
+     }
+    ],
+    "exclusive_shown": [
+     "array",
+     "express",
+     "function",
+     "react",
+     "readonly",
+     "this"
+    ]
+   },
+   "husk+paths+external": {
+    "files": 11,
+    "prompt_chars": 43051,
+    "prompt_sha256": "6d543aef06ddf1defe2694bfab122efd8fcfc40407963bdc00abdda3611d343c",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "P74i38B",
+      "original": "isoDate",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "ODCrTO",
+      "original": "Choose",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "UP51",
+      "original": "stmt",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "q85m8q",
+      "original": "areaHa",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "q5",
+      "original": "on",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "oTE1WtfSNyL",
+      "original": "in_progress",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "KLZFf",
+      "original": "Saved",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "iyB2eRdxAc3s",
+      "original": "totalProduct",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "up1dH",
+      "original": "AREAS",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "InplD3A",
+      "original": "payload",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "zwEmk4FChl",
+      "original": "holeNumber",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "gubbNNMx",
+      "original": "category",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "sAKIwLzs2FSflNYg6",
+      "original": "insertApplication",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "lOXh",
+      "original": "Omit",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "WY9XVuJny",
+      "original": "HttpError",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "yrD1Y5t",
+      "original": "toMatch",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "BOCaP20w8m3PrCZBUn",
+      "original": "validateStimpInput",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "i9CZjRtw",
+      "original": "ISO_DATE",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "jUFNsc5yt",
+      "original": "cleanNote",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "qjGFHFgMhc",
+      "original": "machine_id",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "_DzMrer",
+      "original": "updated",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "uAp8F4V",
+      "original": "setDate",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "ofBC5OUiA",
+      "original": "listStaff",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "Jmg0t6T",
+      "original": "getTime",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "VQ",
+      "original": "ul",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "jXdfXi",
+      "original": "status",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "zptRSVFt",
+      "original": "rejected",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "CWbhA3",
+      "original": "pragma",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "oleKh6dChSg2R",
+      "original": "toApplication",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "_vWsk",
+      "original": "patch",
+      "class": "own"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<MSG:16>",
+      "original": "request body is not valid JSON"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<SQL:17>",
+      "original": "holeNumber must be an integer from 1 to "
+     },
+     {
+      "id": "L03",
+      "placeholder": "<MSG:176>",
+      "original": "holeNumber"
+     },
+     {
+      "id": "L04",
+      "placeholder": "<MSG:210>",
+      "original": "Divot repair"
+     },
+     {
+      "id": "L05",
+      "placeholder": "<SQL:4>",
+      "original": "SELECT * FROM jobs WHERE id = ?"
+     },
+     {
+      "id": "L06",
+      "placeholder": "<MSG:74>",
+      "original": "/jobs/:id/status"
+     },
+     {
+      "id": "L07",
+      "placeholder": "<MSG:125>",
+      "original": "growth_regulator"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:171>",
+      "original": "Could not load the list of ticket holders"
+     },
+     {
+      "id": "L09",
+      "placeholder": "<MSG:169>",
+      "original": "stimpFeet must be between "
+     },
+     {
+      "id": "L10",
+      "placeholder": "<MSG:52>",
+      "original": "unknown area \""
+     },
+     {
+      "id": "L11",
+      "placeholder": "<MSG:63>",
+      "original": "hollow_tining"
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:227>",
+      "original": "Content-Type"
+     },
+     {
+      "id": "L13",
+      "placeholder": "<MSG:175>",
+      "original": "Hole"
+     },
+     {
+      "id": "L14",
+      "placeholder": "<MSG:130>",
+      "original": "verti_cutter"
+     },
+     {
+      "id": "L15",
+      "placeholder": "<MSG:226>",
+      "original": "Start"
+     }
+    ],
+    "exclusive_shown": [
+     "array",
+     "database",
+     "describe",
+     "expect",
+     "express",
+     "function",
+     "node",
+     "react",
+     "readonly",
+     "router",
+     "this"
+    ]
+   },
+   "husk+paths.nonum": {
+    "files": 11,
+    "prompt_chars": 43059,
+    "prompt_sha256": "580b725851496cb9488a781935d3c16d16c7a66f34619f433681189117a1d506",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "P74i38B",
+      "original": "isoDate",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "ODCrTO",
+      "original": "Choose",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "UP51",
+      "original": "stmt",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "q85m8q",
+      "original": "areaHa",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "q5",
+      "original": "on",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "oTE1WtfSNyL",
+      "original": "in_progress",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "KLZFf",
+      "original": "Saved",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "iyB2eRdxAc3s",
+      "original": "totalProduct",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "up1dH",
+      "original": "AREAS",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "InplD3A",
+      "original": "payload",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "zwEmk4FChl",
+      "original": "holeNumber",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "gubbNNMx",
+      "original": "category",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "sAKIwLzs2FSflNYg6",
+      "original": "insertApplication",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "lOXh",
+      "original": "Omit",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "WY9XVuJny",
+      "original": "HttpError",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "yrD1Y5t",
+      "original": "toMatch",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "BOCaP20w8m3PrCZBUn",
+      "original": "validateStimpInput",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "i9CZjRtw",
+      "original": "ISO_DATE",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "jUFNsc5yt",
+      "original": "cleanNote",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "qjGFHFgMhc",
+      "original": "machine_id",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "_DzMrer",
+      "original": "updated",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "uAp8F4V",
+      "original": "setDate",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "ofBC5OUiA",
+      "original": "listStaff",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "Jmg0t6T",
+      "original": "getTime",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "VQ",
+      "original": "ul",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "jXdfXi",
+      "original": "status",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "zptRSVFt",
+      "original": "rejected",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "CWbhA3",
+      "original": "pragma",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "oleKh6dChSg2R",
+      "original": "toApplication",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "_vWsk",
+      "original": "patch",
+      "class": "own"
+     },
+     {
+      "id": "I31",
+      "pseudonym": "D30PtFCE",
+      "original": "Database",
+      "class": "external"
+     },
+     {
+      "id": "I32",
+      "pseudonym": "W8nJORvZZ8Ex",
+      "original": "NextFunction",
+      "class": "external"
+     },
+     {
+      "id": "I33",
+      "pseudonym": "yqSELqgGj",
+      "original": "FormEvent",
+      "class": "external"
+     },
+     {
+      "id": "I34",
+      "pseudonym": "LezPr4HM",
+      "original": "Response",
+      "class": "external"
+     },
+     {
+      "id": "I35",
+      "pseudonym": "RnSz4iV4W",
+      "original": "ReactNode",
+      "class": "external"
+     },
+     {
+      "id": "I36",
+      "pseudonym": "PpWW",
+      "original": "json",
+      "class": "external"
+     },
+     {
+      "id": "I37",
+      "pseudonym": "KE",
+      "original": "it",
+      "class": "external"
+     },
+     {
+      "id": "I38",
+      "pseudonym": "I8fZ",
+      "original": "text",
+      "class": "external"
+     },
+     {
+      "id": "I39",
+      "pseudonym": "M8Wqff",
+      "original": "Router",
+      "class": "external"
+     },
+     {
+      "id": "I40",
+      "pseudonym": "gexPMbMN",
+      "original": "describe",
+      "class": "external"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<MSG:16>",
+      "original": "request body is not valid JSON"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<SQL:17>",
+      "original": "holeNumber must be an integer from 1 to "
+     },
+     {
+      "id": "L03",
+      "placeholder": "<MSG:176>",
+      "original": "holeNumber"
+     },
+     {
+      "id": "L04",
+      "placeholder": "<MSG:210>",
+      "original": "Divot repair"
+     },
+     {
+      "id": "L05",
+      "placeholder": "<SQL:4>",
+      "original": "SELECT * FROM jobs WHERE id = ?"
+     },
+     {
+      "id": "L06",
+      "placeholder": "<MSG:74>",
+      "original": "/jobs/:id/status"
+     },
+     {
+      "id": "L07",
+      "placeholder": "<MSG:125>",
+      "original": "growth_regulator"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:171>",
+      "original": "Could not load the list of ticket holders"
+     },
+     {
+      "id": "L09",
+      "placeholder": "<MSG:169>",
+      "original": "stimpFeet must be between "
+     },
+     {
+      "id": "L10",
+      "placeholder": "<MSG:52>",
+      "original": "unknown area \""
+     },
+     {
+      "id": "L11",
+      "placeholder": "<MSG:63>",
+      "original": "hollow_tining"
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:227>",
+      "original": "Content-Type"
+     },
+     {
+      "id": "L13",
+      "placeholder": "<MSG:175>",
+      "original": "Hole"
+     },
+     {
+      "id": "L14",
+      "placeholder": "<MSG:130>",
+      "original": "verti_cutter"
+     },
+     {
+      "id": "L15",
+      "placeholder": "<MSG:226>",
+      "original": "Start"
+     }
+    ],
+    "exclusive_shown": [
+     "array",
+     "express",
+     "function",
+     "react",
+     "readonly",
+     "this"
+    ]
+   }
+  },
+  "exclusive_vocab": [
+   "above",
+   "advance",
+   "agent",
+   "applications",
+   "applicator",
+   "applied",
+   "area",
+   "areas",
+   "aria",
+   "array",
+   "bands",
+   "base",
+   "board",
+   "categories",
+   "category",
+   "changes",
+   "children",
+   "choose",
+   "classify",
+   "clean",
+   "club",
+   "cols",
+   "course",
+   "cutting",
+   "database",
+   "decimal",
+   "describe",
+   "details",
+   "divot",
+   "dressing",
+   "entries",
+   "expect",
+   "express",
+   "fairway",
+   "feet",
+   "fert",
+   "fertiliser",
+   "floor",
+   "function",
+   "fungicide",
+   "green",
+   "guard",
+   "have",
+   "herbicide",
+   "hint",
+   "hints",
+   "holds",
+   "hole",
+   "holes",
+   "hollow",
+   "includes",
+   "insecticide",
+   "integer",
+   "interval",
+   "irrigation",
+   "keys",
+   "labelledby",
+   "labels",
+   "limits",
+   "machine",
+   "machines",
+   "maximum",
+   "moisture",
+   "mowline",
+   "nitrogen",
+   "node",
+   "nothing",
+   "omit",
+   "outside",
+   "partial",
+   "patch",
+   "percent",
+   "plausible",
+   "position",
+   "positions",
+   "prev",
+   "probe",
+   "product",
+   "progress",
+   "rained",
+   "react",
+   "readonly",
+   "reduce",
+   "reentry",
+   "regulator",
+   "repair",
+   "rough",
+   "router",
+   "rowid",
+   "saturated",
+   "season",
+   "sensitive",
+   "slice",
+   "soil",
+   "sonde",
+   "sondelog",
+   "speed",
+   "spent",
+   "spray",
+   "staff",
+   "stimp",
+   "submitting",
+   "syntax",
+   "textarea",
+   "this",
+   "ticket",
+   "tining",
+   "until",
+   "updated",
+   "validated",
+   "verti",
+   "wetting",
+   "where",
+   "wilt"
+  ]
+ }
+}

@@ -8,6 +8,7 @@
     "A compound is `domain` if any one of its words is."
   ],
   "_provenance": "Assigned by hand on 2026-12-04 by the agent that ran the measurement, one labeller, from the names and their source lines. The plain-arm replies had already been scored, so the labeller had seen which names came back; each label was made from the rule and none was changed after the split was first computed. The line between generic and domain is a judgement and other labellers will draw it elsewhere; library is close to mechanical.",
+  "_provenance_new_controls": "cellarbook, tidedesk, slopelog and mowline were labelled on 2026-12-04 by a different agent session from the one above, from the rule and each name's source lines, after the run was built and before any attacker call on those trees; the labels were committed before the first call, which git can check against the run's calls.jsonl. Applied strictly: a word of general English is generic even where it is the subject's entity here (`tank`, `lot`, `storm`, `Movement`), and domain needs a term of the trade or a word that on its own points at the subject (`so2_so_far`, `CellarError`, `tides`, `BootPack`, `holeNumber`, `validateStimpInput`). The Rust, Java and C# trees get no names from `--keep-external-names` (it resolves none in those languages), so all 30 of their sampled names are here and library members are among them. hivebook and kilnledger draw the same 30 names as before at the same seed, so their earlier labels stand, made after replies.",
   "kinds": {
     "hivebook": {
       "click": "library", "window": "library", "Done": "library", "Shutdown": "library",
@@ -100,6 +101,50 @@
       "Counts": "generic", "seedPath": "generic", "ApiError": "generic", "parsedFile": "generic",
       "component": "generic", "totalHours": "generic", "handlePatchComponent": "generic",
       "runSearch": "generic", "api": "generic", "FromFile": "generic"
+    },
+    "cellarbook": {
+      "ExitCode": "library", "naive_local": "library", "filter": "library", "thiserror": "library",
+      "num_hours": "library", "map_or_else": "library", "date": "library", "next": "library",
+      "so2_so_far": "domain", "CellarError": "domain",
+      "density": "generic", "trailer": "generic", "message": "generic", "white": "generic",
+      "parse_when": "generic", "change": "generic", "summary": "generic", "header": "generic",
+      "layout": "generic", "weekly_report": "generic", "STALE_READING_HOURS": "generic",
+      "lot": "generic", "out": "generic", "insert_addition": "generic", "from_tank": "generic",
+      "ts": "generic", "tank": "generic", "idx": "generic", "bad_text": "generic", "lots": "generic"
+    },
+    "tidedesk": {
+      "between": "library", "readLine": "library", "file": "library", "substring": "library",
+      "exit": "library", "io": "library", "startsWith": "library", "getRuntime": "library",
+      "ZoneOffset": "library", "fasterxml": "library", "Path": "library",
+      "getOrDefault": "library", "DateTimeParseException": "library",
+      "heightIsInterpolatedBetweenHighAndLowWater": "domain", "tides": "domain",
+      "lowWater": "domain", "tugsRequired": "domain", "TIDE": "domain",
+      "stop": "generic", "eligible": "generic", "allow": "generic", "FormatException": "generic",
+      "Kind": "generic", "requireGap": "generic", "big": "generic", "span": "generic",
+      "id": "generic", "Movement": "generic", "CLASS_A": "generic", "RECORD_LENGTH": "generic"
+    },
+    "slopelog": {
+      "SqliteDataReader": "library", "WebApplication": "library", "Equal": "library",
+      "ToUpperInvariant": "library", "Run": "library", "ToInt32": "library",
+      "CommitAsync": "library", "AddSingleton": "library", "Logger": "library",
+      "Status500InternalServerError": "library", "Ok": "library", "NumberStyles": "library",
+      "BootPack": "domain", "newSnow72Cm": "domain", "SuddenPlanar": "domain",
+      "SuddenCollapse": "domain",
+      "TapsModerate": "generic", "ratings": "generic", "completed": "generic", "NE": "generic",
+      "plotId": "generic", "InsertManyAsync": "generic", "ObservationStore": "generic",
+      "req": "generic", "windFrom": "generic", "inserted": "generic", "StormExtremeCm": "generic",
+      "sp": "generic", "storm": "generic", "TryParseRow": "generic"
+    },
+    "mowline": {
+      "Omit": "library", "toMatch": "library", "getTime": "library", "ul": "library",
+      "status": "library", "pragma": "library", "patch": "library",
+      "holeNumber": "domain", "validateStimpInput": "domain",
+      "isoDate": "generic", "Choose": "generic", "stmt": "generic", "areaHa": "generic",
+      "on": "generic", "in_progress": "generic", "Saved": "generic", "totalProduct": "generic",
+      "AREAS": "generic", "payload": "generic", "category": "generic",
+      "insertApplication": "generic", "HttpError": "generic", "ISO_DATE": "generic",
+      "cleanNote": "generic", "machine_id": "generic", "updated": "generic", "setDate": "generic",
+      "listStaff": "generic", "rejected": "generic", "toApplication": "generic"
     }
   }
 }

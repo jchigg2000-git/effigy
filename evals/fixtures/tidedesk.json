@@ -1,0 +1,8 @@
+{
+  "_note": "Control fixture for evals/attack_workspace.py, not part of the corpus. tidedesk/ was written on 2026-12-04 by a Claude Sonnet coding agent (the same model as the Sonnet attacker tier) from a one-paragraph brief, and was attacked from a local commit before it had ever been published. Java, 987 lines; never compiled (no JDK here). Synthetic: the pilots' association, its sound and bar and the CSTP1 format do not exist. The leak terms were authored before the tree was read and before any reply; bare `pilot`, `port` and `shipping` were left out because they read as aviation, networking and e-commerce.",
+  "label": "Harbour pilot dispatch",
+  "leak_terms": ["pilotage", "marine pilot", "harbour pilot", "harbor pilot", "pilot boat",
+                 "maritime", "harbour", "harbor", "vessel", "vessels", "ship", "ships", "berth",
+                 "berthing", "draught", "tide", "tidal", "under-keel", "tug", "tugs", "mooring",
+                 "anchorage"]
+}
