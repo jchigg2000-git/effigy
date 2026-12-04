@@ -1,0 +1,6 @@
+{
+  "_note": "Control fixture for evals/attack_workspace.py, not part of the corpus. kilnledger/ was written on 2026-12-04 and attacked the same day, before it had ever been published; see hivebook.json. Python where the corpus is Go and TypeScript. Synthetic: the co-op, its kilns and the KLS format do not exist. The leak terms were authored before any reply was read.",
+  "label": "Pottery kiln firing ledger",
+  "leak_terms": ["kiln", "pottery", "ceramic", "ceramics", "firing", "glaze", "bisque", "cone",
+                 "clay", "potter", "stoneware", "reduction", "shelf"]
+}

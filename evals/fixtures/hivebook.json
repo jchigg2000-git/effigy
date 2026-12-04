@@ -1,0 +1,6 @@
+{
+  "_note": "Control fixture for evals/attack_workspace.py, not part of the corpus. hivebook/ was written on 2026-12-04 and attacked the same day, before it had ever been published, so the attacker could not have met it in training; the six corpus trees have been public since 2026-09. Once this commit is public that stops being true: a later run needs a newly written tree to make the same check. Synthetic: the association, the yards and the YDX format do not exist. The leak terms were authored before any reply was read.",
+  "label": "Beekeeping hive inspections",
+  "leak_terms": ["beekeeping", "beekeeper", "apiary", "hive", "bee", "bees", "honey", "colony",
+                 "varroa", "mite", "queen", "brood", "swarm"]
+}
