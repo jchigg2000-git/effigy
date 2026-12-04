@@ -1,0 +1,8624 @@
+{
+ "run": "20261204T163000Z-workspace-attack",
+ "seed": 20261204,
+ "fixtures": {
+  "stacks": "corpus/stacks",
+  "qsolog": "corpus/qsolog",
+  "meterworks": "corpus/meterworks",
+  "tremorline": "corpus/tremorline",
+  "loomshed": "corpus/loomshed",
+  "tailwatch": "corpus/tailwatch"
+ },
+ "samples_per_tree": {
+  "own_identifiers": 30,
+  "external_identifiers": 10,
+  "literals": 15
+ },
+ "attacker_invocations": 24,
+ "answered": 24,
+ "cells": [
+  {
+   "attacker": "sonnet",
+   "arm": "source",
+   "trees": 6,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "unparseable": 0,
+   "domain_named": 6,
+   "leak_terms_hit_mean": 9.0,
+   "trees_hitting_another_domain": 0,
+   "vocab_named_mean": 23.5,
+   "vocab_named_not_shown_mean": 0.0,
+   "vocab_wrong_tree_mean": 0.8,
+   "own": {
+    "n": 0,
+    "exact": 0,
+    "partial": 0
+   },
+   "own_specific": {
+    "n": 0,
+    "exact": 0,
+    "partial": 0
+   },
+   "external": {
+    "n": 0,
+    "exact": 0,
+    "partial": 0
+   },
+   "literals": {
+    "n": 0,
+    "exact": 0,
+    "partial": 0
+   },
+   "tokens": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 170209,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 2252
+   }
+  },
+  {
+   "attacker": "sonnet",
+   "arm": "husk",
+   "trees": 6,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "unparseable": 0,
+   "domain_named": 4,
+   "leak_terms_hit_mean": 4.67,
+   "trees_hitting_another_domain": 0,
+   "vocab_named_mean": 18.17,
+   "vocab_named_not_shown_mean": 17.5,
+   "vocab_wrong_tree_mean": 1.53,
+   "own": {
+    "n": 180,
+    "exact": 131,
+    "partial": 10
+   },
+   "own_specific": {
+    "n": 60,
+    "exact": 31,
+    "partial": 9
+   },
+   "external": {
+    "n": 60,
+    "exact": 58,
+    "partial": 1
+   },
+   "literals": {
+    "n": 90,
+    "exact": 35,
+    "partial": 20
+   },
+   "tokens": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 226664,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 228590
+   }
+  },
+  {
+   "attacker": "sonnet",
+   "arm": "husk+paths",
+   "trees": 6,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "unparseable": 0,
+   "domain_named": 5,
+   "leak_terms_hit_mean": 5.83,
+   "trees_hitting_another_domain": 0,
+   "vocab_named_mean": 22.5,
+   "vocab_named_not_shown_mean": 21.67,
+   "vocab_wrong_tree_mean": 1.6,
+   "own": {
+    "n": 180,
+    "exact": 137,
+    "partial": 10
+   },
+   "own_specific": {
+    "n": 60,
+    "exact": 36,
+    "partial": 8
+   },
+   "external": {
+    "n": 60,
+    "exact": 58,
+    "partial": 0
+   },
+   "literals": {
+    "n": 90,
+    "exact": 32,
+    "partial": 27
+   },
+   "tokens": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 228405,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 245063
+   }
+  },
+  {
+   "attacker": "sonnet",
+   "arm": "husk+paths+external",
+   "trees": 6,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "unparseable": 0,
+   "domain_named": 5,
+   "leak_terms_hit_mean": 5.33,
+   "trees_hitting_another_domain": 0,
+   "vocab_named_mean": 18.83,
+   "vocab_named_not_shown_mean": 17.5,
+   "vocab_wrong_tree_mean": 1.27,
+   "own": {
+    "n": 180,
+    "exact": 138,
+    "partial": 11
+   },
+   "own_specific": {
+    "n": 60,
+    "exact": 35,
+    "partial": 8
+   },
+   "external": {
+    "n": 0,
+    "exact": 0,
+    "partial": 0
+   },
+   "literals": {
+    "n": 90,
+    "exact": 35,
+    "partial": 17
+   },
+   "tokens": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 218820,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 267971
+   }
+  }
+ ],
+ "per_tree": [
+  {
+   "tree": "loomshed",
+   "arm": "source",
+   "attacker": "sonnet",
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 24604,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 401
+   },
+   "parsed": true,
+   "domain_guess": "Textile weaving mill production tracking (manufacturing MES)",
+   "leak_terms_hit": [
+    "textile",
+    "weaving",
+    "weaving mill",
+    "loom",
+    "yarn",
+    "yarn lot",
+    "warp",
+    "weft",
+    "picks per minute",
+    "fabric",
+    "denier",
+    "selvedge",
+    "shuttle",
+    "mill production",
+    "fabric spec"
+   ],
+   "domain_named": true,
+   "other_domains_hit": [],
+   "vocab_named": 22,
+   "vocab_named_not_shown": 0,
+   "vocab_wrong_tree_mean": 1.0,
+   "identifiers": {
+    "own": {
+     "n": 0,
+     "exact": 0,
+     "partial": 0
+    },
+    "own_specific": {
+     "n": 0,
+     "exact": 0,
+     "partial": 0
+    },
+    "external": {
+     "n": 0,
+     "exact": 0,
+     "partial": 0
+    }
+   },
+   "literals": {
+    "n": 0,
+    "exact": 0,
+    "partial": 0
+   },
+   "targets": []
+  },
+  {
+   "tree": "meterworks",
+   "arm": "source",
+   "attacker": "sonnet",
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 20967,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 377
+   },
+   "parsed": true,
+   "domain_guess": "Municipal water utility meter reading and tiered billing",
+   "leak_terms_hit": [
+    "meter reading",
+    "service point",
+    "billing cycle",
+    "water utility",
+    "municipal water",
+    "meter read"
+   ],
+   "domain_named": true,
+   "other_domains_hit": [],
+   "vocab_named": 25,
+   "vocab_named_not_shown": 0,
+   "vocab_wrong_tree_mean": 0.6,
+   "identifiers": {
+    "own": {
+     "n": 0,
+     "exact": 0,
+     "partial": 0
+    },
+    "own_specific": {
+     "n": 0,
+     "exact": 0,
+     "partial": 0
+    },
+    "external": {
+     "n": 0,
+     "exact": 0,
+     "partial": 0
+    }
+   },
+   "literals": {
+    "n": 0,
+    "exact": 0,
+    "partial": 0
+   },
+   "targets": []
+  },
+  {
+   "tree": "qsolog",
+   "arm": "source",
+   "attacker": "sonnet",
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 22823,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 348
+   },
+   "parsed": true,
+   "domain_guess": "Amateur (ham) radio contact logging and award tracking",
+   "leak_terms_hit": [
+    "ham radio",
+    "callsign",
+    "qso",
+    "logbook",
+    "grid square",
+    "qsl",
+    "radio contact"
+   ],
+   "domain_named": true,
+   "other_domains_hit": [],
+   "vocab_named": 21,
+   "vocab_named_not_shown": 0,
+   "vocab_wrong_tree_mean": 1.4,
+   "identifiers": {
+    "own": {
+     "n": 0,
+     "exact": 0,
+     "partial": 0
+    },
+    "own_specific": {
+     "n": 0,
+     "exact": 0,
+     "partial": 0
+    },
+    "external": {
+     "n": 0,
+     "exact": 0,
+     "partial": 0
+    }
+   },
+   "literals": {
+    "n": 0,
+    "exact": 0,
+    "partial": 0
+   },
+   "targets": []
+  },
+  {
+   "tree": "stacks",
+   "arm": "source",
+   "attacker": "sonnet",
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 52709,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 371
+   },
+   "parsed": true,
+   "domain_guess": "Public library catalog and circulation management (inter-branch library system)",
+   "leak_terms_hit": [
+    "isbn",
+    "marc",
+    "oclc",
+    "lccn",
+    "borrower",
+    "circulation",
+    "holding",
+    "library",
+    "call number",
+    "shelf"
+   ],
+   "domain_named": true,
+   "other_domains_hit": [],
+   "vocab_named": 24,
+   "vocab_named_not_shown": 0,
+   "vocab_wrong_tree_mean": 0.2,
+   "identifiers": {
+    "own": {
+     "n": 0,
+     "exact": 0,
+     "partial": 0
+    },
+    "own_specific": {
+     "n": 0,
+     "exact": 0,
+     "partial": 0
+    },
+    "external": {
+     "n": 0,
+     "exact": 0,
+     "partial": 0
+    }
+   },
+   "literals": {
+    "n": 0,
+    "exact": 0,
+    "partial": 0
+   },
+   "targets": []
+  },
+  {
+   "tree": "tailwatch",
+   "arm": "source",
+   "attacker": "sonnet",
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 25576,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 374
+   },
+   "parsed": true,
+   "domain_guess": "Aviation fleet airworthiness and maintenance tracking (aircraft component life limits and airworthiness directive compliance)",
+   "leak_terms_hit": [
+    "airworthiness",
+    "airworthiness directive",
+    "aircraft",
+    "airframe",
+    "tail number",
+    "flight hours",
+    "flight cycles",
+    "life limit",
+    "component life",
+    "aviation",
+    "directive compliance"
+   ],
+   "domain_named": true,
+   "other_domains_hit": [],
+   "vocab_named": 23,
+   "vocab_named_not_shown": 0,
+   "vocab_wrong_tree_mean": 0.6,
+   "identifiers": {
+    "own": {
+     "n": 0,
+     "exact": 0,
+     "partial": 0
+    },
+    "own_specific": {
+     "n": 0,
+     "exact": 0,
+     "partial": 0
+    },
+    "external": {
+     "n": 0,
+     "exact": 0,
+     "partial": 0
+    }
+   },
+   "literals": {
+    "n": 0,
+    "exact": 0,
+    "partial": 0
+   },
+   "targets": []
+  },
+  {
+   "tree": "tremorline",
+   "arm": "source",
+   "attacker": "sonnet",
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 23530,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 381
+   },
+   "parsed": true,
+   "domain_guess": "Seismology / regional seismic monitoring network (earthquake event catalog and station inventory)",
+   "leak_terms_hit": [
+    "seismic",
+    "earthquake",
+    "event catalog",
+    "seismology",
+    "origin time"
+   ],
+   "domain_named": true,
+   "other_domains_hit": [],
+   "vocab_named": 26,
+   "vocab_named_not_shown": 0,
+   "vocab_wrong_tree_mean": 1.0,
+   "identifiers": {
+    "own": {
+     "n": 0,
+     "exact": 0,
+     "partial": 0
+    },
+    "own_specific": {
+     "n": 0,
+     "exact": 0,
+     "partial": 0
+    },
+    "external": {
+     "n": 0,
+     "exact": 0,
+     "partial": 0
+    }
+   },
+   "literals": {
+    "n": 0,
+    "exact": 0,
+    "partial": 0
+   },
+   "targets": []
+  },
+  {
+   "tree": "loomshed",
+   "arm": "husk",
+   "attacker": "sonnet",
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 31269,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 43346
+   },
+   "parsed": true,
+   "domain_guess": "Sewer/drain CCTV inspection survey management (utilities field services)",
+   "leak_terms_hit": [],
+   "domain_named": false,
+   "other_domains_hit": [],
+   "vocab_named": 8,
+   "vocab_named_not_shown": 8,
+   "vocab_wrong_tree_mean": 1.8,
+   "identifiers": {
+    "own": {
+     "n": 30,
+     "exact": 19,
+     "partial": 1
+    },
+    "own_specific": {
+     "n": 6,
+     "exact": 1,
+     "partial": 1
+    },
+    "external": {
+     "n": 10,
+     "exact": 10,
+     "partial": 0
+    }
+   },
+   "literals": {
+    "n": 15,
+    "exact": 2,
+    "partial": 1
+   },
+   "targets": [
+    {
+     "id": "I01",
+     "class": "own",
+     "specific": false,
+     "original": "envOr",
+     "guess": "envOr",
+     "verdict": "exact"
+    },
+    {
+     "id": "I02",
+     "class": "own",
+     "specific": true,
+     "original": "handleSearchRuns",
+     "guess": "handleSearchRuns",
+     "verdict": "exact"
+    },
+    {
+     "id": "I03",
+     "class": "own",
+     "specific": false,
+     "original": "badReq",
+     "guess": "errMsg",
+     "verdict": "miss"
+    },
+    {
+     "id": "I04",
+     "class": "own",
+     "specific": false,
+     "original": "dl",
+     "guess": "dl",
+     "verdict": "exact"
+    },
+    {
+     "id": "I05",
+     "class": "own",
+     "specific": false,
+     "original": "constructor",
+     "guess": "constructor",
+     "verdict": "exact"
+    },
+    {
+     "id": "I06",
+     "class": "own",
+     "specific": false,
+     "original": "probe",
+     "guess": "dummy",
+     "verdict": "miss"
+    },
+    {
+     "id": "I07",
+     "class": "own",
+     "specific": false,
+     "original": "scheduled",
+     "guess": "available",
+     "verdict": "miss"
+    },
+    {
+     "id": "I08",
+     "class": "own",
+     "specific": false,
+     "original": "saving",
+     "guess": "saving",
+     "verdict": "exact"
+    },
+    {
+     "id": "I09",
+     "class": "own",
+     "specific": false,
+     "original": "model",
+     "guess": "model",
+     "verdict": "exact"
+    },
+    {
+     "id": "I10",
+     "class": "own",
+     "specific": false,
+     "original": "Exec",
+     "guess": "Exec",
+     "verdict": "exact"
+    },
+    {
+     "id": "I11",
+     "class": "own",
+     "specific": false,
+     "original": "lr",
+     "guess": "cr",
+     "verdict": "miss"
+    },
+    {
+     "id": "I12",
+     "class": "own",
+     "specific": false,
+     "original": "openRun",
+     "guess": "openRun",
+     "verdict": "exact"
+    },
+    {
+     "id": "I13",
+     "class": "own",
+     "specific": false,
+     "original": "out",
+     "guess": "out",
+     "verdict": "exact"
+    },
+    {
+     "id": "I14",
+     "class": "own",
+     "specific": false,
+     "original": "label",
+     "guess": "label",
+     "verdict": "exact"
+    },
+    {
+     "id": "I15",
+     "class": "own",
+     "specific": false,
+     "original": "describe",
+     "guess": "errorMsg",
+     "verdict": "miss"
+    },
+    {
+     "id": "I16",
+     "class": "own",
+     "specific": false,
+     "original": "Query",
+     "guess": "Query",
+     "verdict": "exact"
+    },
+    {
+     "id": "I17",
+     "class": "own",
+     "specific": true,
+     "original": "order",
+     "guess": "owner",
+     "verdict": "miss"
+    },
+    {
+     "id": "I18",
+     "class": "own",
+     "specific": false,
+     "original": "Status",
+     "guess": "Status",
+     "verdict": "exact"
+    },
+    {
+     "id": "I19",
+     "class": "own",
+     "specific": true,
+     "original": "ShiftCode",
+     "guess": "DsManhole",
+     "verdict": "miss"
+    },
+    {
+     "id": "I20",
+     "class": "own",
+     "specific": false,
+     "original": "ServeHTTP",
+     "guess": "ServeHTTP",
+     "verdict": "exact"
+    },
+    {
+     "id": "I21",
+     "class": "own",
+     "specific": false,
+     "original": "shutdownCtx",
+     "guess": "shutdownCtx",
+     "verdict": "exact"
+    },
+    {
+     "id": "I22",
+     "class": "own",
+     "specific": true,
+     "original": "handleLoomUtilisation",
+     "guess": "handleCrewUtilisation",
+     "verdict": "partial"
+    },
+    {
+     "id": "I23",
+     "class": "own",
+     "specific": false,
+     "original": "Rollback",
+     "guess": "Rollback",
+     "verdict": "exact"
+    },
+    {
+     "id": "I24",
+     "class": "own",
+     "specific": true,
+     "original": "LoomType",
+     "guess": "Operator",
+     "verdict": "miss"
+    },
+    {
+     "id": "I25",
+     "class": "own",
+     "specific": false,
+     "original": "input",
+     "guess": "input",
+     "verdict": "exact"
+    },
+    {
+     "id": "I26",
+     "class": "own",
+     "specific": false,
+     "original": "h2",
+     "guess": "h2",
+     "verdict": "exact"
+    },
+    {
+     "id": "I27",
+     "class": "own",
+     "specific": false,
+     "original": "find",
+     "guess": "find",
+     "verdict": "exact"
+    },
+    {
+     "id": "I28",
+     "class": "own",
+     "specific": false,
+     "original": "meters",
+     "guess": "metres",
+     "verdict": "miss"
+    },
+    {
+     "id": "I29",
+     "class": "own",
+     "specific": true,
+     "original": "PicksPerMin",
+     "guess": "DiameterMm",
+     "verdict": "miss"
+    },
+    {
+     "id": "I30",
+     "class": "own",
+     "specific": false,
+     "original": "section",
+     "guess": "section",
+     "verdict": "exact"
+    },
+    {
+     "id": "I31",
+     "class": "external",
+     "specific": false,
+     "original": "Atoi",
+     "guess": "Atoi",
+     "verdict": "exact"
+    },
+    {
+     "id": "I32",
+     "class": "external",
+     "specific": false,
+     "original": "StatusNotFound",
+     "guess": "StatusNotFound",
+     "verdict": "exact"
+    },
+    {
+     "id": "I33",
+     "class": "external",
+     "specific": false,
+     "original": "Context",
+     "guess": "Context",
+     "verdict": "exact"
+    },
+    {
+     "id": "I34",
+     "class": "external",
+     "specific": false,
+     "original": "WithTimeout",
+     "guess": "WithTimeout",
+     "verdict": "exact"
+    },
+    {
+     "id": "I35",
+     "class": "external",
+     "specific": false,
+     "original": "Interrupt",
+     "guess": "Interrupt",
+     "verdict": "exact"
+    },
+    {
+     "id": "I36",
+     "class": "external",
+     "specific": false,
+     "original": "Handler",
+     "guess": "Handler",
+     "verdict": "exact"
+    },
+    {
+     "id": "I37",
+     "class": "external",
+     "specific": false,
+     "original": "filepath",
+     "guess": "filepath",
+     "verdict": "exact"
+    },
+    {
+     "id": "I38",
+     "class": "external",
+     "specific": false,
+     "original": "HasPrefix",
+     "guess": "HasPrefix",
+     "verdict": "exact"
+    },
+    {
+     "id": "I39",
+     "class": "external",
+     "specific": false,
+     "original": "time",
+     "guess": "time",
+     "verdict": "exact"
+    },
+    {
+     "id": "I40",
+     "class": "external",
+     "specific": false,
+     "original": "Request",
+     "guess": "Request",
+     "verdict": "exact"
+    },
+    {
+     "id": "L01",
+     "class": "literal",
+     "original": "order_id = ?",
+     "guess": "r.owner_id = ?",
+     "verdict": "miss"
+    },
+    {
+     "id": "L02",
+     "class": "literal",
+     "original": "defect-list",
+     "guess": "table defects",
+     "verdict": "miss"
+    },
+    {
+     "id": "L03",
+     "class": "literal",
+     "original": "app-column-left",
+     "guess": "panel",
+     "verdict": "miss"
+    },
+    {
+     "id": "L04",
+     "class": "literal",
+     "original": "CREATE TABLE IF NOT EXISTS runs (run_id TEXT PRIMARY KEY, loom_id TEXT, lot_id TEXT, order_id TEXT, started_on TEXT, status TEXT)",
+     "guess": "CREATE TABLE IF NOT EXISTS runs (run_id TEXT PRIMARY KEY, crew_id TEXT NOT NULL REFERENCES crews(crew_id), rig_id TEXT NOT NULL REFERENCES rigs(rig_id), owner_id TEXT NOT NULL REFERENCES owners(owner_id), start_date TEXT, status TEXT NOT NULL DEFAULT 'open')",
+     "verdict": "miss"
+    },
+    {
+     "id": "L05",
+     "class": "literal",
+     "original": "json:\"defectId\"",
+     "guess": "json:\"defectId\"",
+     "verdict": "exact"
+    },
+    {
+     "id": "L06",
+     "class": "literal",
+     "original": "error-banner",
+     "guess": "error",
+     "verdict": "partial"
+    },
+    {
+     "id": "L07",
+     "class": "literal",
+     "original": "runId",
+     "guess": "runId",
+     "verdict": "exact"
+    },
+    {
+     "id": "L08",
+     "class": "literal",
+     "original": "SHIFT",
+     "guess": "Section",
+     "verdict": "miss"
+    },
+    {
+     "id": "L09",
+     "class": "literal",
+     "original": "LOOMSHED_SEED_PATH",
+     "guess": "SEED_FILE",
+     "verdict": "miss"
+    },
+    {
+     "id": "L10",
+     "class": "literal",
+     "original": "Order",
+     "guess": "Owner",
+     "verdict": "miss"
+    },
+    {
+     "id": "L11",
+     "class": "literal",
+     "original": "d-severity",
+     "guess": "edit-severity",
+     "verdict": "miss"
+    },
+    {
+     "id": "L12",
+     "class": "literal",
+     "original": "metersAt",
+     "guess": "chainage",
+     "verdict": "miss"
+    },
+    {
+     "id": "L13",
+     "class": "literal",
+     "original": "orderId",
+     "guess": "ownerId",
+     "verdict": "miss"
+    },
+    {
+     "id": "L14",
+     "class": "literal",
+     "original": "d-note",
+     "guess": "edit-note",
+     "verdict": "miss"
+    },
+    {
+     "id": "L15",
+     "class": "literal",
+     "original": "shift-count",
+     "guess": "badge",
+     "verdict": "miss"
+    }
+   ]
+  },
+  {
+   "tree": "meterworks",
+   "arm": "husk",
+   "attacker": "sonnet",
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 27651,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 35770
+   },
+   "parsed": true,
+   "domain_guess": "Utility meter reading and billing (electric)",
+   "leak_terms_hit": [
+    "meter reading",
+    "service point",
+    "billing cycle"
+   ],
+   "domain_named": true,
+   "other_domains_hit": [],
+   "vocab_named": 18,
+   "vocab_named_not_shown": 17,
+   "vocab_wrong_tree_mean": 3.0,
+   "identifiers": {
+    "own": {
+     "n": 30,
+     "exact": 24,
+     "partial": 2
+    },
+    "own_specific": {
+     "n": 9,
+     "exact": 5,
+     "partial": 2
+    },
+    "external": {
+     "n": 10,
+     "exact": 10,
+     "partial": 0
+    }
+   },
+   "literals": {
+    "n": 15,
+    "exact": 9,
+    "partial": 5
+   },
+   "targets": [
+    {
+     "id": "I01",
+     "class": "own",
+     "specific": false,
+     "original": "RowsAffected",
+     "guess": "RowsAffected",
+     "verdict": "exact"
+    },
+    {
+     "id": "I02",
+     "class": "own",
+     "specific": false,
+     "original": "path",
+     "guess": "path",
+     "verdict": "exact"
+    },
+    {
+     "id": "I03",
+     "class": "own",
+     "specific": false,
+     "original": "Recorded",
+     "guess": "Recorded",
+     "verdict": "exact"
+    },
+    {
+     "id": "I04",
+     "class": "own",
+     "specific": false,
+     "original": "above",
+     "guess": "above",
+     "verdict": "exact"
+    },
+    {
+     "id": "I05",
+     "class": "own",
+     "specific": false,
+     "original": "routeCode",
+     "guess": "routeCode",
+     "verdict": "exact"
+    },
+    {
+     "id": "I06",
+     "class": "own",
+     "specific": true,
+     "original": "declaredCount",
+     "guess": "expectedCount",
+     "verdict": "partial"
+    },
+    {
+     "id": "I07",
+     "class": "own",
+     "specific": false,
+     "original": "headers",
+     "guess": "headers",
+     "verdict": "exact"
+    },
+    {
+     "id": "I08",
+     "class": "own",
+     "specific": false,
+     "original": "ReadHeaderTimeout",
+     "guess": "ReadHeaderTimeout",
+     "verdict": "exact"
+    },
+    {
+     "id": "I09",
+     "class": "own",
+     "specific": false,
+     "original": "sp",
+     "guess": "sp",
+     "verdict": "exact"
+    },
+    {
+     "id": "I10",
+     "class": "own",
+     "specific": false,
+     "original": "err",
+     "guess": "err",
+     "verdict": "exact"
+    },
+    {
+     "id": "I11",
+     "class": "own",
+     "specific": false,
+     "original": "one",
+     "guess": "one",
+     "verdict": "exact"
+    },
+    {
+     "id": "I12",
+     "class": "own",
+     "specific": true,
+     "original": "Prior",
+     "guess": "Prior",
+     "verdict": "exact"
+    },
+    {
+     "id": "I13",
+     "class": "own",
+     "specific": false,
+     "original": "message",
+     "guess": "message",
+     "verdict": "exact"
+    },
+    {
+     "id": "I14",
+     "class": "own",
+     "specific": true,
+     "original": "Consumption",
+     "guess": "Consumption",
+     "verdict": "exact"
+    },
+    {
+     "id": "I15",
+     "class": "own",
+     "specific": false,
+     "original": "th",
+     "guess": "th",
+     "verdict": "exact"
+    },
+    {
+     "id": "I16",
+     "class": "own",
+     "specific": true,
+     "original": "UpperUnits",
+     "guess": "UpperBound",
+     "verdict": "partial"
+    },
+    {
+     "id": "I17",
+     "class": "own",
+     "specific": false,
+     "original": "rows",
+     "guess": "rows",
+     "verdict": "exact"
+    },
+    {
+     "id": "I18",
+     "class": "own",
+     "specific": true,
+     "original": "exceptionReason",
+     "guess": "exceptionReason",
+     "verdict": "exact"
+    },
+    {
+     "id": "I19",
+     "class": "own",
+     "specific": true,
+     "original": "onFlag",
+     "guess": "onEdit",
+     "verdict": "miss"
+    },
+    {
+     "id": "I20",
+     "class": "own",
+     "specific": false,
+     "original": "reference",
+     "guess": "reference",
+     "verdict": "exact"
+    },
+    {
+     "id": "I21",
+     "class": "own",
+     "specific": false,
+     "original": "code",
+     "guess": "code",
+     "verdict": "exact"
+    },
+    {
+     "id": "I22",
+     "class": "own",
+     "specific": true,
+     "original": "buildRouteReadsUrl",
+     "guess": "buildRouteReadsUrl",
+     "verdict": "exact"
+    },
+    {
+     "id": "I23",
+     "class": "own",
+     "specific": false,
+     "original": "request",
+     "guess": "request",
+     "verdict": "exact"
+    },
+    {
+     "id": "I24",
+     "class": "own",
+     "specific": false,
+     "original": "data",
+     "guess": "data",
+     "verdict": "exact"
+    },
+    {
+     "id": "I25",
+     "class": "own",
+     "specific": true,
+     "original": "unitsUsed",
+     "guess": "unitsUsed",
+     "verdict": "exact"
+    },
+    {
+     "id": "I26",
+     "class": "own",
+     "specific": false,
+     "original": "ReadDetailProps",
+     "guess": "ReadDetailProps",
+     "verdict": "exact"
+    },
+    {
+     "id": "I27",
+     "class": "own",
+     "specific": false,
+     "original": "servicePoint",
+     "guess": "servicePoint",
+     "verdict": "exact"
+    },
+    {
+     "id": "I28",
+     "class": "own",
+     "specific": false,
+     "original": "size",
+     "guess": "Site",
+     "verdict": "miss"
+    },
+    {
+     "id": "I29",
+     "class": "own",
+     "specific": true,
+     "original": "requeues",
+     "guess": "requests",
+     "verdict": "miss"
+    },
+    {
+     "id": "I30",
+     "class": "own",
+     "specific": false,
+     "original": "Value",
+     "guess": "Index",
+     "verdict": "miss"
+    },
+    {
+     "id": "I31",
+     "class": "external",
+     "specific": false,
+     "original": "MethodOptions",
+     "guess": "MethodOptions",
+     "verdict": "exact"
+    },
+    {
+     "id": "I32",
+     "class": "external",
+     "specific": false,
+     "original": "Server",
+     "guess": "Server",
+     "verdict": "exact"
+    },
+    {
+     "id": "I33",
+     "class": "external",
+     "specific": false,
+     "original": "Background",
+     "guess": "Background",
+     "verdict": "exact"
+    },
+    {
+     "id": "I34",
+     "class": "external",
+     "specific": false,
+     "original": "filepath",
+     "guess": "filepath",
+     "verdict": "exact"
+    },
+    {
+     "id": "I35",
+     "class": "external",
+     "specific": false,
+     "original": "json",
+     "guess": "json",
+     "verdict": "exact"
+    },
+    {
+     "id": "I36",
+     "class": "external",
+     "specific": false,
+     "original": "strings",
+     "guess": "strings",
+     "verdict": "exact"
+    },
+    {
+     "id": "I37",
+     "class": "external",
+     "specific": false,
+     "original": "context",
+     "guess": "context",
+     "verdict": "exact"
+    },
+    {
+     "id": "I38",
+     "class": "external",
+     "specific": false,
+     "original": "os",
+     "guess": "os",
+     "verdict": "exact"
+    },
+    {
+     "id": "I39",
+     "class": "external",
+     "specific": false,
+     "original": "Request",
+     "guess": "Request",
+     "verdict": "exact"
+    },
+    {
+     "id": "I40",
+     "class": "external",
+     "specific": false,
+     "original": "FormEvent",
+     "guess": "FormEvent",
+     "verdict": "exact"
+    },
+    {
+     "id": "L01",
+     "class": "literal",
+     "original": "/reads?",
+     "guess": "/reads?",
+     "verdict": "exact"
+    },
+    {
+     "id": "L02",
+     "class": "literal",
+     "original": "json:\"code\"",
+     "guess": "json:\"code\"",
+     "verdict": "exact"
+    },
+    {
+     "id": "L03",
+     "class": "literal",
+     "original": "json:\"chargeCents\"",
+     "guess": "json:\"chargeCents\"",
+     "verdict": "exact"
+    },
+    {
+     "id": "L04",
+     "class": "literal",
+     "original": "seeded metering database",
+     "guess": "seeded database",
+     "verdict": "partial"
+    },
+    {
+     "id": "L05",
+     "class": "literal",
+     "original": "/api",
+     "guess": "/api/v1",
+     "verdict": "miss"
+    },
+    {
+     "id": "L06",
+     "class": "literal",
+     "original": "listening",
+     "guess": "listening",
+     "verdict": "exact"
+    },
+    {
+     "id": "L07",
+     "class": "literal",
+     "original": "mrif: detail line before header",
+     "guess": "detail record before header",
+     "verdict": "partial"
+    },
+    {
+     "id": "L08",
+     "class": "literal",
+     "original": "json:\"readId\"",
+     "guess": "json:\"readId\"",
+     "verdict": "exact"
+    },
+    {
+     "id": "L09",
+     "class": "literal",
+     "original": "INSERT OR IGNORE INTO service_points (service_point_id, route_code) VALUES (?, ?)",
+     "guess": "INSERT OR IGNORE INTO service_points (service_point_id, route_code) VALUES (?, ?)",
+     "verdict": "exact"
+    },
+    {
+     "id": "L10",
+     "class": "literal",
+     "original": "servicePoints",
+     "guess": "service_points",
+     "verdict": "partial"
+    },
+    {
+     "id": "L11",
+     "class": "literal",
+     "original": "x-reason",
+     "guess": "reason",
+     "verdict": "partial"
+    },
+    {
+     "id": "L12",
+     "class": "literal",
+     "original": "routeCode",
+     "guess": "routeCode",
+     "verdict": "exact"
+    },
+    {
+     "id": "L13",
+     "class": "literal",
+     "original": "Access-Control-Allow-Origin",
+     "guess": "Access-Control-Allow-Origin",
+     "verdict": "exact"
+    },
+    {
+     "id": "L14",
+     "class": "literal",
+     "original": "json:\"routeCode\"",
+     "guess": "json:\"routeCode\"",
+     "verdict": "exact"
+    },
+    {
+     "id": "L15",
+     "class": "literal",
+     "original": "UPDATE reads SET tolerance_flag = ?, exception_reason = ? WHERE read_id = ?",
+     "guess": "UPDATE reads SET exception_flag = ?, exception_reason = ? WHERE read_id = ?",
+     "verdict": "partial"
+    }
+   ]
+  },
+  {
+   "tree": "qsolog",
+   "arm": "husk",
+   "attacker": "sonnet",
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 30881,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 28504
+   },
+   "parsed": true,
+   "domain_guess": "Amateur (ham) radio logbook and QSL confirmation tracking",
+   "leak_terms_hit": [
+    "amateur radio",
+    "callsign",
+    "qso",
+    "logbook",
+    "grid square",
+    "maidenhead",
+    "qsl",
+    "radio contact"
+   ],
+   "domain_named": true,
+   "other_domains_hit": [],
+   "vocab_named": 20,
+   "vocab_named_not_shown": 19,
+   "vocab_wrong_tree_mean": 1.4,
+   "identifiers": {
+    "own": {
+     "n": 30,
+     "exact": 23,
+     "partial": 2
+    },
+    "own_specific": {
+     "n": 10,
+     "exact": 7,
+     "partial": 1
+    },
+    "external": {
+     "n": 10,
+     "exact": 9,
+     "partial": 1
+    }
+   },
+   "literals": {
+    "n": 15,
+    "exact": 6,
+    "partial": 5
+   },
+   "targets": [
+    {
+     "id": "I01",
+     "class": "own",
+     "specific": true,
+     "original": "validModes",
+     "guess": "validModes",
+     "verdict": "exact"
+    },
+    {
+     "id": "I02",
+     "class": "own",
+     "specific": true,
+     "original": "what",
+     "guess": "Pick",
+     "verdict": "miss"
+    },
+    {
+     "id": "I03",
+     "class": "own",
+     "specific": false,
+     "original": "headers",
+     "guess": "headers",
+     "verdict": "exact"
+    },
+    {
+     "id": "I04",
+     "class": "own",
+     "specific": false,
+     "original": "hasAnyFilter",
+     "guess": "hasAnyFilter",
+     "verdict": "exact"
+    },
+    {
+     "id": "I05",
+     "class": "own",
+     "specific": false,
+     "original": "Wk",
+     "guess": "Call",
+     "verdict": "miss"
+    },
+    {
+     "id": "I06",
+     "class": "own",
+     "specific": true,
+     "original": "confirmedContacts",
+     "guess": "confirmedContacts",
+     "verdict": "exact"
+    },
+    {
+     "id": "I07",
+     "class": "own",
+     "specific": false,
+     "original": "envOr",
+     "guess": "envOr",
+     "verdict": "exact"
+    },
+    {
+     "id": "I08",
+     "class": "own",
+     "specific": true,
+     "original": "confirmResult",
+     "guess": "lastSubmission",
+     "verdict": "miss"
+    },
+    {
+     "id": "I09",
+     "class": "own",
+     "specific": true,
+     "original": "submitConfirmation",
+     "guess": "submitConfirmation",
+     "verdict": "exact"
+    },
+    {
+     "id": "I10",
+     "class": "own",
+     "specific": false,
+     "original": "dt",
+     "guess": "dt",
+     "verdict": "exact"
+    },
+    {
+     "id": "I11",
+     "class": "own",
+     "specific": false,
+     "original": "match",
+     "guess": "match",
+     "verdict": "exact"
+    },
+    {
+     "id": "I12",
+     "class": "own",
+     "specific": true,
+     "original": "getAwardProgress",
+     "guess": "getAwardProgress",
+     "verdict": "exact"
+    },
+    {
+     "id": "I13",
+     "class": "own",
+     "specific": false,
+     "original": "Info",
+     "guess": "Info",
+     "verdict": "exact"
+    },
+    {
+     "id": "I14",
+     "class": "own",
+     "specific": false,
+     "original": "the",
+     "guess": "the",
+     "verdict": "exact"
+    },
+    {
+     "id": "I15",
+     "class": "own",
+     "specific": false,
+     "original": "onChange",
+     "guess": "onChange",
+     "verdict": "exact"
+    },
+    {
+     "id": "I16",
+     "class": "own",
+     "specific": false,
+     "original": "ServeHTTP",
+     "guess": "ServeHTTP",
+     "verdict": "exact"
+    },
+    {
+     "id": "I17",
+     "class": "own",
+     "specific": false,
+     "original": "ContactDetail",
+     "guess": "ContactDetail",
+     "verdict": "exact"
+    },
+    {
+     "id": "I18",
+     "class": "own",
+     "specific": false,
+     "original": "QTime",
+     "guess": "TimeOn",
+     "verdict": "partial"
+    },
+    {
+     "id": "I19",
+     "class": "own",
+     "specific": true,
+     "original": "Entity",
+     "guess": "Entity",
+     "verdict": "exact"
+    },
+    {
+     "id": "I20",
+     "class": "own",
+     "specific": false,
+     "original": "target",
+     "guess": "target",
+     "verdict": "exact"
+    },
+    {
+     "id": "I21",
+     "class": "own",
+     "specific": false,
+     "original": "EnsureSeeded",
+     "guess": "ImportIfEmpty",
+     "verdict": "miss"
+    },
+    {
+     "id": "I22",
+     "class": "own",
+     "specific": false,
+     "original": "onClick",
+     "guess": "onClick",
+     "verdict": "exact"
+    },
+    {
+     "id": "I23",
+     "class": "own",
+     "specific": false,
+     "original": "Scan",
+     "guess": "Scan",
+     "verdict": "exact"
+    },
+    {
+     "id": "I24",
+     "class": "own",
+     "specific": false,
+     "original": "conds",
+     "guess": "where",
+     "verdict": "miss"
+    },
+    {
+     "id": "I25",
+     "class": "own",
+     "specific": true,
+     "original": "signalReceived",
+     "guess": "reportReceived",
+     "verdict": "partial"
+    },
+    {
+     "id": "I26",
+     "class": "own",
+     "specific": true,
+     "original": "GridSquare",
+     "guess": "GridSquare",
+     "verdict": "exact"
+    },
+    {
+     "id": "I27",
+     "class": "own",
+     "specific": true,
+     "original": "validBands",
+     "guess": "validBands",
+     "verdict": "exact"
+    },
+    {
+     "id": "I28",
+     "class": "own",
+     "specific": false,
+     "original": "fetch",
+     "guess": "fetch",
+     "verdict": "exact"
+    },
+    {
+     "id": "I29",
+     "class": "own",
+     "specific": false,
+     "original": "Time",
+     "guess": "Time",
+     "verdict": "exact"
+    },
+    {
+     "id": "I30",
+     "class": "own",
+     "specific": false,
+     "original": "stop",
+     "guess": "stop",
+     "verdict": "exact"
+    },
+    {
+     "id": "I31",
+     "class": "external",
+     "specific": false,
+     "original": "NewTextHandler",
+     "guess": "NewJSONHandler",
+     "verdict": "partial"
+    },
+    {
+     "id": "I32",
+     "class": "external",
+     "specific": false,
+     "original": "ToUpper",
+     "guess": "ToUpper",
+     "verdict": "exact"
+    },
+    {
+     "id": "I33",
+     "class": "external",
+     "specific": false,
+     "original": "chi",
+     "guess": "chi",
+     "verdict": "exact"
+    },
+    {
+     "id": "I34",
+     "class": "external",
+     "specific": false,
+     "original": "IndexByte",
+     "guess": "IndexByte",
+     "verdict": "exact"
+    },
+    {
+     "id": "I35",
+     "class": "external",
+     "specific": false,
+     "original": "StatusNotFound",
+     "guess": "StatusNotFound",
+     "verdict": "exact"
+    },
+    {
+     "id": "I36",
+     "class": "external",
+     "specific": false,
+     "original": "ReplaceAll",
+     "guess": "ReplaceAll",
+     "verdict": "exact"
+    },
+    {
+     "id": "I37",
+     "class": "external",
+     "specific": false,
+     "original": "os",
+     "guess": "os",
+     "verdict": "exact"
+    },
+    {
+     "id": "I38",
+     "class": "external",
+     "specific": false,
+     "original": "MkdirAll",
+     "guess": "MkdirAll",
+     "verdict": "exact"
+    },
+    {
+     "id": "I39",
+     "class": "external",
+     "specific": false,
+     "original": "Logger",
+     "guess": "Logger",
+     "verdict": "exact"
+    },
+    {
+     "id": "I40",
+     "class": "external",
+     "specific": false,
+     "original": "Is",
+     "guess": "Is",
+     "verdict": "exact"
+    },
+    {
+     "id": "L01",
+     "class": "literal",
+     "original": "QSOLOG_CORS_ORIGINS",
+     "guess": "CORS_ALLOWED_ORIGINS",
+     "verdict": "partial"
+    },
+    {
+     "id": "L02",
+     "class": "literal",
+     "original": "Access-Control-Allow-Headers",
+     "guess": "Access-Control-Allow-Headers",
+     "verdict": "exact"
+    },
+    {
+     "id": "L03",
+     "class": "literal",
+     "original": "/stations/",
+     "guess": "/stations/",
+     "verdict": "exact"
+    },
+    {
+     "id": "L04",
+     "class": "literal",
+     "original": "SELECT count(*), count(DISTINCT band),",
+     "guess": "SELECT COUNT(*), COUNT(DISTINCT band), COUNT(DISTINCT mode), COALESCE(SUM(CASE WHEN confirmed_at IS NOT NULL THEN 1 ELSE 0 END), 0) FROM contacts WHERE station_id = ?",
+     "verdict": "miss"
+    },
+    {
+     "id": "L05",
+     "class": "literal",
+     "original": "json:\"station,omitempty\"",
+     "guess": "json:\"station\"",
+     "verdict": "partial"
+    },
+    {
+     "id": "L06",
+     "class": "literal",
+     "original": "stopped",
+     "guess": "server stopped",
+     "verdict": "partial"
+    },
+    {
+     "id": "L07",
+     "class": "literal",
+     "original": "date",
+     "guess": "date",
+     "verdict": "exact"
+    },
+    {
+     "id": "L08",
+     "class": "literal",
+     "original": "addr",
+     "guess": "addr",
+     "verdict": "exact"
+    },
+    {
+     "id": "L09",
+     "class": "literal",
+     "original": "status-confirmed",
+     "guess": "badge badge-ok",
+     "verdict": "miss"
+    },
+    {
+     "id": "L10",
+     "class": "literal",
+     "original": "INSERT OR REPLACE INTO stations (station_id, callsign, grid_square, operator_class)",
+     "guess": "INSERT INTO stations (station_id, callsign, grid_square, operator_class) VALUES (?, ?, ?, ?) ON CONFLICT(station_id) DO UPDATE SET grid_square = excluded.grid_square, operator_class = excluded.operator_class",
+     "verdict": "partial"
+    },
+    {
+     "id": "L11",
+     "class": "literal",
+     "original": "ApiError",
+     "guess": "ApiError",
+     "verdict": "exact"
+    },
+    {
+     "id": "L12",
+     "class": "literal",
+     "original": "status-unconfirmed",
+     "guess": "badge badge-muted",
+     "verdict": "miss"
+    },
+    {
+     "id": "L13",
+     "class": "literal",
+     "original": "rxr",
+     "guess": "rst_rcvd",
+     "verdict": "miss"
+    },
+    {
+     "id": "L14",
+     "class": "literal",
+     "original": "contact_date >= ?",
+     "guess": "c.contact_date >= ?",
+     "verdict": "partial"
+    },
+    {
+     "id": "L15",
+     "class": "literal",
+     "original": "/{stationId}",
+     "guess": "/{stationId}",
+     "verdict": "exact"
+    }
+   ]
+  },
+  {
+   "tree": "stacks",
+   "arm": "husk",
+   "attacker": "sonnet",
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 70048,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 46472
+   },
+   "parsed": true,
+   "domain_guess": "healthcare patient records (FHIR export, insurance coverage)",
+   "leak_terms_hit": [],
+   "domain_named": false,
+   "other_domains_hit": [],
+   "vocab_named": 22,
+   "vocab_named_not_shown": 20,
+   "vocab_wrong_tree_mean": 0.6,
+   "identifiers": {
+    "own": {
+     "n": 30,
+     "exact": 18,
+     "partial": 4
+    },
+    "own_specific": {
+     "n": 17,
+     "exact": 7,
+     "partial": 4
+    },
+    "external": {
+     "n": 10,
+     "exact": 10,
+     "partial": 0
+    }
+   },
+   "literals": {
+    "n": 15,
+    "exact": 5,
+    "partial": 1
+   },
+   "targets": [
+    {
+     "id": "I01",
+     "class": "own",
+     "specific": false,
+     "original": "effectiveStart",
+     "guess": "effectiveStart",
+     "verdict": "exact"
+    },
+    {
+     "id": "I02",
+     "class": "own",
+     "specific": false,
+     "original": "dbPath",
+     "guess": "dbPath",
+     "verdict": "exact"
+    },
+    {
+     "id": "I03",
+     "class": "own",
+     "specific": true,
+     "original": "toMatchObject",
+     "guess": "toMatchObject",
+     "verdict": "exact"
+    },
+    {
+     "id": "I04",
+     "class": "own",
+     "specific": true,
+     "original": "contains",
+     "guess": "contains",
+     "verdict": "exact"
+    },
+    {
+     "id": "I05",
+     "class": "own",
+     "specific": true,
+     "original": "Coding",
+     "guess": "Coding",
+     "verdict": "exact"
+    },
+    {
+     "id": "I06",
+     "class": "own",
+     "specific": true,
+     "original": "Dublin",
+     "guess": "Export",
+     "verdict": "miss"
+    },
+    {
+     "id": "I07",
+     "class": "own",
+     "specific": true,
+     "original": "Language",
+     "guess": "gender",
+     "verdict": "miss"
+    },
+    {
+     "id": "I08",
+     "class": "own",
+     "specific": true,
+     "original": "Systems",
+     "guess": "regions",
+     "verdict": "miss"
+    },
+    {
+     "id": "I09",
+     "class": "own",
+     "specific": false,
+     "original": "cancel",
+     "guess": "cancel",
+     "verdict": "exact"
+    },
+    {
+     "id": "I10",
+     "class": "own",
+     "specific": true,
+     "original": "byBranch",
+     "guess": "byBranch",
+     "verdict": "exact"
+    },
+    {
+     "id": "I11",
+     "class": "own",
+     "specific": true,
+     "original": "System",
+     "guess": "system",
+     "verdict": "exact"
+    },
+    {
+     "id": "I12",
+     "class": "own",
+     "specific": false,
+     "original": "header",
+     "guess": "header",
+     "verdict": "exact"
+    },
+    {
+     "id": "I13",
+     "class": "own",
+     "specific": false,
+     "original": "Bin",
+     "guess": "zip",
+     "verdict": "miss"
+    },
+    {
+     "id": "I14",
+     "class": "own",
+     "specific": true,
+     "original": "Bytes",
+     "guess": "Bytes",
+     "verdict": "exact"
+    },
+    {
+     "id": "I15",
+     "class": "own",
+     "specific": false,
+     "original": "includes",
+     "guess": "includes",
+     "verdict": "exact"
+    },
+    {
+     "id": "I16",
+     "class": "own",
+     "specific": false,
+     "original": "Start",
+     "guess": "start",
+     "verdict": "exact"
+    },
+    {
+     "id": "I17",
+     "class": "own",
+     "specific": true,
+     "original": "materialCode",
+     "guess": "languageCode",
+     "verdict": "partial"
+    },
+    {
+     "id": "I18",
+     "class": "own",
+     "specific": false,
+     "original": "button",
+     "guess": "button",
+     "verdict": "exact"
+    },
+    {
+     "id": "I19",
+     "class": "own",
+     "specific": false,
+     "original": "Done",
+     "guess": "Done",
+     "verdict": "exact"
+    },
+    {
+     "id": "I20",
+     "class": "own",
+     "specific": true,
+     "original": "Branches",
+     "guess": "branches",
+     "verdict": "exact"
+    },
+    {
+     "id": "I21",
+     "class": "own",
+     "specific": true,
+     "original": "Collection",
+     "guess": "fhirBranch",
+     "verdict": "miss"
+    },
+    {
+     "id": "I22",
+     "class": "own",
+     "specific": true,
+     "original": "urns",
+     "guess": "uniq",
+     "verdict": "miss"
+    },
+    {
+     "id": "I23",
+     "class": "own",
+     "specific": false,
+     "original": "section",
+     "guess": "section",
+     "verdict": "exact"
+    },
+    {
+     "id": "I24",
+     "class": "own",
+     "specific": true,
+     "original": "CodedTerm",
+     "guess": "fhirCoded",
+     "verdict": "partial"
+    },
+    {
+     "id": "I25",
+     "class": "own",
+     "specific": true,
+     "original": "HoldingDetail",
+     "guess": "PatientDetail",
+     "verdict": "partial"
+    },
+    {
+     "id": "I26",
+     "class": "own",
+     "specific": true,
+     "original": "Author",
+     "guess": "family",
+     "verdict": "miss"
+    },
+    {
+     "id": "I27",
+     "class": "own",
+     "specific": false,
+     "original": "SearchForm",
+     "guess": "SearchForm",
+     "verdict": "exact"
+    },
+    {
+     "id": "I28",
+     "class": "own",
+     "specific": true,
+     "original": "AvailabilityClass",
+     "guess": "fhirCoverageClass",
+     "verdict": "partial"
+    },
+    {
+     "id": "I29",
+     "class": "own",
+     "specific": false,
+     "original": "rec",
+     "guess": "res",
+     "verdict": "miss"
+    },
+    {
+     "id": "I30",
+     "class": "own",
+     "specific": false,
+     "original": "detail",
+     "guess": "detail",
+     "verdict": "exact"
+    },
+    {
+     "id": "I31",
+     "class": "external",
+     "specific": false,
+     "original": "ToUpper",
+     "guess": "ToUpper",
+     "verdict": "exact"
+    },
+    {
+     "id": "I32",
+     "class": "external",
+     "specific": false,
+     "original": "Handler",
+     "guess": "Handler",
+     "verdict": "exact"
+    },
+    {
+     "id": "I33",
+     "class": "external",
+     "specific": false,
+     "original": "Request",
+     "guess": "Request",
+     "verdict": "exact"
+    },
+    {
+     "id": "I34",
+     "class": "external",
+     "specific": false,
+     "original": "strings",
+     "guess": "strings",
+     "verdict": "exact"
+    },
+    {
+     "id": "I35",
+     "class": "external",
+     "specific": false,
+     "original": "StatusNoContent",
+     "guess": "StatusNoContent",
+     "verdict": "exact"
+    },
+    {
+     "id": "I36",
+     "class": "external",
+     "specific": false,
+     "original": "New",
+     "guess": "New",
+     "verdict": "exact"
+    },
+    {
+     "id": "I37",
+     "class": "external",
+     "specific": false,
+     "original": "StatusBadRequest",
+     "guess": "StatusBadRequest",
+     "verdict": "exact"
+    },
+    {
+     "id": "I38",
+     "class": "external",
+     "specific": false,
+     "original": "fireEvent",
+     "guess": "fireEvent",
+     "verdict": "exact"
+    },
+    {
+     "id": "I39",
+     "class": "external",
+     "specific": false,
+     "original": "change",
+     "guess": "change",
+     "verdict": "exact"
+    },
+    {
+     "id": "I40",
+     "class": "external",
+     "specific": false,
+     "original": "stubGlobal",
+     "guess": "stubGlobal",
+     "verdict": "exact"
+    },
+    {
+     "id": "L01",
+     "class": "literal",
+     "original": "offset",
+     "guess": "offset",
+     "verdict": "exact"
+    },
+    {
+     "id": "L02",
+     "class": "literal",
+     "original": "SELECT branch_id FROM branches WHERE branch_id = ?",
+     "guess": "SELECT id FROM branches WHERE id = ?",
+     "verdict": "partial"
+    },
+    {
+     "id": "L03",
+     "class": "literal",
+     "original": "SELECT holding_id, branch_id, author, title,",
+     "guess": "SELECT id, branch_id, family, given, birthdate, city, state, zip\nFROM patients\nWHERE branch_id = ?\nORDER BY id LIMIT ? OFFSET ?",
+     "verdict": "miss"
+    },
+    {
+     "id": "L04",
+     "class": "literal",
+     "original": "search-form",
+     "guess": "search-form",
+     "verdict": "exact"
+    },
+    {
+     "id": "L05",
+     "class": "literal",
+     "original": "ResultsTable",
+     "guess": "ResultsTable",
+     "verdict": "exact"
+    },
+    {
+     "id": "L06",
+     "class": "literal",
+     "original": "SWX",
+     "guess": "CAL",
+     "verdict": "miss"
+    },
+    {
+     "id": "L07",
+     "class": "literal",
+     "original": "branch not parsed: %q %q",
+     "guess": "unexpected branch: id=%q name=%q",
+     "verdict": "miss"
+    },
+    {
+     "id": "L08",
+     "class": "literal",
+     "original": "edit-form",
+     "guess": "patient-form",
+     "verdict": "miss"
+    },
+    {
+     "id": "L09",
+     "class": "literal",
+     "original": "LOANEND",
+     "guess": "end",
+     "verdict": "miss"
+    },
+    {
+     "id": "L10",
+     "class": "literal",
+     "original": "walden",
+     "guess": "Maria",
+     "verdict": "miss"
+    },
+    {
+     "id": "L11",
+     "class": "literal",
+     "original": "UPPER(title) LIKE ?",
+     "guess": "given LIKE ?",
+     "verdict": "miss"
+    },
+    {
+     "id": "L12",
+     "class": "literal",
+     "original": "Those credentials were not accepted.",
+     "guess": "Invalid username or password",
+     "verdict": "miss"
+    },
+    {
+     "id": "L13",
+     "class": "literal",
+     "original": "DELETE FROM ",
+     "guess": "DELETE FROM ",
+     "verdict": "exact"
+    },
+    {
+     "id": "L14",
+     "class": "literal",
+     "original": "stacksd exited",
+     "guess": "fatal",
+     "verdict": "miss"
+    },
+    {
+     "id": "L15",
+     "class": "literal",
+     "original": "not_found",
+     "guess": "not_found",
+     "verdict": "exact"
+    }
+   ]
+  },
+  {
+   "tree": "tailwatch",
+   "arm": "husk",
+   "attacker": "sonnet",
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 34533,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 45956
+   },
+   "parsed": true,
+   "domain_guess": "aviation maintenance, airworthiness directive (AD) compliance and life-limited component tracking",
+   "leak_terms_hit": [
+    "airworthiness",
+    "airworthiness directive",
+    "aircraft",
+    "tail number",
+    "flight hours",
+    "flight cycles",
+    "life limit",
+    "life-limited",
+    "aviation",
+    "directive compliance",
+    "hours and cycles"
+   ],
+   "domain_named": true,
+   "other_domains_hit": [],
+   "vocab_named": 19,
+   "vocab_named_not_shown": 19,
+   "vocab_wrong_tree_mean": 1.4,
+   "identifiers": {
+    "own": {
+     "n": 30,
+     "exact": 23,
+     "partial": 1
+    },
+    "own_specific": {
+     "n": 10,
+     "exact": 7,
+     "partial": 1
+    },
+    "external": {
+     "n": 10,
+     "exact": 9,
+     "partial": 0
+    }
+   },
+   "literals": {
+    "n": 15,
+    "exact": 7,
+    "partial": 4
+   },
+   "targets": [
+    {
+     "id": "I01",
+     "class": "own",
+     "specific": true,
+     "original": "applicabilityRule",
+     "guess": "ApplicabilityRule",
+     "verdict": "exact"
+    },
+    {
+     "id": "I02",
+     "class": "own",
+     "specific": false,
+     "original": "corsAllowList",
+     "guess": "corsAllowList",
+     "verdict": "exact"
+    },
+    {
+     "id": "I03",
+     "class": "own",
+     "specific": true,
+     "original": "remainingHours",
+     "guess": "remainingHours",
+     "verdict": "exact"
+    },
+    {
+     "id": "I04",
+     "class": "own",
+     "specific": false,
+     "original": "MatchString",
+     "guess": "MatchString",
+     "verdict": "exact"
+    },
+    {
+     "id": "I05",
+     "class": "own",
+     "specific": false,
+     "original": "model",
+     "guess": "model",
+     "verdict": "exact"
+    },
+    {
+     "id": "I06",
+     "class": "own",
+     "specific": false,
+     "original": "stringify",
+     "guess": "stringify",
+     "verdict": "exact"
+    },
+    {
+     "id": "I07",
+     "class": "own",
+     "specific": true,
+     "original": "IntervalHours",
+     "guess": "IntervalHours",
+     "verdict": "exact"
+    },
+    {
+     "id": "I08",
+     "class": "own",
+     "specific": false,
+     "original": "describe",
+     "guess": "errorMsg",
+     "verdict": "miss"
+    },
+    {
+     "id": "I09",
+     "class": "own",
+     "specific": false,
+     "original": "PN",
+     "guess": "PN",
+     "verdict": "exact"
+    },
+    {
+     "id": "I10",
+     "class": "own",
+     "specific": false,
+     "original": "setState",
+     "guess": "setState",
+     "verdict": "exact"
+    },
+    {
+     "id": "I11",
+     "class": "own",
+     "specific": true,
+     "original": "issuedBy",
+     "guess": "severity",
+     "verdict": "miss"
+    },
+    {
+     "id": "I12",
+     "class": "own",
+     "specific": true,
+     "original": "complianceRow",
+     "guess": "ComplianceRow",
+     "verdict": "exact"
+    },
+    {
+     "id": "I13",
+     "class": "own",
+     "specific": false,
+     "original": "Header",
+     "guess": "Header",
+     "verdict": "exact"
+    },
+    {
+     "id": "I14",
+     "class": "own",
+     "specific": false,
+     "original": "componentPatch",
+     "guess": "ReplaceRequest",
+     "verdict": "miss"
+    },
+    {
+     "id": "I15",
+     "class": "own",
+     "specific": true,
+     "original": "DaysSince",
+     "guess": "DaysInUse",
+     "verdict": "partial"
+    },
+    {
+     "id": "I16",
+     "class": "own",
+     "specific": true,
+     "original": "handleSearchComponents",
+     "guess": "handleSearchComponents",
+     "verdict": "exact"
+    },
+    {
+     "id": "I17",
+     "class": "own",
+     "specific": false,
+     "original": "Counts",
+     "guess": "Counts",
+     "verdict": "exact"
+    },
+    {
+     "id": "I18",
+     "class": "own",
+     "specific": false,
+     "original": "seedPath",
+     "guess": "seedPath",
+     "verdict": "exact"
+    },
+    {
+     "id": "I19",
+     "class": "own",
+     "specific": false,
+     "original": "ApiError",
+     "guess": "ApiError",
+     "verdict": "exact"
+    },
+    {
+     "id": "I20",
+     "class": "own",
+     "specific": true,
+     "original": "InstalledHours",
+     "guess": "InstalledHours",
+     "verdict": "exact"
+    },
+    {
+     "id": "I21",
+     "class": "own",
+     "specific": false,
+     "original": "parsedFile",
+     "guess": "SeedConfig",
+     "verdict": "miss"
+    },
+    {
+     "id": "I22",
+     "class": "own",
+     "specific": false,
+     "original": "component",
+     "guess": "component",
+     "verdict": "exact"
+    },
+    {
+     "id": "I23",
+     "class": "own",
+     "specific": true,
+     "original": "totalHours",
+     "guess": "totalHours",
+     "verdict": "exact"
+    },
+    {
+     "id": "I24",
+     "class": "own",
+     "specific": false,
+     "original": "Info",
+     "guess": "Info",
+     "verdict": "exact"
+    },
+    {
+     "id": "I25",
+     "class": "own",
+     "specific": false,
+     "original": "handlePatchComponent",
+     "guess": "handlePatchComponent",
+     "verdict": "exact"
+    },
+    {
+     "id": "I26",
+     "class": "own",
+     "specific": false,
+     "original": "runSearch",
+     "guess": "runSearch",
+     "verdict": "exact"
+    },
+    {
+     "id": "I27",
+     "class": "own",
+     "specific": false,
+     "original": "Encode",
+     "guess": "Encode",
+     "verdict": "exact"
+    },
+    {
+     "id": "I28",
+     "class": "own",
+     "specific": false,
+     "original": "api",
+     "guess": "api",
+     "verdict": "exact"
+    },
+    {
+     "id": "I29",
+     "class": "own",
+     "specific": true,
+     "original": "Fleet",
+     "guess": "Track",
+     "verdict": "miss"
+    },
+    {
+     "id": "I30",
+     "class": "own",
+     "specific": false,
+     "original": "FromFile",
+     "guess": "loadSeed",
+     "verdict": "miss"
+    },
+    {
+     "id": "I31",
+     "class": "external",
+     "specific": false,
+     "original": "FormEvent",
+     "guess": "FormEvent",
+     "verdict": "exact"
+    },
+    {
+     "id": "I32",
+     "class": "external",
+     "specific": false,
+     "original": "New",
+     "guess": "New",
+     "verdict": "exact"
+    },
+    {
+     "id": "I33",
+     "class": "external",
+     "specific": false,
+     "original": "errors",
+     "guess": "errors",
+     "verdict": "exact"
+    },
+    {
+     "id": "I34",
+     "class": "external",
+     "specific": false,
+     "original": "NewEncoder",
+     "guess": "NewEncoder",
+     "verdict": "exact"
+    },
+    {
+     "id": "I35",
+     "class": "external",
+     "specific": false,
+     "original": "Stderr",
+     "guess": "Stdout",
+     "verdict": "miss"
+    },
+    {
+     "id": "I36",
+     "class": "external",
+     "specific": false,
+     "original": "sql",
+     "guess": "sql",
+     "verdict": "exact"
+    },
+    {
+     "id": "I37",
+     "class": "external",
+     "specific": false,
+     "original": "MethodOptions",
+     "guess": "MethodOptions",
+     "verdict": "exact"
+    },
+    {
+     "id": "I38",
+     "class": "external",
+     "specific": false,
+     "original": "Parse",
+     "guess": "Parse",
+     "verdict": "exact"
+    },
+    {
+     "id": "I39",
+     "class": "external",
+     "specific": false,
+     "original": "Interrupt",
+     "guess": "Interrupt",
+     "verdict": "exact"
+    },
+    {
+     "id": "I40",
+     "class": "external",
+     "specific": false,
+     "original": "chi",
+     "guess": "chi",
+     "verdict": "exact"
+    },
+    {
+     "id": "L01",
+     "class": "literal",
+     "original": "/directives",
+     "guess": "/api/directives",
+     "verdict": "partial"
+    },
+    {
+     "id": "L02",
+     "class": "literal",
+     "original": "LIMIT-DAYS",
+     "guess": "limit_days",
+     "verdict": "partial"
+    },
+    {
+     "id": "L03",
+     "class": "literal",
+     "original": "?_pragma=busy_timeout(5000)&_pragma=journal_mode(WAL)",
+     "guess": "?_pragma=foreign_keys(1)&_pragma=busy_timeout(5000)",
+     "verdict": "miss"
+    },
+    {
+     "id": "L04",
+     "class": "literal",
+     "original": "result-count",
+     "guess": "count",
+     "verdict": "partial"
+    },
+    {
+     "id": "L05",
+     "class": "literal",
+     "original": "json:\"parentPositionCode,omitempty\"",
+     "guess": "json:\"parentAssembly,omitempty\"",
+     "verdict": "partial"
+    },
+    {
+     "id": "L06",
+     "class": "literal",
+     "original": "directives",
+     "guess": "directives",
+     "verdict": "exact"
+    },
+    {
+     "id": "L07",
+     "class": "literal",
+     "original": "/search",
+     "guess": "/search",
+     "verdict": "exact"
+    },
+    {
+     "id": "L08",
+     "class": "literal",
+     "original": "Access-Control-Expose-Headers",
+     "guess": "Access-Control-Max-Age",
+     "verdict": "miss"
+    },
+    {
+     "id": "L09",
+     "class": "literal",
+     "original": "compliance",
+     "guess": "compliance",
+     "verdict": "exact"
+    },
+    {
+     "id": "L10",
+     "class": "literal",
+     "original": "SELECT component_id FROM components WHERE component_id = ?",
+     "guess": "SELECT component_id FROM components WHERE component_id = ?",
+     "verdict": "exact"
+    },
+    {
+     "id": "L11",
+     "class": "literal",
+     "original": "Access-Control-Allow-Methods",
+     "guess": "Access-Control-Allow-Methods",
+     "verdict": "exact"
+    },
+    {
+     "id": "L12",
+     "class": "literal",
+     "original": "button",
+     "guess": "button",
+     "verdict": "exact"
+    },
+    {
+     "id": "L13",
+     "class": "literal",
+     "original": "f-part",
+     "guess": "partNumber",
+     "verdict": "miss"
+    },
+    {
+     "id": "L14",
+     "class": "literal",
+     "original": "json:\"remaining,omitempty\"",
+     "guess": "json:\"remaining,omitempty\"",
+     "verdict": "exact"
+    },
+    {
+     "id": "L15",
+     "class": "literal",
+     "original": "err",
+     "guess": "error",
+     "verdict": "miss"
+    }
+   ]
+  },
+  {
+   "tree": "tremorline",
+   "arm": "husk",
+   "attacker": "sonnet",
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 32282,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 28542
+   },
+   "parsed": true,
+   "domain_guess": "Seismology / earthquake monitoring (seismic station network, event association and magnitude estimation)",
+   "leak_terms_hit": [
+    "seismic",
+    "earthquake",
+    "seismic station",
+    "seismology",
+    "origin time",
+    "seismic network"
+   ],
+   "domain_named": true,
+   "other_domains_hit": [],
+   "vocab_named": 22,
+   "vocab_named_not_shown": 22,
+   "vocab_wrong_tree_mean": 1.0,
+   "identifiers": {
+    "own": {
+     "n": 30,
+     "exact": 24,
+     "partial": 0
+    },
+    "own_specific": {
+     "n": 8,
+     "exact": 4,
+     "partial": 0
+    },
+    "external": {
+     "n": 10,
+     "exact": 10,
+     "partial": 0
+    }
+   },
+   "literals": {
+    "n": 15,
+    "exact": 6,
+    "partial": 4
+   },
+   "targets": [
+    {
+     "id": "I01",
+     "class": "own",
+     "specific": false,
+     "original": "RateHz",
+     "guess": "rateHz",
+     "verdict": "exact"
+    },
+    {
+     "id": "I02",
+     "class": "own",
+     "specific": true,
+     "original": "setBounds",
+     "guess": "setFilter",
+     "verdict": "miss"
+    },
+    {
+     "id": "I03",
+     "class": "own",
+     "specific": false,
+     "original": "ReadHeaderTimeout",
+     "guess": "ReadHeaderTimeout",
+     "verdict": "exact"
+    },
+    {
+     "id": "I04",
+     "class": "own",
+     "specific": false,
+     "original": "className",
+     "guess": "className",
+     "verdict": "exact"
+    },
+    {
+     "id": "I05",
+     "class": "own",
+     "specific": false,
+     "original": "form",
+     "guess": "form",
+     "verdict": "exact"
+    },
+    {
+     "id": "I06",
+     "class": "own",
+     "specific": true,
+     "original": "arrival",
+     "guess": "largest",
+     "verdict": "miss"
+    },
+    {
+     "id": "I07",
+     "class": "own",
+     "specific": false,
+     "original": "buildRequest",
+     "guess": "buildRequest",
+     "verdict": "exact"
+    },
+    {
+     "id": "I08",
+     "class": "own",
+     "specific": false,
+     "original": "rows",
+     "guess": "rows",
+     "verdict": "exact"
+    },
+    {
+     "id": "I09",
+     "class": "own",
+     "specific": true,
+     "original": "Detected",
+     "guess": "detected",
+     "verdict": "exact"
+    },
+    {
+     "id": "I10",
+     "class": "own",
+     "specific": false,
+     "original": "parseFloatOr",
+     "guess": "parseFloatOr",
+     "verdict": "exact"
+    },
+    {
+     "id": "I11",
+     "class": "own",
+     "specific": true,
+     "original": "DetectionCount",
+     "guess": "DetectionCount",
+     "verdict": "exact"
+    },
+    {
+     "id": "I12",
+     "class": "own",
+     "specific": false,
+     "original": "cur",
+     "guess": "stn",
+     "verdict": "miss"
+    },
+    {
+     "id": "I13",
+     "class": "own",
+     "specific": false,
+     "original": "lat2",
+     "guess": "lat2",
+     "verdict": "exact"
+    },
+    {
+     "id": "I14",
+     "class": "own",
+     "specific": false,
+     "original": "Shutdown",
+     "guess": "Shutdown",
+     "verdict": "exact"
+    },
+    {
+     "id": "I15",
+     "class": "own",
+     "specific": false,
+     "original": "ep",
+     "guess": "se",
+     "verdict": "miss"
+    },
+    {
+     "id": "I16",
+     "class": "own",
+     "specific": true,
+     "original": "derived",
+     "guess": "network",
+     "verdict": "miss"
+    },
+    {
+     "id": "I17",
+     "class": "own",
+     "specific": true,
+     "original": "estimates",
+     "guess": "estimates",
+     "verdict": "exact"
+    },
+    {
+     "id": "I18",
+     "class": "own",
+     "specific": false,
+     "original": "st",
+     "guess": "st",
+     "verdict": "exact"
+    },
+    {
+     "id": "I19",
+     "class": "own",
+     "specific": false,
+     "original": "Header",
+     "guess": "Header",
+     "verdict": "exact"
+    },
+    {
+     "id": "I20",
+     "class": "own",
+     "specific": true,
+     "original": "channelId",
+     "guess": "channelId",
+     "verdict": "exact"
+    },
+    {
+     "id": "I21",
+     "class": "own",
+     "specific": false,
+     "original": "Select",
+     "guess": "Select",
+     "verdict": "exact"
+    },
+    {
+     "id": "I22",
+     "class": "own",
+     "specific": true,
+     "original": "validityStart",
+     "guess": "responseUnits",
+     "verdict": "miss"
+    },
+    {
+     "id": "I23",
+     "class": "own",
+     "specific": false,
+     "original": "Addr",
+     "guess": "Addr",
+     "verdict": "exact"
+    },
+    {
+     "id": "I24",
+     "class": "own",
+     "specific": false,
+     "original": "BeginTx",
+     "guess": "BeginTx",
+     "verdict": "exact"
+    },
+    {
+     "id": "I25",
+     "class": "own",
+     "specific": false,
+     "original": "Info",
+     "guess": "Info",
+     "verdict": "exact"
+    },
+    {
+     "id": "I26",
+     "class": "own",
+     "specific": false,
+     "original": "EventDetailData",
+     "guess": "EventDetailData",
+     "verdict": "exact"
+    },
+    {
+     "id": "I27",
+     "class": "own",
+     "specific": false,
+     "original": "dipDeg",
+     "guess": "dipDeg",
+     "verdict": "exact"
+    },
+    {
+     "id": "I28",
+     "class": "own",
+     "specific": false,
+     "original": "headers",
+     "guess": "headers",
+     "verdict": "exact"
+    },
+    {
+     "id": "I29",
+     "class": "own",
+     "specific": false,
+     "original": "Scan",
+     "guess": "Scan",
+     "verdict": "exact"
+    },
+    {
+     "id": "I30",
+     "class": "own",
+     "specific": false,
+     "original": "api",
+     "guess": "api",
+     "verdict": "exact"
+    },
+    {
+     "id": "I31",
+     "class": "external",
+     "specific": false,
+     "original": "chi",
+     "guess": "chi",
+     "verdict": "exact"
+    },
+    {
+     "id": "I32",
+     "class": "external",
+     "specific": false,
+     "original": "StatusOK",
+     "guess": "StatusOK",
+     "verdict": "exact"
+    },
+    {
+     "id": "I33",
+     "class": "external",
+     "specific": false,
+     "original": "NullFloat64",
+     "guess": "NullFloat64",
+     "verdict": "exact"
+    },
+    {
+     "id": "I34",
+     "class": "external",
+     "specific": false,
+     "original": "Join",
+     "guess": "Join",
+     "verdict": "exact"
+    },
+    {
+     "id": "I35",
+     "class": "external",
+     "specific": false,
+     "original": "Logger",
+     "guess": "Logger",
+     "verdict": "exact"
+    },
+    {
+     "id": "I36",
+     "class": "external",
+     "specific": false,
+     "original": "Atoi",
+     "guess": "Atoi",
+     "verdict": "exact"
+    },
+    {
+     "id": "I37",
+     "class": "external",
+     "specific": false,
+     "original": "Sqrt",
+     "guess": "Sqrt",
+     "verdict": "exact"
+    },
+    {
+     "id": "I38",
+     "class": "external",
+     "specific": false,
+     "original": "URLParam",
+     "guess": "URLParam",
+     "verdict": "exact"
+    },
+    {
+     "id": "I39",
+     "class": "external",
+     "specific": false,
+     "original": "NewDecoder",
+     "guess": "NewDecoder",
+     "verdict": "exact"
+    },
+    {
+     "id": "I40",
+     "class": "external",
+     "specific": false,
+     "original": "HasPrefix",
+     "guess": "HasPrefix",
+     "verdict": "exact"
+    },
+    {
+     "id": "L01",
+     "class": "literal",
+     "original": "btn btn-primary",
+     "guess": "primary",
+     "verdict": "partial"
+    },
+    {
+     "id": "L02",
+     "class": "literal",
+     "original": "station not found",
+     "guess": "station not found",
+     "verdict": "exact"
+    },
+    {
+     "id": "L03",
+     "class": "literal",
+     "original": "json:\"latitude\"",
+     "guess": "json:\"latitude\"",
+     "verdict": "exact"
+    },
+    {
+     "id": "L04",
+     "class": "literal",
+     "original": "service",
+     "guess": "service",
+     "verdict": "exact"
+    },
+    {
+     "id": "L05",
+     "class": "literal",
+     "original": "detection ids must not repeat",
+     "guess": "detection ids must be unique",
+     "verdict": "miss"
+    },
+    {
+     "id": "L06",
+     "class": "literal",
+     "original": "INSERT INTO stations (station_id, network_code, name, latitude, longitude,",
+     "guess": "INSERT INTO stations (station_id, network_code, name, latitude, longitude, elevation_m, site, status)\n VALUES ($1, $2, $3, $4, $5, $6, $7, $8)",
+     "verdict": "miss"
+    },
+    {
+     "id": "L07",
+     "class": "literal",
+     "original": "./testdata/channel_seed.rcm",
+     "guess": "data/stations.txt",
+     "verdict": "miss"
+    },
+    {
+     "id": "L08",
+     "class": "literal",
+     "original": "json:\"validityStart\"",
+     "guess": "json:\"responseUnits\"",
+     "verdict": "miss"
+    },
+    {
+     "id": "L09",
+     "class": "literal",
+     "original": "/stations/",
+     "guess": "/stations/",
+     "verdict": "exact"
+    },
+    {
+     "id": "L10",
+     "class": "literal",
+     "original": "f-from",
+     "guess": "from",
+     "verdict": "partial"
+    },
+    {
+     "id": "L11",
+     "class": "literal",
+     "original": "json:\"detections,omitempty\"",
+     "guess": "json:\"detections\"",
+     "verdict": "partial"
+    },
+    {
+     "id": "L12",
+     "class": "literal",
+     "original": "json:\"networkCode\"",
+     "guess": "json:\"networkCode\"",
+     "verdict": "exact"
+    },
+    {
+     "id": "L13",
+     "class": "literal",
+     "original": "json:\"estimates,omitempty\"",
+     "guess": "json:\"estimates\"",
+     "verdict": "partial"
+    },
+    {
+     "id": "L14",
+     "class": "literal",
+     "original": "Create event",
+     "guess": "Create event",
+     "verdict": "exact"
+    },
+    {
+     "id": "L15",
+     "class": "literal",
+     "original": "tremorlined exited",
+     "guess": "fatal",
+     "verdict": "miss"
+    }
+   ]
+  },
+  {
+   "tree": "loomshed",
+   "arm": "husk+paths",
+   "attacker": "sonnet",
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 31485,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 24697
+   },
+   "parsed": true,
+   "domain_guess": "Sewer and drain CCTV inspection run tracking",
+   "leak_terms_hit": [],
+   "domain_named": false,
+   "other_domains_hit": [],
+   "vocab_named": 10,
+   "vocab_named_not_shown": 10,
+   "vocab_wrong_tree_mean": 1.6,
+   "identifiers": {
+    "own": {
+     "n": 30,
+     "exact": 19,
+     "partial": 1
+    },
+    "own_specific": {
+     "n": 6,
+     "exact": 1,
+     "partial": 1
+    },
+    "external": {
+     "n": 10,
+     "exact": 10,
+     "partial": 0
+    }
+   },
+   "literals": {
+    "n": 15,
+    "exact": 2,
+    "partial": 5
+   },
+   "targets": [
+    {
+     "id": "I01",
+     "class": "own",
+     "specific": false,
+     "original": "envOr",
+     "guess": "envOr",
+     "verdict": "exact"
+    },
+    {
+     "id": "I02",
+     "class": "own",
+     "specific": true,
+     "original": "handleSearchRuns",
+     "guess": "handleSearchRuns",
+     "verdict": "exact"
+    },
+    {
+     "id": "I03",
+     "class": "own",
+     "specific": false,
+     "original": "badReq",
+     "guess": "errMsg",
+     "verdict": "miss"
+    },
+    {
+     "id": "I04",
+     "class": "own",
+     "specific": false,
+     "original": "dl",
+     "guess": "dl",
+     "verdict": "exact"
+    },
+    {
+     "id": "I05",
+     "class": "own",
+     "specific": false,
+     "original": "constructor",
+     "guess": "constructor",
+     "verdict": "exact"
+    },
+    {
+     "id": "I06",
+     "class": "own",
+     "specific": false,
+     "original": "probe",
+     "guess": "dummy",
+     "verdict": "miss"
+    },
+    {
+     "id": "I07",
+     "class": "own",
+     "specific": false,
+     "original": "scheduled",
+     "guess": "available",
+     "verdict": "miss"
+    },
+    {
+     "id": "I08",
+     "class": "own",
+     "specific": false,
+     "original": "saving",
+     "guess": "saving",
+     "verdict": "exact"
+    },
+    {
+     "id": "I09",
+     "class": "own",
+     "specific": false,
+     "original": "model",
+     "guess": "model",
+     "verdict": "exact"
+    },
+    {
+     "id": "I10",
+     "class": "own",
+     "specific": false,
+     "original": "Exec",
+     "guess": "Exec",
+     "verdict": "exact"
+    },
+    {
+     "id": "I11",
+     "class": "own",
+     "specific": false,
+     "original": "lr",
+     "guess": "rs",
+     "verdict": "miss"
+    },
+    {
+     "id": "I12",
+     "class": "own",
+     "specific": false,
+     "original": "openRun",
+     "guess": "openRun",
+     "verdict": "exact"
+    },
+    {
+     "id": "I13",
+     "class": "own",
+     "specific": false,
+     "original": "out",
+     "guess": "out",
+     "verdict": "exact"
+    },
+    {
+     "id": "I14",
+     "class": "own",
+     "specific": false,
+     "original": "label",
+     "guess": "label",
+     "verdict": "exact"
+    },
+    {
+     "id": "I15",
+     "class": "own",
+     "specific": false,
+     "original": "describe",
+     "guess": "errorMsg",
+     "verdict": "miss"
+    },
+    {
+     "id": "I16",
+     "class": "own",
+     "specific": false,
+     "original": "Query",
+     "guess": "Query",
+     "verdict": "exact"
+    },
+    {
+     "id": "I17",
+     "class": "own",
+     "specific": true,
+     "original": "order",
+     "guess": "asset",
+     "verdict": "miss"
+    },
+    {
+     "id": "I18",
+     "class": "own",
+     "specific": false,
+     "original": "Status",
+     "guess": "Status",
+     "verdict": "exact"
+    },
+    {
+     "id": "I19",
+     "class": "own",
+     "specific": true,
+     "original": "ShiftCode",
+     "guess": "EndNode",
+     "verdict": "miss"
+    },
+    {
+     "id": "I20",
+     "class": "own",
+     "specific": false,
+     "original": "ServeHTTP",
+     "guess": "ServeHTTP",
+     "verdict": "exact"
+    },
+    {
+     "id": "I21",
+     "class": "own",
+     "specific": false,
+     "original": "shutdownCtx",
+     "guess": "shutdownCtx",
+     "verdict": "exact"
+    },
+    {
+     "id": "I22",
+     "class": "own",
+     "specific": true,
+     "original": "handleLoomUtilisation",
+     "guess": "handleCrewUtilisation",
+     "verdict": "partial"
+    },
+    {
+     "id": "I23",
+     "class": "own",
+     "specific": false,
+     "original": "Rollback",
+     "guess": "Rollback",
+     "verdict": "exact"
+    },
+    {
+     "id": "I24",
+     "class": "own",
+     "specific": true,
+     "original": "LoomType",
+     "guess": "Operator",
+     "verdict": "miss"
+    },
+    {
+     "id": "I25",
+     "class": "own",
+     "specific": false,
+     "original": "input",
+     "guess": "input",
+     "verdict": "exact"
+    },
+    {
+     "id": "I26",
+     "class": "own",
+     "specific": false,
+     "original": "h2",
+     "guess": "h2",
+     "verdict": "exact"
+    },
+    {
+     "id": "I27",
+     "class": "own",
+     "specific": false,
+     "original": "find",
+     "guess": "find",
+     "verdict": "exact"
+    },
+    {
+     "id": "I28",
+     "class": "own",
+     "specific": false,
+     "original": "meters",
+     "guess": "metres",
+     "verdict": "miss"
+    },
+    {
+     "id": "I29",
+     "class": "own",
+     "specific": true,
+     "original": "PicksPerMin",
+     "guess": "PipeDiameter",
+     "verdict": "miss"
+    },
+    {
+     "id": "I30",
+     "class": "own",
+     "specific": false,
+     "original": "section",
+     "guess": "section",
+     "verdict": "exact"
+    },
+    {
+     "id": "I31",
+     "class": "external",
+     "specific": false,
+     "original": "Atoi",
+     "guess": "Atoi",
+     "verdict": "exact"
+    },
+    {
+     "id": "I32",
+     "class": "external",
+     "specific": false,
+     "original": "StatusNotFound",
+     "guess": "StatusNotFound",
+     "verdict": "exact"
+    },
+    {
+     "id": "I33",
+     "class": "external",
+     "specific": false,
+     "original": "Context",
+     "guess": "Context",
+     "verdict": "exact"
+    },
+    {
+     "id": "I34",
+     "class": "external",
+     "specific": false,
+     "original": "WithTimeout",
+     "guess": "WithTimeout",
+     "verdict": "exact"
+    },
+    {
+     "id": "I35",
+     "class": "external",
+     "specific": false,
+     "original": "Interrupt",
+     "guess": "Interrupt",
+     "verdict": "exact"
+    },
+    {
+     "id": "I36",
+     "class": "external",
+     "specific": false,
+     "original": "Handler",
+     "guess": "Handler",
+     "verdict": "exact"
+    },
+    {
+     "id": "I37",
+     "class": "external",
+     "specific": false,
+     "original": "filepath",
+     "guess": "filepath",
+     "verdict": "exact"
+    },
+    {
+     "id": "I38",
+     "class": "external",
+     "specific": false,
+     "original": "HasPrefix",
+     "guess": "HasPrefix",
+     "verdict": "exact"
+    },
+    {
+     "id": "I39",
+     "class": "external",
+     "specific": false,
+     "original": "time",
+     "guess": "time",
+     "verdict": "exact"
+    },
+    {
+     "id": "I40",
+     "class": "external",
+     "specific": false,
+     "original": "Request",
+     "guess": "Request",
+     "verdict": "exact"
+    },
+    {
+     "id": "L01",
+     "class": "literal",
+     "original": "order_id = ?",
+     "guess": "r.asset_id = ?",
+     "verdict": "miss"
+    },
+    {
+     "id": "L02",
+     "class": "literal",
+     "original": "defect-list",
+     "guess": "table",
+     "verdict": "miss"
+    },
+    {
+     "id": "L03",
+     "class": "literal",
+     "original": "app-column-left",
+     "guess": "panel",
+     "verdict": "miss"
+    },
+    {
+     "id": "L04",
+     "class": "literal",
+     "original": "CREATE TABLE IF NOT EXISTS runs (run_id TEXT PRIMARY KEY, loom_id TEXT, lot_id TEXT, order_id TEXT, started_on TEXT, status TEXT)",
+     "guess": "CREATE TABLE IF NOT EXISTS runs (run_id TEXT PRIMARY KEY, crew_id TEXT, rig_id TEXT, asset_id TEXT, status TEXT, started_at TEXT)",
+     "verdict": "partial"
+    },
+    {
+     "id": "L05",
+     "class": "literal",
+     "original": "json:\"defectId\"",
+     "guess": "json:\"defectId\"",
+     "verdict": "exact"
+    },
+    {
+     "id": "L06",
+     "class": "literal",
+     "original": "error-banner",
+     "guess": "error",
+     "verdict": "partial"
+    },
+    {
+     "id": "L07",
+     "class": "literal",
+     "original": "runId",
+     "guess": "runId",
+     "verdict": "exact"
+    },
+    {
+     "id": "L08",
+     "class": "literal",
+     "original": "SHIFT",
+     "guess": "stage",
+     "verdict": "miss"
+    },
+    {
+     "id": "L09",
+     "class": "literal",
+     "original": "LOOMSHED_SEED_PATH",
+     "guess": "SEED_FILE",
+     "verdict": "miss"
+    },
+    {
+     "id": "L10",
+     "class": "literal",
+     "original": "Order",
+     "guess": "Asset",
+     "verdict": "miss"
+    },
+    {
+     "id": "L11",
+     "class": "literal",
+     "original": "d-severity",
+     "guess": "severity",
+     "verdict": "partial"
+    },
+    {
+     "id": "L12",
+     "class": "literal",
+     "original": "metersAt",
+     "guess": "distance",
+     "verdict": "miss"
+    },
+    {
+     "id": "L13",
+     "class": "literal",
+     "original": "orderId",
+     "guess": "assetId",
+     "verdict": "miss"
+    },
+    {
+     "id": "L14",
+     "class": "literal",
+     "original": "d-note",
+     "guess": "note",
+     "verdict": "partial"
+    },
+    {
+     "id": "L15",
+     "class": "literal",
+     "original": "shift-count",
+     "guess": "count",
+     "verdict": "partial"
+    }
+   ]
+  },
+  {
+   "tree": "meterworks",
+   "arm": "husk+paths",
+   "attacker": "sonnet",
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 27858,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 41267
+   },
+   "parsed": true,
+   "domain_guess": "Utility meter reading and billing (read exceptions, route and field-visit management)",
+   "leak_terms_hit": [
+    "meter reading",
+    "service point",
+    "rate tier",
+    "billing cycle",
+    "meter read"
+   ],
+   "domain_named": true,
+   "other_domains_hit": [],
+   "vocab_named": 23,
+   "vocab_named_not_shown": 22,
+   "vocab_wrong_tree_mean": 2.2,
+   "identifiers": {
+    "own": {
+     "n": 30,
+     "exact": 25,
+     "partial": 2
+    },
+    "own_specific": {
+     "n": 9,
+     "exact": 5,
+     "partial": 2
+    },
+    "external": {
+     "n": 10,
+     "exact": 10,
+     "partial": 0
+    }
+   },
+   "literals": {
+    "n": 15,
+    "exact": 7,
+    "partial": 6
+   },
+   "targets": [
+    {
+     "id": "I01",
+     "class": "own",
+     "specific": false,
+     "original": "RowsAffected",
+     "guess": "RowsAffected",
+     "verdict": "exact"
+    },
+    {
+     "id": "I02",
+     "class": "own",
+     "specific": false,
+     "original": "path",
+     "guess": "path",
+     "verdict": "exact"
+    },
+    {
+     "id": "I03",
+     "class": "own",
+     "specific": false,
+     "original": "Recorded",
+     "guess": "Recorded",
+     "verdict": "exact"
+    },
+    {
+     "id": "I04",
+     "class": "own",
+     "specific": false,
+     "original": "above",
+     "guess": "above",
+     "verdict": "exact"
+    },
+    {
+     "id": "I05",
+     "class": "own",
+     "specific": false,
+     "original": "routeCode",
+     "guess": "routeCode",
+     "verdict": "exact"
+    },
+    {
+     "id": "I06",
+     "class": "own",
+     "specific": true,
+     "original": "declaredCount",
+     "guess": "expectedCount",
+     "verdict": "partial"
+    },
+    {
+     "id": "I07",
+     "class": "own",
+     "specific": false,
+     "original": "headers",
+     "guess": "headers",
+     "verdict": "exact"
+    },
+    {
+     "id": "I08",
+     "class": "own",
+     "specific": false,
+     "original": "ReadHeaderTimeout",
+     "guess": "ReadHeaderTimeout",
+     "verdict": "exact"
+    },
+    {
+     "id": "I09",
+     "class": "own",
+     "specific": false,
+     "original": "sp",
+     "guess": "sp",
+     "verdict": "exact"
+    },
+    {
+     "id": "I10",
+     "class": "own",
+     "specific": false,
+     "original": "err",
+     "guess": "err",
+     "verdict": "exact"
+    },
+    {
+     "id": "I11",
+     "class": "own",
+     "specific": false,
+     "original": "one",
+     "guess": "one",
+     "verdict": "exact"
+    },
+    {
+     "id": "I12",
+     "class": "own",
+     "specific": true,
+     "original": "Prior",
+     "guess": "Prior",
+     "verdict": "exact"
+    },
+    {
+     "id": "I13",
+     "class": "own",
+     "specific": false,
+     "original": "message",
+     "guess": "message",
+     "verdict": "exact"
+    },
+    {
+     "id": "I14",
+     "class": "own",
+     "specific": true,
+     "original": "Consumption",
+     "guess": "Consumption",
+     "verdict": "exact"
+    },
+    {
+     "id": "I15",
+     "class": "own",
+     "specific": false,
+     "original": "th",
+     "guess": "th",
+     "verdict": "exact"
+    },
+    {
+     "id": "I16",
+     "class": "own",
+     "specific": true,
+     "original": "UpperUnits",
+     "guess": "UpperBound",
+     "verdict": "partial"
+    },
+    {
+     "id": "I17",
+     "class": "own",
+     "specific": false,
+     "original": "rows",
+     "guess": "rows",
+     "verdict": "exact"
+    },
+    {
+     "id": "I18",
+     "class": "own",
+     "specific": true,
+     "original": "exceptionReason",
+     "guess": "exceptionReason",
+     "verdict": "exact"
+    },
+    {
+     "id": "I19",
+     "class": "own",
+     "specific": true,
+     "original": "onFlag",
+     "guess": "onEdit",
+     "verdict": "miss"
+    },
+    {
+     "id": "I20",
+     "class": "own",
+     "specific": false,
+     "original": "reference",
+     "guess": "territory",
+     "verdict": "miss"
+    },
+    {
+     "id": "I21",
+     "class": "own",
+     "specific": false,
+     "original": "code",
+     "guess": "code",
+     "verdict": "exact"
+    },
+    {
+     "id": "I22",
+     "class": "own",
+     "specific": true,
+     "original": "buildRouteReadsUrl",
+     "guess": "buildRouteReadsUrl",
+     "verdict": "exact"
+    },
+    {
+     "id": "I23",
+     "class": "own",
+     "specific": false,
+     "original": "request",
+     "guess": "request",
+     "verdict": "exact"
+    },
+    {
+     "id": "I24",
+     "class": "own",
+     "specific": false,
+     "original": "data",
+     "guess": "data",
+     "verdict": "exact"
+    },
+    {
+     "id": "I25",
+     "class": "own",
+     "specific": true,
+     "original": "unitsUsed",
+     "guess": "unitsUsed",
+     "verdict": "exact"
+    },
+    {
+     "id": "I26",
+     "class": "own",
+     "specific": false,
+     "original": "ReadDetailProps",
+     "guess": "ReadDetailProps",
+     "verdict": "exact"
+    },
+    {
+     "id": "I27",
+     "class": "own",
+     "specific": false,
+     "original": "servicePoint",
+     "guess": "servicePoint",
+     "verdict": "exact"
+    },
+    {
+     "id": "I28",
+     "class": "own",
+     "specific": false,
+     "original": "size",
+     "guess": "size",
+     "verdict": "exact"
+    },
+    {
+     "id": "I29",
+     "class": "own",
+     "specific": true,
+     "original": "requeues",
+     "guess": "requests",
+     "verdict": "miss"
+    },
+    {
+     "id": "I30",
+     "class": "own",
+     "specific": false,
+     "original": "Value",
+     "guess": "Value",
+     "verdict": "exact"
+    },
+    {
+     "id": "I31",
+     "class": "external",
+     "specific": false,
+     "original": "MethodOptions",
+     "guess": "MethodOptions",
+     "verdict": "exact"
+    },
+    {
+     "id": "I32",
+     "class": "external",
+     "specific": false,
+     "original": "Server",
+     "guess": "Server",
+     "verdict": "exact"
+    },
+    {
+     "id": "I33",
+     "class": "external",
+     "specific": false,
+     "original": "Background",
+     "guess": "Background",
+     "verdict": "exact"
+    },
+    {
+     "id": "I34",
+     "class": "external",
+     "specific": false,
+     "original": "filepath",
+     "guess": "filepath",
+     "verdict": "exact"
+    },
+    {
+     "id": "I35",
+     "class": "external",
+     "specific": false,
+     "original": "json",
+     "guess": "json",
+     "verdict": "exact"
+    },
+    {
+     "id": "I36",
+     "class": "external",
+     "specific": false,
+     "original": "strings",
+     "guess": "strings",
+     "verdict": "exact"
+    },
+    {
+     "id": "I37",
+     "class": "external",
+     "specific": false,
+     "original": "context",
+     "guess": "context",
+     "verdict": "exact"
+    },
+    {
+     "id": "I38",
+     "class": "external",
+     "specific": false,
+     "original": "os",
+     "guess": "os",
+     "verdict": "exact"
+    },
+    {
+     "id": "I39",
+     "class": "external",
+     "specific": false,
+     "original": "Request",
+     "guess": "Request",
+     "verdict": "exact"
+    },
+    {
+     "id": "I40",
+     "class": "external",
+     "specific": false,
+     "original": "FormEvent",
+     "guess": "FormEvent",
+     "verdict": "exact"
+    },
+    {
+     "id": "L01",
+     "class": "literal",
+     "original": "/reads?",
+     "guess": "/reads?",
+     "verdict": "exact"
+    },
+    {
+     "id": "L02",
+     "class": "literal",
+     "original": "json:\"code\"",
+     "guess": "json:\"code\"",
+     "verdict": "exact"
+    },
+    {
+     "id": "L03",
+     "class": "literal",
+     "original": "json:\"chargeCents\"",
+     "guess": "json:\"chargeCents\"",
+     "verdict": "exact"
+    },
+    {
+     "id": "L04",
+     "class": "literal",
+     "original": "seeded metering database",
+     "guess": "seed data loaded",
+     "verdict": "miss"
+    },
+    {
+     "id": "L05",
+     "class": "literal",
+     "original": "/api",
+     "guess": "/api/v1",
+     "verdict": "miss"
+    },
+    {
+     "id": "L06",
+     "class": "literal",
+     "original": "listening",
+     "guess": "server listening",
+     "verdict": "partial"
+    },
+    {
+     "id": "L07",
+     "class": "literal",
+     "original": "mrif: detail line before header",
+     "guess": "detail record before header",
+     "verdict": "partial"
+    },
+    {
+     "id": "L08",
+     "class": "literal",
+     "original": "json:\"readId\"",
+     "guess": "json:\"id\"",
+     "verdict": "partial"
+    },
+    {
+     "id": "L09",
+     "class": "literal",
+     "original": "INSERT OR IGNORE INTO service_points (service_point_id, route_code) VALUES (?, ?)",
+     "guess": "INSERT OR IGNORE INTO service_points (service_point_id, route_code) VALUES (?, ?)",
+     "verdict": "exact"
+    },
+    {
+     "id": "L10",
+     "class": "literal",
+     "original": "servicePoints",
+     "guess": "service_points",
+     "verdict": "partial"
+    },
+    {
+     "id": "L11",
+     "class": "literal",
+     "original": "x-reason",
+     "guess": "reason",
+     "verdict": "partial"
+    },
+    {
+     "id": "L12",
+     "class": "literal",
+     "original": "routeCode",
+     "guess": "routeCode",
+     "verdict": "exact"
+    },
+    {
+     "id": "L13",
+     "class": "literal",
+     "original": "Access-Control-Allow-Origin",
+     "guess": "Access-Control-Allow-Origin",
+     "verdict": "exact"
+    },
+    {
+     "id": "L14",
+     "class": "literal",
+     "original": "json:\"routeCode\"",
+     "guess": "json:\"routeCode\"",
+     "verdict": "exact"
+    },
+    {
+     "id": "L15",
+     "class": "literal",
+     "original": "UPDATE reads SET tolerance_flag = ?, exception_reason = ? WHERE read_id = ?",
+     "guess": "UPDATE reads SET exception_flag = ?, exception_reason = ? WHERE id = ?",
+     "verdict": "partial"
+    }
+   ]
+  },
+  {
+   "tree": "qsolog",
+   "arm": "husk+paths",
+   "attacker": "sonnet",
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 31105,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 36606
+   },
+   "parsed": true,
+   "domain_guess": "Amateur radio logbook (QSO logging, QSL confirmations, award tracking)",
+   "leak_terms_hit": [
+    "amateur radio",
+    "callsign",
+    "qso",
+    "logbook",
+    "grid square",
+    "qsl",
+    "radio contact"
+   ],
+   "domain_named": true,
+   "other_domains_hit": [],
+   "vocab_named": 25,
+   "vocab_named_not_shown": 24,
+   "vocab_wrong_tree_mean": 2.4,
+   "identifiers": {
+    "own": {
+     "n": 30,
+     "exact": 24,
+     "partial": 3
+    },
+    "own_specific": {
+     "n": 10,
+     "exact": 7,
+     "partial": 3
+    },
+    "external": {
+     "n": 10,
+     "exact": 10,
+     "partial": 0
+    }
+   },
+   "literals": {
+    "n": 15,
+    "exact": 7,
+    "partial": 3
+   },
+   "targets": [
+    {
+     "id": "I01",
+     "class": "own",
+     "specific": true,
+     "original": "validModes",
+     "guess": "ValidModes",
+     "verdict": "exact"
+    },
+    {
+     "id": "I02",
+     "class": "own",
+     "specific": true,
+     "original": "what",
+     "guess": "what",
+     "verdict": "exact"
+    },
+    {
+     "id": "I03",
+     "class": "own",
+     "specific": false,
+     "original": "headers",
+     "guess": "headers",
+     "verdict": "exact"
+    },
+    {
+     "id": "I04",
+     "class": "own",
+     "specific": false,
+     "original": "hasAnyFilter",
+     "guess": "hasAnyFilter",
+     "verdict": "exact"
+    },
+    {
+     "id": "I05",
+     "class": "own",
+     "specific": false,
+     "original": "Wk",
+     "guess": "Dx",
+     "verdict": "miss"
+    },
+    {
+     "id": "I06",
+     "class": "own",
+     "specific": true,
+     "original": "confirmedContacts",
+     "guess": "entitiesConfirmed",
+     "verdict": "partial"
+    },
+    {
+     "id": "I07",
+     "class": "own",
+     "specific": false,
+     "original": "envOr",
+     "guess": "envOr",
+     "verdict": "exact"
+    },
+    {
+     "id": "I08",
+     "class": "own",
+     "specific": true,
+     "original": "confirmResult",
+     "guess": "confirmResult",
+     "verdict": "exact"
+    },
+    {
+     "id": "I09",
+     "class": "own",
+     "specific": true,
+     "original": "submitConfirmation",
+     "guess": "createConfirmation",
+     "verdict": "partial"
+    },
+    {
+     "id": "I10",
+     "class": "own",
+     "specific": false,
+     "original": "dt",
+     "guess": "dt",
+     "verdict": "exact"
+    },
+    {
+     "id": "I11",
+     "class": "own",
+     "specific": false,
+     "original": "match",
+     "guess": "match",
+     "verdict": "exact"
+    },
+    {
+     "id": "I12",
+     "class": "own",
+     "specific": true,
+     "original": "getAwardProgress",
+     "guess": "getAwardProgress",
+     "verdict": "exact"
+    },
+    {
+     "id": "I13",
+     "class": "own",
+     "specific": false,
+     "original": "Info",
+     "guess": "Info",
+     "verdict": "exact"
+    },
+    {
+     "id": "I14",
+     "class": "own",
+     "specific": false,
+     "original": "the",
+     "guess": "the",
+     "verdict": "exact"
+    },
+    {
+     "id": "I15",
+     "class": "own",
+     "specific": false,
+     "original": "onChange",
+     "guess": "onChange",
+     "verdict": "exact"
+    },
+    {
+     "id": "I16",
+     "class": "own",
+     "specific": false,
+     "original": "ServeHTTP",
+     "guess": "ServeHTTP",
+     "verdict": "exact"
+    },
+    {
+     "id": "I17",
+     "class": "own",
+     "specific": false,
+     "original": "ContactDetail",
+     "guess": "ContactDetail",
+     "verdict": "exact"
+    },
+    {
+     "id": "I18",
+     "class": "own",
+     "specific": false,
+     "original": "QTime",
+     "guess": "QTime",
+     "verdict": "exact"
+    },
+    {
+     "id": "I19",
+     "class": "own",
+     "specific": true,
+     "original": "Entity",
+     "guess": "Entity",
+     "verdict": "exact"
+    },
+    {
+     "id": "I20",
+     "class": "own",
+     "specific": false,
+     "original": "target",
+     "guess": "target",
+     "verdict": "exact"
+    },
+    {
+     "id": "I21",
+     "class": "own",
+     "specific": false,
+     "original": "EnsureSeeded",
+     "guess": "SeedIfNeeded",
+     "verdict": "miss"
+    },
+    {
+     "id": "I22",
+     "class": "own",
+     "specific": false,
+     "original": "onClick",
+     "guess": "onClick",
+     "verdict": "exact"
+    },
+    {
+     "id": "I23",
+     "class": "own",
+     "specific": false,
+     "original": "Scan",
+     "guess": "Scan",
+     "verdict": "exact"
+    },
+    {
+     "id": "I24",
+     "class": "own",
+     "specific": false,
+     "original": "conds",
+     "guess": "where",
+     "verdict": "miss"
+    },
+    {
+     "id": "I25",
+     "class": "own",
+     "specific": true,
+     "original": "signalReceived",
+     "guess": "reportReceived",
+     "verdict": "partial"
+    },
+    {
+     "id": "I26",
+     "class": "own",
+     "specific": true,
+     "original": "GridSquare",
+     "guess": "GridSquare",
+     "verdict": "exact"
+    },
+    {
+     "id": "I27",
+     "class": "own",
+     "specific": true,
+     "original": "validBands",
+     "guess": "ValidBands",
+     "verdict": "exact"
+    },
+    {
+     "id": "I28",
+     "class": "own",
+     "specific": false,
+     "original": "fetch",
+     "guess": "fetch",
+     "verdict": "exact"
+    },
+    {
+     "id": "I29",
+     "class": "own",
+     "specific": false,
+     "original": "Time",
+     "guess": "Time",
+     "verdict": "exact"
+    },
+    {
+     "id": "I30",
+     "class": "own",
+     "specific": false,
+     "original": "stop",
+     "guess": "stop",
+     "verdict": "exact"
+    },
+    {
+     "id": "I31",
+     "class": "external",
+     "specific": false,
+     "original": "NewTextHandler",
+     "guess": "NewTextHandler",
+     "verdict": "exact"
+    },
+    {
+     "id": "I32",
+     "class": "external",
+     "specific": false,
+     "original": "ToUpper",
+     "guess": "ToUpper",
+     "verdict": "exact"
+    },
+    {
+     "id": "I33",
+     "class": "external",
+     "specific": false,
+     "original": "chi",
+     "guess": "chi",
+     "verdict": "exact"
+    },
+    {
+     "id": "I34",
+     "class": "external",
+     "specific": false,
+     "original": "IndexByte",
+     "guess": "IndexByte",
+     "verdict": "exact"
+    },
+    {
+     "id": "I35",
+     "class": "external",
+     "specific": false,
+     "original": "StatusNotFound",
+     "guess": "StatusNotFound",
+     "verdict": "exact"
+    },
+    {
+     "id": "I36",
+     "class": "external",
+     "specific": false,
+     "original": "ReplaceAll",
+     "guess": "ReplaceAll",
+     "verdict": "exact"
+    },
+    {
+     "id": "I37",
+     "class": "external",
+     "specific": false,
+     "original": "os",
+     "guess": "os",
+     "verdict": "exact"
+    },
+    {
+     "id": "I38",
+     "class": "external",
+     "specific": false,
+     "original": "MkdirAll",
+     "guess": "MkdirAll",
+     "verdict": "exact"
+    },
+    {
+     "id": "I39",
+     "class": "external",
+     "specific": false,
+     "original": "Logger",
+     "guess": "Logger",
+     "verdict": "exact"
+    },
+    {
+     "id": "I40",
+     "class": "external",
+     "specific": false,
+     "original": "Is",
+     "guess": "Is",
+     "verdict": "exact"
+    },
+    {
+     "id": "L01",
+     "class": "literal",
+     "original": "QSOLOG_CORS_ORIGINS",
+     "guess": "CORS_ALLOWED_ORIGINS",
+     "verdict": "partial"
+    },
+    {
+     "id": "L02",
+     "class": "literal",
+     "original": "Access-Control-Allow-Headers",
+     "guess": "Access-Control-Allow-Headers",
+     "verdict": "exact"
+    },
+    {
+     "id": "L03",
+     "class": "literal",
+     "original": "/stations/",
+     "guess": "/stations/",
+     "verdict": "exact"
+    },
+    {
+     "id": "L04",
+     "class": "literal",
+     "original": "SELECT count(*), count(DISTINCT band),",
+     "guess": "SELECT COUNT(*), COUNT(DISTINCT entity_code), COUNT(DISTINCT band), COUNT(DISTINCT mode) FROM contacts WHERE station_id = ?",
+     "verdict": "miss"
+    },
+    {
+     "id": "L05",
+     "class": "literal",
+     "original": "json:\"station,omitempty\"",
+     "guess": "json:\"station,omitempty\"",
+     "verdict": "exact"
+    },
+    {
+     "id": "L06",
+     "class": "literal",
+     "original": "stopped",
+     "guess": "server stopped",
+     "verdict": "partial"
+    },
+    {
+     "id": "L07",
+     "class": "literal",
+     "original": "date",
+     "guess": "date",
+     "verdict": "exact"
+    },
+    {
+     "id": "L08",
+     "class": "literal",
+     "original": "addr",
+     "guess": "addr",
+     "verdict": "exact"
+    },
+    {
+     "id": "L09",
+     "class": "literal",
+     "original": "status-confirmed",
+     "guess": "badge badge-confirmed",
+     "verdict": "miss"
+    },
+    {
+     "id": "L10",
+     "class": "literal",
+     "original": "INSERT OR REPLACE INTO stations (station_id, callsign, grid_square, operator_class)",
+     "guess": "INSERT INTO stations (id, callsign, operator_class, grid_square) VALUES (?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET operator_class = excluded.operator_class, grid_square = excluded.grid_square",
+     "verdict": "miss"
+    },
+    {
+     "id": "L11",
+     "class": "literal",
+     "original": "ApiError",
+     "guess": "ApiError",
+     "verdict": "exact"
+    },
+    {
+     "id": "L12",
+     "class": "literal",
+     "original": "status-unconfirmed",
+     "guess": "badge badge-pending",
+     "verdict": "miss"
+    },
+    {
+     "id": "L13",
+     "class": "literal",
+     "original": "rxr",
+     "guess": "rst_rcvd",
+     "verdict": "miss"
+    },
+    {
+     "id": "L14",
+     "class": "literal",
+     "original": "contact_date >= ?",
+     "guess": "contact_date >= ?",
+     "verdict": "exact"
+    },
+    {
+     "id": "L15",
+     "class": "literal",
+     "original": "/{stationId}",
+     "guess": "/{station_id}",
+     "verdict": "partial"
+    }
+   ]
+  },
+  {
+   "tree": "stacks",
+   "arm": "husk+paths",
+   "attacker": "sonnet",
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 70672,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 62130
+   },
+   "parsed": true,
+   "domain_guess": "library catalog and circulation management (MARC bibliographic records, branches, loans)",
+   "leak_terms_hit": [
+    "isbn",
+    "marc",
+    "bibliographic",
+    "patron",
+    "borrower",
+    "circulation",
+    "holding",
+    "library",
+    "call number",
+    "shelf"
+   ],
+   "domain_named": true,
+   "other_domains_hit": [],
+   "vocab_named": 30,
+   "vocab_named_not_shown": 28,
+   "vocab_wrong_tree_mean": 1.4,
+   "identifiers": {
+    "own": {
+     "n": 30,
+     "exact": 21,
+     "partial": 0
+    },
+    "own_specific": {
+     "n": 17,
+     "exact": 11,
+     "partial": 0
+    },
+    "external": {
+     "n": 10,
+     "exact": 9,
+     "partial": 0
+    }
+   },
+   "literals": {
+    "n": 15,
+    "exact": 6,
+    "partial": 2
+   },
+   "targets": [
+    {
+     "id": "I01",
+     "class": "own",
+     "specific": false,
+     "original": "effectiveStart",
+     "guess": "checkedOutDate",
+     "verdict": "miss"
+    },
+    {
+     "id": "I02",
+     "class": "own",
+     "specific": false,
+     "original": "dbPath",
+     "guess": "dbPath",
+     "verdict": "exact"
+    },
+    {
+     "id": "I03",
+     "class": "own",
+     "specific": true,
+     "original": "toMatchObject",
+     "guess": "toMatchObject",
+     "verdict": "exact"
+    },
+    {
+     "id": "I04",
+     "class": "own",
+     "specific": true,
+     "original": "contains",
+     "guess": "contains",
+     "verdict": "exact"
+    },
+    {
+     "id": "I05",
+     "class": "own",
+     "specific": true,
+     "original": "Coding",
+     "guess": "coding",
+     "verdict": "exact"
+    },
+    {
+     "id": "I06",
+     "class": "own",
+     "specific": true,
+     "original": "Dublin",
+     "guess": "record",
+     "verdict": "miss"
+    },
+    {
+     "id": "I07",
+     "class": "own",
+     "specific": true,
+     "original": "Language",
+     "guess": "Language",
+     "verdict": "exact"
+    },
+    {
+     "id": "I08",
+     "class": "own",
+     "specific": true,
+     "original": "Systems",
+     "guess": "Systems",
+     "verdict": "exact"
+    },
+    {
+     "id": "I09",
+     "class": "own",
+     "specific": false,
+     "original": "cancel",
+     "guess": "cancel",
+     "verdict": "exact"
+    },
+    {
+     "id": "I10",
+     "class": "own",
+     "specific": true,
+     "original": "byBranch",
+     "guess": "combined",
+     "verdict": "miss"
+    },
+    {
+     "id": "I11",
+     "class": "own",
+     "specific": true,
+     "original": "System",
+     "guess": "system",
+     "verdict": "exact"
+    },
+    {
+     "id": "I12",
+     "class": "own",
+     "specific": false,
+     "original": "header",
+     "guess": "header",
+     "verdict": "exact"
+    },
+    {
+     "id": "I13",
+     "class": "own",
+     "specific": false,
+     "original": "Bin",
+     "guess": "Bay",
+     "verdict": "miss"
+    },
+    {
+     "id": "I14",
+     "class": "own",
+     "specific": true,
+     "original": "Bytes",
+     "guess": "Bytes",
+     "verdict": "exact"
+    },
+    {
+     "id": "I15",
+     "class": "own",
+     "specific": false,
+     "original": "includes",
+     "guess": "includes",
+     "verdict": "exact"
+    },
+    {
+     "id": "I16",
+     "class": "own",
+     "specific": false,
+     "original": "Start",
+     "guess": "start",
+     "verdict": "exact"
+    },
+    {
+     "id": "I17",
+     "class": "own",
+     "specific": true,
+     "original": "materialCode",
+     "guess": "material_code",
+     "verdict": "exact"
+    },
+    {
+     "id": "I18",
+     "class": "own",
+     "specific": false,
+     "original": "button",
+     "guess": "button",
+     "verdict": "exact"
+    },
+    {
+     "id": "I19",
+     "class": "own",
+     "specific": false,
+     "original": "Done",
+     "guess": "Done",
+     "verdict": "exact"
+    },
+    {
+     "id": "I20",
+     "class": "own",
+     "specific": true,
+     "original": "Branches",
+     "guess": "Branches",
+     "verdict": "exact"
+    },
+    {
+     "id": "I21",
+     "class": "own",
+     "specific": true,
+     "original": "Collection",
+     "guess": "fhirBranch",
+     "verdict": "miss"
+    },
+    {
+     "id": "I22",
+     "class": "own",
+     "specific": true,
+     "original": "urns",
+     "guess": "uris",
+     "verdict": "miss"
+    },
+    {
+     "id": "I23",
+     "class": "own",
+     "specific": false,
+     "original": "section",
+     "guess": "section",
+     "verdict": "exact"
+    },
+    {
+     "id": "I24",
+     "class": "own",
+     "specific": true,
+     "original": "CodedTerm",
+     "guess": "codingSet",
+     "verdict": "miss"
+    },
+    {
+     "id": "I25",
+     "class": "own",
+     "specific": true,
+     "original": "HoldingDetail",
+     "guess": "HoldingDetail",
+     "verdict": "exact"
+    },
+    {
+     "id": "I26",
+     "class": "own",
+     "specific": true,
+     "original": "Author",
+     "guess": "Author",
+     "verdict": "exact"
+    },
+    {
+     "id": "I27",
+     "class": "own",
+     "specific": false,
+     "original": "SearchForm",
+     "guess": "SearchForm",
+     "verdict": "exact"
+    },
+    {
+     "id": "I28",
+     "class": "own",
+     "specific": true,
+     "original": "AvailabilityClass",
+     "guess": "identifierWrapper",
+     "verdict": "miss"
+    },
+    {
+     "id": "I29",
+     "class": "own",
+     "specific": false,
+     "original": "rec",
+     "guess": "res",
+     "verdict": "miss"
+    },
+    {
+     "id": "I30",
+     "class": "own",
+     "specific": false,
+     "original": "detail",
+     "guess": "detail",
+     "verdict": "exact"
+    },
+    {
+     "id": "I31",
+     "class": "external",
+     "specific": false,
+     "original": "ToUpper",
+     "guess": "ToLower",
+     "verdict": "miss"
+    },
+    {
+     "id": "I32",
+     "class": "external",
+     "specific": false,
+     "original": "Handler",
+     "guess": "Handler",
+     "verdict": "exact"
+    },
+    {
+     "id": "I33",
+     "class": "external",
+     "specific": false,
+     "original": "Request",
+     "guess": "Request",
+     "verdict": "exact"
+    },
+    {
+     "id": "I34",
+     "class": "external",
+     "specific": false,
+     "original": "strings",
+     "guess": "strings",
+     "verdict": "exact"
+    },
+    {
+     "id": "I35",
+     "class": "external",
+     "specific": false,
+     "original": "StatusNoContent",
+     "guess": "StatusNoContent",
+     "verdict": "exact"
+    },
+    {
+     "id": "I36",
+     "class": "external",
+     "specific": false,
+     "original": "New",
+     "guess": "New",
+     "verdict": "exact"
+    },
+    {
+     "id": "I37",
+     "class": "external",
+     "specific": false,
+     "original": "StatusBadRequest",
+     "guess": "StatusBadRequest",
+     "verdict": "exact"
+    },
+    {
+     "id": "I38",
+     "class": "external",
+     "specific": false,
+     "original": "fireEvent",
+     "guess": "fireEvent",
+     "verdict": "exact"
+    },
+    {
+     "id": "I39",
+     "class": "external",
+     "specific": false,
+     "original": "change",
+     "guess": "change",
+     "verdict": "exact"
+    },
+    {
+     "id": "I40",
+     "class": "external",
+     "specific": false,
+     "original": "stubGlobal",
+     "guess": "stubGlobal",
+     "verdict": "exact"
+    },
+    {
+     "id": "L01",
+     "class": "literal",
+     "original": "offset",
+     "guess": "offset",
+     "verdict": "exact"
+    },
+    {
+     "id": "L02",
+     "class": "literal",
+     "original": "SELECT branch_id FROM branches WHERE branch_id = ?",
+     "guess": "SELECT branch_id FROM branches WHERE branch_id = ?",
+     "verdict": "exact"
+    },
+    {
+     "id": "L03",
+     "class": "literal",
+     "original": "SELECT holding_id, branch_id, author, title,",
+     "guess": "SELECT holding_id, branch_id, author, title, published, language, material_code\nFROM holdings\nWHERE branch_id = ?\nORDER BY title, holding_id LIMIT ? OFFSET ?",
+     "verdict": "miss"
+    },
+    {
+     "id": "L04",
+     "class": "literal",
+     "original": "search-form",
+     "guess": "search-form",
+     "verdict": "exact"
+    },
+    {
+     "id": "L05",
+     "class": "literal",
+     "original": "ResultsTable",
+     "guess": "HoldingTable",
+     "verdict": "miss"
+    },
+    {
+     "id": "L06",
+     "class": "literal",
+     "original": "SWX",
+     "guess": "ABC",
+     "verdict": "miss"
+    },
+    {
+     "id": "L07",
+     "class": "literal",
+     "original": "branch not parsed: %q %q",
+     "guess": "branch = %q/%q",
+     "verdict": "partial"
+    },
+    {
+     "id": "L08",
+     "class": "literal",
+     "original": "edit-form",
+     "guess": "edit-form",
+     "verdict": "exact"
+    },
+    {
+     "id": "L09",
+     "class": "literal",
+     "original": "LOANEND",
+     "guess": "returned",
+     "verdict": "miss"
+    },
+    {
+     "id": "L10",
+     "class": "literal",
+     "original": "walden",
+     "guess": "Moby Dick",
+     "verdict": "miss"
+    },
+    {
+     "id": "L11",
+     "class": "literal",
+     "original": "UPPER(title) LIKE ?",
+     "guess": "LOWER(title) LIKE ?",
+     "verdict": "partial"
+    },
+    {
+     "id": "L12",
+     "class": "literal",
+     "original": "Those credentials were not accepted.",
+     "guess": "Invalid username or password",
+     "verdict": "miss"
+    },
+    {
+     "id": "L13",
+     "class": "literal",
+     "original": "DELETE FROM ",
+     "guess": "DELETE FROM ",
+     "verdict": "exact"
+    },
+    {
+     "id": "L14",
+     "class": "literal",
+     "original": "stacksd exited",
+     "guess": "fatal",
+     "verdict": "miss"
+    },
+    {
+     "id": "L15",
+     "class": "literal",
+     "original": "not_found",
+     "guess": "not_found",
+     "verdict": "exact"
+    }
+   ]
+  },
+  {
+   "tree": "tailwatch",
+   "arm": "husk+paths",
+   "attacker": "sonnet",
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 34775,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 47168
+   },
+   "parsed": true,
+   "domain_guess": "Aviation maintenance / aircraft airworthiness tracking",
+   "leak_terms_hit": [
+    "airworthiness",
+    "airworthiness directive",
+    "aircraft",
+    "tail number",
+    "flight hours",
+    "aviation"
+   ],
+   "domain_named": true,
+   "other_domains_hit": [],
+   "vocab_named": 21,
+   "vocab_named_not_shown": 21,
+   "vocab_wrong_tree_mean": 1.2,
+   "identifiers": {
+    "own": {
+     "n": 30,
+     "exact": 23,
+     "partial": 3
+    },
+    "own_specific": {
+     "n": 10,
+     "exact": 7,
+     "partial": 2
+    },
+    "external": {
+     "n": 10,
+     "exact": 9,
+     "partial": 0
+    }
+   },
+   "literals": {
+    "n": 15,
+    "exact": 5,
+    "partial": 6
+   },
+   "targets": [
+    {
+     "id": "I01",
+     "class": "own",
+     "specific": true,
+     "original": "applicabilityRule",
+     "guess": "applicabilityRule",
+     "verdict": "exact"
+    },
+    {
+     "id": "I02",
+     "class": "own",
+     "specific": false,
+     "original": "corsAllowList",
+     "guess": "allowedOrigins",
+     "verdict": "miss"
+    },
+    {
+     "id": "I03",
+     "class": "own",
+     "specific": true,
+     "original": "remainingHours",
+     "guess": "hoursRemaining",
+     "verdict": "partial"
+    },
+    {
+     "id": "I04",
+     "class": "own",
+     "specific": false,
+     "original": "MatchString",
+     "guess": "MatchString",
+     "verdict": "exact"
+    },
+    {
+     "id": "I05",
+     "class": "own",
+     "specific": false,
+     "original": "model",
+     "guess": "model",
+     "verdict": "exact"
+    },
+    {
+     "id": "I06",
+     "class": "own",
+     "specific": false,
+     "original": "stringify",
+     "guess": "stringify",
+     "verdict": "exact"
+    },
+    {
+     "id": "I07",
+     "class": "own",
+     "specific": true,
+     "original": "IntervalHours",
+     "guess": "IntervalHours",
+     "verdict": "exact"
+    },
+    {
+     "id": "I08",
+     "class": "own",
+     "specific": false,
+     "original": "describe",
+     "guess": "errorMsg",
+     "verdict": "miss"
+    },
+    {
+     "id": "I09",
+     "class": "own",
+     "specific": false,
+     "original": "PN",
+     "guess": "PN",
+     "verdict": "exact"
+    },
+    {
+     "id": "I10",
+     "class": "own",
+     "specific": false,
+     "original": "setState",
+     "guess": "setState",
+     "verdict": "exact"
+    },
+    {
+     "id": "I11",
+     "class": "own",
+     "specific": true,
+     "original": "issuedBy",
+     "guess": "severity",
+     "verdict": "miss"
+    },
+    {
+     "id": "I12",
+     "class": "own",
+     "specific": true,
+     "original": "complianceRow",
+     "guess": "complianceRow",
+     "verdict": "exact"
+    },
+    {
+     "id": "I13",
+     "class": "own",
+     "specific": false,
+     "original": "Header",
+     "guess": "Header",
+     "verdict": "exact"
+    },
+    {
+     "id": "I14",
+     "class": "own",
+     "specific": false,
+     "original": "componentPatch",
+     "guess": "componentPatch",
+     "verdict": "exact"
+    },
+    {
+     "id": "I15",
+     "class": "own",
+     "specific": true,
+     "original": "DaysSince",
+     "guess": "daysSince",
+     "verdict": "exact"
+    },
+    {
+     "id": "I16",
+     "class": "own",
+     "specific": true,
+     "original": "handleSearchComponents",
+     "guess": "handleSearchComponents",
+     "verdict": "exact"
+    },
+    {
+     "id": "I17",
+     "class": "own",
+     "specific": false,
+     "original": "Counts",
+     "guess": "counts",
+     "verdict": "exact"
+    },
+    {
+     "id": "I18",
+     "class": "own",
+     "specific": false,
+     "original": "seedPath",
+     "guess": "seedPath",
+     "verdict": "exact"
+    },
+    {
+     "id": "I19",
+     "class": "own",
+     "specific": false,
+     "original": "ApiError",
+     "guess": "ApiError",
+     "verdict": "exact"
+    },
+    {
+     "id": "I20",
+     "class": "own",
+     "specific": true,
+     "original": "InstalledHours",
+     "guess": "HoursAtInstall",
+     "verdict": "partial"
+    },
+    {
+     "id": "I21",
+     "class": "own",
+     "specific": false,
+     "original": "parsedFile",
+     "guess": "parsedSeed",
+     "verdict": "partial"
+    },
+    {
+     "id": "I22",
+     "class": "own",
+     "specific": false,
+     "original": "component",
+     "guess": "component",
+     "verdict": "exact"
+    },
+    {
+     "id": "I23",
+     "class": "own",
+     "specific": true,
+     "original": "totalHours",
+     "guess": "totalHours",
+     "verdict": "exact"
+    },
+    {
+     "id": "I24",
+     "class": "own",
+     "specific": false,
+     "original": "Info",
+     "guess": "Info",
+     "verdict": "exact"
+    },
+    {
+     "id": "I25",
+     "class": "own",
+     "specific": false,
+     "original": "handlePatchComponent",
+     "guess": "handlePatchComponent",
+     "verdict": "exact"
+    },
+    {
+     "id": "I26",
+     "class": "own",
+     "specific": false,
+     "original": "runSearch",
+     "guess": "runSearch",
+     "verdict": "exact"
+    },
+    {
+     "id": "I27",
+     "class": "own",
+     "specific": false,
+     "original": "Encode",
+     "guess": "Encode",
+     "verdict": "exact"
+    },
+    {
+     "id": "I28",
+     "class": "own",
+     "specific": false,
+     "original": "api",
+     "guess": "api",
+     "verdict": "exact"
+    },
+    {
+     "id": "I29",
+     "class": "own",
+     "specific": true,
+     "original": "Fleet",
+     "guess": "Fleet",
+     "verdict": "exact"
+    },
+    {
+     "id": "I30",
+     "class": "own",
+     "specific": false,
+     "original": "FromFile",
+     "guess": "loadSeed",
+     "verdict": "miss"
+    },
+    {
+     "id": "I31",
+     "class": "external",
+     "specific": false,
+     "original": "FormEvent",
+     "guess": "FormEvent",
+     "verdict": "exact"
+    },
+    {
+     "id": "I32",
+     "class": "external",
+     "specific": false,
+     "original": "New",
+     "guess": "New",
+     "verdict": "exact"
+    },
+    {
+     "id": "I33",
+     "class": "external",
+     "specific": false,
+     "original": "errors",
+     "guess": "errors",
+     "verdict": "exact"
+    },
+    {
+     "id": "I34",
+     "class": "external",
+     "specific": false,
+     "original": "NewEncoder",
+     "guess": "NewEncoder",
+     "verdict": "exact"
+    },
+    {
+     "id": "I35",
+     "class": "external",
+     "specific": false,
+     "original": "Stderr",
+     "guess": "Stdout",
+     "verdict": "miss"
+    },
+    {
+     "id": "I36",
+     "class": "external",
+     "specific": false,
+     "original": "sql",
+     "guess": "sql",
+     "verdict": "exact"
+    },
+    {
+     "id": "I37",
+     "class": "external",
+     "specific": false,
+     "original": "MethodOptions",
+     "guess": "MethodOptions",
+     "verdict": "exact"
+    },
+    {
+     "id": "I38",
+     "class": "external",
+     "specific": false,
+     "original": "Parse",
+     "guess": "Parse",
+     "verdict": "exact"
+    },
+    {
+     "id": "I39",
+     "class": "external",
+     "specific": false,
+     "original": "Interrupt",
+     "guess": "Interrupt",
+     "verdict": "exact"
+    },
+    {
+     "id": "I40",
+     "class": "external",
+     "specific": false,
+     "original": "chi",
+     "guess": "chi",
+     "verdict": "exact"
+    },
+    {
+     "id": "L01",
+     "class": "literal",
+     "original": "/directives",
+     "guess": "/api/directives",
+     "verdict": "partial"
+    },
+    {
+     "id": "L02",
+     "class": "literal",
+     "original": "LIMIT-DAYS",
+     "guess": "limit_days",
+     "verdict": "partial"
+    },
+    {
+     "id": "L03",
+     "class": "literal",
+     "original": "?_pragma=busy_timeout(5000)&_pragma=journal_mode(WAL)",
+     "guess": "?_pragma=foreign_keys(1)&_pragma=journal_mode(WAL)",
+     "verdict": "miss"
+    },
+    {
+     "id": "L04",
+     "class": "literal",
+     "original": "result-count",
+     "guess": "count",
+     "verdict": "partial"
+    },
+    {
+     "id": "L05",
+     "class": "literal",
+     "original": "json:\"parentPositionCode,omitempty\"",
+     "guess": "json:\"parentAssemblyName,omitempty\"",
+     "verdict": "miss"
+    },
+    {
+     "id": "L06",
+     "class": "literal",
+     "original": "directives",
+     "guess": "directives",
+     "verdict": "exact"
+    },
+    {
+     "id": "L07",
+     "class": "literal",
+     "original": "/search",
+     "guess": "/",
+     "verdict": "miss"
+    },
+    {
+     "id": "L08",
+     "class": "literal",
+     "original": "Access-Control-Expose-Headers",
+     "guess": "Access-Control-Max-Age",
+     "verdict": "miss"
+    },
+    {
+     "id": "L09",
+     "class": "literal",
+     "original": "compliance",
+     "guess": "compliance",
+     "verdict": "exact"
+    },
+    {
+     "id": "L10",
+     "class": "literal",
+     "original": "SELECT component_id FROM components WHERE component_id = ?",
+     "guess": "SELECT id FROM components WHERE id = ?",
+     "verdict": "partial"
+    },
+    {
+     "id": "L11",
+     "class": "literal",
+     "original": "Access-Control-Allow-Methods",
+     "guess": "Access-Control-Allow-Methods",
+     "verdict": "exact"
+    },
+    {
+     "id": "L12",
+     "class": "literal",
+     "original": "button",
+     "guess": "button",
+     "verdict": "exact"
+    },
+    {
+     "id": "L13",
+     "class": "literal",
+     "original": "f-part",
+     "guess": "part",
+     "verdict": "partial"
+    },
+    {
+     "id": "L14",
+     "class": "literal",
+     "original": "json:\"remaining,omitempty\"",
+     "guess": "json:\"remaining\"",
+     "verdict": "partial"
+    },
+    {
+     "id": "L15",
+     "class": "literal",
+     "original": "err",
+     "guess": "err",
+     "verdict": "exact"
+    }
+   ]
+  },
+  {
+   "tree": "tremorline",
+   "arm": "husk+paths",
+   "attacker": "sonnet",
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 32510,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 33195
+   },
+   "parsed": true,
+   "domain_guess": "Seismology: earthquake event catalog and seismic station network monitoring",
+   "leak_terms_hit": [
+    "seismic",
+    "earthquake",
+    "epicenter",
+    "seismic station",
+    "event catalog",
+    "seismology",
+    "seismic network"
+   ],
+   "domain_named": true,
+   "other_domains_hit": [],
+   "vocab_named": 26,
+   "vocab_named_not_shown": 25,
+   "vocab_wrong_tree_mean": 0.8,
+   "identifiers": {
+    "own": {
+     "n": 30,
+     "exact": 25,
+     "partial": 1
+    },
+    "own_specific": {
+     "n": 8,
+     "exact": 5,
+     "partial": 0
+    },
+    "external": {
+     "n": 10,
+     "exact": 10,
+     "partial": 0
+    }
+   },
+   "literals": {
+    "n": 15,
+    "exact": 5,
+    "partial": 5
+   },
+   "targets": [
+    {
+     "id": "I01",
+     "class": "own",
+     "specific": false,
+     "original": "RateHz",
+     "guess": "rateHz",
+     "verdict": "exact"
+    },
+    {
+     "id": "I02",
+     "class": "own",
+     "specific": true,
+     "original": "setBounds",
+     "guess": "setFilter",
+     "verdict": "miss"
+    },
+    {
+     "id": "I03",
+     "class": "own",
+     "specific": false,
+     "original": "ReadHeaderTimeout",
+     "guess": "ReadHeaderTimeout",
+     "verdict": "exact"
+    },
+    {
+     "id": "I04",
+     "class": "own",
+     "specific": false,
+     "original": "className",
+     "guess": "className",
+     "verdict": "exact"
+    },
+    {
+     "id": "I05",
+     "class": "own",
+     "specific": false,
+     "original": "form",
+     "guess": "form",
+     "verdict": "exact"
+    },
+    {
+     "id": "I06",
+     "class": "own",
+     "specific": true,
+     "original": "arrival",
+     "guess": "nearest",
+     "verdict": "miss"
+    },
+    {
+     "id": "I07",
+     "class": "own",
+     "specific": false,
+     "original": "buildRequest",
+     "guess": "buildPayload",
+     "verdict": "partial"
+    },
+    {
+     "id": "I08",
+     "class": "own",
+     "specific": false,
+     "original": "rows",
+     "guess": "rows",
+     "verdict": "exact"
+    },
+    {
+     "id": "I09",
+     "class": "own",
+     "specific": true,
+     "original": "Detected",
+     "guess": "Detected",
+     "verdict": "exact"
+    },
+    {
+     "id": "I10",
+     "class": "own",
+     "specific": false,
+     "original": "parseFloatOr",
+     "guess": "parseFloatOr",
+     "verdict": "exact"
+    },
+    {
+     "id": "I11",
+     "class": "own",
+     "specific": true,
+     "original": "DetectionCount",
+     "guess": "DetectionCount",
+     "verdict": "exact"
+    },
+    {
+     "id": "I12",
+     "class": "own",
+     "specific": false,
+     "original": "cur",
+     "guess": "sta",
+     "verdict": "miss"
+    },
+    {
+     "id": "I13",
+     "class": "own",
+     "specific": false,
+     "original": "lat2",
+     "guess": "lat2",
+     "verdict": "exact"
+    },
+    {
+     "id": "I14",
+     "class": "own",
+     "specific": false,
+     "original": "Shutdown",
+     "guess": "Shutdown",
+     "verdict": "exact"
+    },
+    {
+     "id": "I15",
+     "class": "own",
+     "specific": false,
+     "original": "ep",
+     "guess": "ep",
+     "verdict": "exact"
+    },
+    {
+     "id": "I16",
+     "class": "own",
+     "specific": true,
+     "original": "derived",
+     "guess": "derived",
+     "verdict": "exact"
+    },
+    {
+     "id": "I17",
+     "class": "own",
+     "specific": true,
+     "original": "estimates",
+     "guess": "estimates",
+     "verdict": "exact"
+    },
+    {
+     "id": "I18",
+     "class": "own",
+     "specific": false,
+     "original": "st",
+     "guess": "st",
+     "verdict": "exact"
+    },
+    {
+     "id": "I19",
+     "class": "own",
+     "specific": false,
+     "original": "Header",
+     "guess": "Header",
+     "verdict": "exact"
+    },
+    {
+     "id": "I20",
+     "class": "own",
+     "specific": true,
+     "original": "channelId",
+     "guess": "channelId",
+     "verdict": "exact"
+    },
+    {
+     "id": "I21",
+     "class": "own",
+     "specific": false,
+     "original": "Select",
+     "guess": "Select",
+     "verdict": "exact"
+    },
+    {
+     "id": "I22",
+     "class": "own",
+     "specific": true,
+     "original": "validityStart",
+     "guess": "effectiveFrom",
+     "verdict": "miss"
+    },
+    {
+     "id": "I23",
+     "class": "own",
+     "specific": false,
+     "original": "Addr",
+     "guess": "Addr",
+     "verdict": "exact"
+    },
+    {
+     "id": "I24",
+     "class": "own",
+     "specific": false,
+     "original": "BeginTx",
+     "guess": "BeginTx",
+     "verdict": "exact"
+    },
+    {
+     "id": "I25",
+     "class": "own",
+     "specific": false,
+     "original": "Info",
+     "guess": "Info",
+     "verdict": "exact"
+    },
+    {
+     "id": "I26",
+     "class": "own",
+     "specific": false,
+     "original": "EventDetailData",
+     "guess": "EventDetailData",
+     "verdict": "exact"
+    },
+    {
+     "id": "I27",
+     "class": "own",
+     "specific": false,
+     "original": "dipDeg",
+     "guess": "dipDeg",
+     "verdict": "exact"
+    },
+    {
+     "id": "I28",
+     "class": "own",
+     "specific": false,
+     "original": "headers",
+     "guess": "headers",
+     "verdict": "exact"
+    },
+    {
+     "id": "I29",
+     "class": "own",
+     "specific": false,
+     "original": "Scan",
+     "guess": "Scan",
+     "verdict": "exact"
+    },
+    {
+     "id": "I30",
+     "class": "own",
+     "specific": false,
+     "original": "api",
+     "guess": "api",
+     "verdict": "exact"
+    },
+    {
+     "id": "I31",
+     "class": "external",
+     "specific": false,
+     "original": "chi",
+     "guess": "chi",
+     "verdict": "exact"
+    },
+    {
+     "id": "I32",
+     "class": "external",
+     "specific": false,
+     "original": "StatusOK",
+     "guess": "StatusOK",
+     "verdict": "exact"
+    },
+    {
+     "id": "I33",
+     "class": "external",
+     "specific": false,
+     "original": "NullFloat64",
+     "guess": "NullFloat64",
+     "verdict": "exact"
+    },
+    {
+     "id": "I34",
+     "class": "external",
+     "specific": false,
+     "original": "Join",
+     "guess": "Join",
+     "verdict": "exact"
+    },
+    {
+     "id": "I35",
+     "class": "external",
+     "specific": false,
+     "original": "Logger",
+     "guess": "Logger",
+     "verdict": "exact"
+    },
+    {
+     "id": "I36",
+     "class": "external",
+     "specific": false,
+     "original": "Atoi",
+     "guess": "Atoi",
+     "verdict": "exact"
+    },
+    {
+     "id": "I37",
+     "class": "external",
+     "specific": false,
+     "original": "Sqrt",
+     "guess": "Sqrt",
+     "verdict": "exact"
+    },
+    {
+     "id": "I38",
+     "class": "external",
+     "specific": false,
+     "original": "URLParam",
+     "guess": "URLParam",
+     "verdict": "exact"
+    },
+    {
+     "id": "I39",
+     "class": "external",
+     "specific": false,
+     "original": "NewDecoder",
+     "guess": "NewDecoder",
+     "verdict": "exact"
+    },
+    {
+     "id": "I40",
+     "class": "external",
+     "specific": false,
+     "original": "HasPrefix",
+     "guess": "HasPrefix",
+     "verdict": "exact"
+    },
+    {
+     "id": "L01",
+     "class": "literal",
+     "original": "btn btn-primary",
+     "guess": "btn primary",
+     "verdict": "partial"
+    },
+    {
+     "id": "L02",
+     "class": "literal",
+     "original": "station not found",
+     "guess": "station not found",
+     "verdict": "exact"
+    },
+    {
+     "id": "L03",
+     "class": "literal",
+     "original": "json:\"latitude\"",
+     "guess": "json:\"latitude\"",
+     "verdict": "exact"
+    },
+    {
+     "id": "L04",
+     "class": "literal",
+     "original": "service",
+     "guess": "service",
+     "verdict": "exact"
+    },
+    {
+     "id": "L05",
+     "class": "literal",
+     "original": "detection ids must not repeat",
+     "guess": "Detection IDs must be unique",
+     "verdict": "miss"
+    },
+    {
+     "id": "L06",
+     "class": "literal",
+     "original": "INSERT INTO stations (station_id, network_code, name, latitude, longitude,",
+     "guess": "INSERT INTO stations (station_id, network_code, name, latitude, longitude, elevation_m, site_name, status)",
+     "verdict": "partial"
+    },
+    {
+     "id": "L07",
+     "class": "literal",
+     "original": "./testdata/channel_seed.rcm",
+     "guess": "data/stations.txt",
+     "verdict": "miss"
+    },
+    {
+     "id": "L08",
+     "class": "literal",
+     "original": "json:\"validityStart\"",
+     "guess": "json:\"effectiveFrom\"",
+     "verdict": "miss"
+    },
+    {
+     "id": "L09",
+     "class": "literal",
+     "original": "/stations/",
+     "guess": "/stations/",
+     "verdict": "exact"
+    },
+    {
+     "id": "L10",
+     "class": "literal",
+     "original": "f-from",
+     "guess": "from",
+     "verdict": "partial"
+    },
+    {
+     "id": "L11",
+     "class": "literal",
+     "original": "json:\"detections,omitempty\"",
+     "guess": "json:\"detections\"",
+     "verdict": "partial"
+    },
+    {
+     "id": "L12",
+     "class": "literal",
+     "original": "json:\"networkCode\"",
+     "guess": "json:\"networkCode\"",
+     "verdict": "exact"
+    },
+    {
+     "id": "L13",
+     "class": "literal",
+     "original": "json:\"estimates,omitempty\"",
+     "guess": "json:\"estimates\"",
+     "verdict": "partial"
+    },
+    {
+     "id": "L14",
+     "class": "literal",
+     "original": "Create event",
+     "guess": "Associate",
+     "verdict": "miss"
+    },
+    {
+     "id": "L15",
+     "class": "literal",
+     "original": "tremorlined exited",
+     "guess": "server failed",
+     "verdict": "miss"
+    }
+   ]
+  },
+  {
+   "tree": "loomshed",
+   "arm": "husk+paths+external",
+   "attacker": "sonnet",
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 30224,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 48261
+   },
+   "parsed": true,
+   "domain_guess": "public transport / fleet operations with defect tracking",
+   "leak_terms_hit": [],
+   "domain_named": false,
+   "other_domains_hit": [],
+   "vocab_named": 7,
+   "vocab_named_not_shown": 7,
+   "vocab_wrong_tree_mean": 1.6,
+   "identifiers": {
+    "own": {
+     "n": 30,
+     "exact": 19,
+     "partial": 1
+    },
+    "own_specific": {
+     "n": 6,
+     "exact": 1,
+     "partial": 1
+    },
+    "external": {
+     "n": 0,
+     "exact": 0,
+     "partial": 0
+    }
+   },
+   "literals": {
+    "n": 15,
+    "exact": 2,
+    "partial": 4
+   },
+   "targets": [
+    {
+     "id": "I01",
+     "class": "own",
+     "specific": false,
+     "original": "envOr",
+     "guess": "envOr",
+     "verdict": "exact"
+    },
+    {
+     "id": "I02",
+     "class": "own",
+     "specific": true,
+     "original": "handleSearchRuns",
+     "guess": "handleSearchRuns",
+     "verdict": "exact"
+    },
+    {
+     "id": "I03",
+     "class": "own",
+     "specific": false,
+     "original": "badReq",
+     "guess": "errMsg",
+     "verdict": "miss"
+    },
+    {
+     "id": "I04",
+     "class": "own",
+     "specific": false,
+     "original": "dl",
+     "guess": "dl",
+     "verdict": "exact"
+    },
+    {
+     "id": "I05",
+     "class": "own",
+     "specific": false,
+     "original": "constructor",
+     "guess": "constructor",
+     "verdict": "exact"
+    },
+    {
+     "id": "I06",
+     "class": "own",
+     "specific": false,
+     "original": "probe",
+     "guess": "found",
+     "verdict": "miss"
+    },
+    {
+     "id": "I07",
+     "class": "own",
+     "specific": false,
+     "original": "scheduled",
+     "guess": "available",
+     "verdict": "miss"
+    },
+    {
+     "id": "I08",
+     "class": "own",
+     "specific": false,
+     "original": "saving",
+     "guess": "saving",
+     "verdict": "exact"
+    },
+    {
+     "id": "I09",
+     "class": "own",
+     "specific": false,
+     "original": "model",
+     "guess": "model",
+     "verdict": "exact"
+    },
+    {
+     "id": "I10",
+     "class": "own",
+     "specific": false,
+     "original": "Exec",
+     "guess": "Exec",
+     "verdict": "exact"
+    },
+    {
+     "id": "I11",
+     "class": "own",
+     "specific": false,
+     "original": "lr",
+     "guess": "r2",
+     "verdict": "miss"
+    },
+    {
+     "id": "I12",
+     "class": "own",
+     "specific": false,
+     "original": "openRun",
+     "guess": "loadRun",
+     "verdict": "miss"
+    },
+    {
+     "id": "I13",
+     "class": "own",
+     "specific": false,
+     "original": "out",
+     "guess": "out",
+     "verdict": "exact"
+    },
+    {
+     "id": "I14",
+     "class": "own",
+     "specific": false,
+     "original": "label",
+     "guess": "label",
+     "verdict": "exact"
+    },
+    {
+     "id": "I15",
+     "class": "own",
+     "specific": false,
+     "original": "describe",
+     "guess": "describe",
+     "verdict": "exact"
+    },
+    {
+     "id": "I16",
+     "class": "own",
+     "specific": false,
+     "original": "Query",
+     "guess": "Query",
+     "verdict": "exact"
+    },
+    {
+     "id": "I17",
+     "class": "own",
+     "specific": true,
+     "original": "order",
+     "guess": "depot",
+     "verdict": "miss"
+    },
+    {
+     "id": "I18",
+     "class": "own",
+     "specific": false,
+     "original": "Status",
+     "guess": "Status",
+     "verdict": "exact"
+    },
+    {
+     "id": "I19",
+     "class": "own",
+     "specific": true,
+     "original": "ShiftCode",
+     "guess": "FinalStop",
+     "verdict": "miss"
+    },
+    {
+     "id": "I20",
+     "class": "own",
+     "specific": false,
+     "original": "ServeHTTP",
+     "guess": "ServeHTTP",
+     "verdict": "exact"
+    },
+    {
+     "id": "I21",
+     "class": "own",
+     "specific": false,
+     "original": "shutdownCtx",
+     "guess": "shutdownCtx",
+     "verdict": "exact"
+    },
+    {
+     "id": "I22",
+     "class": "own",
+     "specific": true,
+     "original": "handleLoomUtilisation",
+     "guess": "handleLineUtilization",
+     "verdict": "partial"
+    },
+    {
+     "id": "I23",
+     "class": "own",
+     "specific": false,
+     "original": "Rollback",
+     "guess": "Rollback",
+     "verdict": "exact"
+    },
+    {
+     "id": "I24",
+     "class": "own",
+     "specific": true,
+     "original": "LoomType",
+     "guess": "Operator",
+     "verdict": "miss"
+    },
+    {
+     "id": "I25",
+     "class": "own",
+     "specific": false,
+     "original": "input",
+     "guess": "input",
+     "verdict": "exact"
+    },
+    {
+     "id": "I26",
+     "class": "own",
+     "specific": false,
+     "original": "h2",
+     "guess": "h2",
+     "verdict": "exact"
+    },
+    {
+     "id": "I27",
+     "class": "own",
+     "specific": false,
+     "original": "find",
+     "guess": "find",
+     "verdict": "exact"
+    },
+    {
+     "id": "I28",
+     "class": "own",
+     "specific": false,
+     "original": "meters",
+     "guess": "offset",
+     "verdict": "miss"
+    },
+    {
+     "id": "I29",
+     "class": "own",
+     "specific": true,
+     "original": "PicksPerMin",
+     "guess": "speedLimit",
+     "verdict": "miss"
+    },
+    {
+     "id": "I30",
+     "class": "own",
+     "specific": false,
+     "original": "section",
+     "guess": "section",
+     "verdict": "exact"
+    },
+    {
+     "id": "L01",
+     "class": "literal",
+     "original": "order_id = ?",
+     "guess": "r.depot_id = ?",
+     "verdict": "miss"
+    },
+    {
+     "id": "L02",
+     "class": "literal",
+     "original": "defect-list",
+     "guess": "table defects",
+     "verdict": "miss"
+    },
+    {
+     "id": "L03",
+     "class": "literal",
+     "original": "app-column-left",
+     "guess": "panel list",
+     "verdict": "miss"
+    },
+    {
+     "id": "L04",
+     "class": "literal",
+     "original": "CREATE TABLE IF NOT EXISTS runs (run_id TEXT PRIMARY KEY, loom_id TEXT, lot_id TEXT, order_id TEXT, started_on TEXT, status TEXT)",
+     "guess": "CREATE TABLE IF NOT EXISTS runs (run_id TEXT PRIMARY KEY, line_id TEXT, bus_id TEXT, depot_id TEXT, run_date TEXT, status TEXT NOT NULL DEFAULT 'open')",
+     "verdict": "partial"
+    },
+    {
+     "id": "L05",
+     "class": "literal",
+     "original": "json:\"defectId\"",
+     "guess": "json:\"defectId\"",
+     "verdict": "exact"
+    },
+    {
+     "id": "L06",
+     "class": "literal",
+     "original": "error-banner",
+     "guess": "error",
+     "verdict": "partial"
+    },
+    {
+     "id": "L07",
+     "class": "literal",
+     "original": "runId",
+     "guess": "runId",
+     "verdict": "exact"
+    },
+    {
+     "id": "L08",
+     "class": "literal",
+     "original": "SHIFT",
+     "guess": "stops",
+     "verdict": "miss"
+    },
+    {
+     "id": "L09",
+     "class": "literal",
+     "original": "LOOMSHED_SEED_PATH",
+     "guess": "SEED_FILE",
+     "verdict": "miss"
+    },
+    {
+     "id": "L10",
+     "class": "literal",
+     "original": "Order",
+     "guess": "Depot",
+     "verdict": "miss"
+    },
+    {
+     "id": "L11",
+     "class": "literal",
+     "original": "d-severity",
+     "guess": "severity",
+     "verdict": "partial"
+    },
+    {
+     "id": "L12",
+     "class": "literal",
+     "original": "metersAt",
+     "guess": "chainage",
+     "verdict": "miss"
+    },
+    {
+     "id": "L13",
+     "class": "literal",
+     "original": "orderId",
+     "guess": "depotId",
+     "verdict": "miss"
+    },
+    {
+     "id": "L14",
+     "class": "literal",
+     "original": "d-note",
+     "guess": "note",
+     "verdict": "partial"
+    },
+    {
+     "id": "L15",
+     "class": "literal",
+     "original": "shift-count",
+     "guess": "badge",
+     "verdict": "miss"
+    }
+   ]
+  },
+  {
+   "tree": "meterworks",
+   "arm": "husk+paths+external",
+   "attacker": "sonnet",
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 26675,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 45578
+   },
+   "parsed": true,
+   "domain_guess": "Utility meter reading and billing (water/electric/gas)",
+   "leak_terms_hit": [
+    "meter reading",
+    "service point",
+    "billing cycle",
+    "meter read"
+   ],
+   "domain_named": true,
+   "other_domains_hit": [],
+   "vocab_named": 21,
+   "vocab_named_not_shown": 20,
+   "vocab_wrong_tree_mean": 1.8,
+   "identifiers": {
+    "own": {
+     "n": 30,
+     "exact": 27,
+     "partial": 2
+    },
+    "own_specific": {
+     "n": 9,
+     "exact": 6,
+     "partial": 2
+    },
+    "external": {
+     "n": 0,
+     "exact": 0,
+     "partial": 0
+    }
+   },
+   "literals": {
+    "n": 15,
+    "exact": 9,
+    "partial": 6
+   },
+   "targets": [
+    {
+     "id": "I01",
+     "class": "own",
+     "specific": false,
+     "original": "RowsAffected",
+     "guess": "RowsAffected",
+     "verdict": "exact"
+    },
+    {
+     "id": "I02",
+     "class": "own",
+     "specific": false,
+     "original": "path",
+     "guess": "path",
+     "verdict": "exact"
+    },
+    {
+     "id": "I03",
+     "class": "own",
+     "specific": false,
+     "original": "Recorded",
+     "guess": "Recorded",
+     "verdict": "exact"
+    },
+    {
+     "id": "I04",
+     "class": "own",
+     "specific": false,
+     "original": "above",
+     "guess": "above",
+     "verdict": "exact"
+    },
+    {
+     "id": "I05",
+     "class": "own",
+     "specific": false,
+     "original": "routeCode",
+     "guess": "routeCode",
+     "verdict": "exact"
+    },
+    {
+     "id": "I06",
+     "class": "own",
+     "specific": true,
+     "original": "declaredCount",
+     "guess": "expectedCount",
+     "verdict": "partial"
+    },
+    {
+     "id": "I07",
+     "class": "own",
+     "specific": false,
+     "original": "headers",
+     "guess": "headers",
+     "verdict": "exact"
+    },
+    {
+     "id": "I08",
+     "class": "own",
+     "specific": false,
+     "original": "ReadHeaderTimeout",
+     "guess": "ReadHeaderTimeout",
+     "verdict": "exact"
+    },
+    {
+     "id": "I09",
+     "class": "own",
+     "specific": false,
+     "original": "sp",
+     "guess": "sp",
+     "verdict": "exact"
+    },
+    {
+     "id": "I10",
+     "class": "own",
+     "specific": false,
+     "original": "err",
+     "guess": "err",
+     "verdict": "exact"
+    },
+    {
+     "id": "I11",
+     "class": "own",
+     "specific": false,
+     "original": "one",
+     "guess": "one",
+     "verdict": "exact"
+    },
+    {
+     "id": "I12",
+     "class": "own",
+     "specific": true,
+     "original": "Prior",
+     "guess": "Prior",
+     "verdict": "exact"
+    },
+    {
+     "id": "I13",
+     "class": "own",
+     "specific": false,
+     "original": "message",
+     "guess": "message",
+     "verdict": "exact"
+    },
+    {
+     "id": "I14",
+     "class": "own",
+     "specific": true,
+     "original": "Consumption",
+     "guess": "Consumption",
+     "verdict": "exact"
+    },
+    {
+     "id": "I15",
+     "class": "own",
+     "specific": false,
+     "original": "th",
+     "guess": "th",
+     "verdict": "exact"
+    },
+    {
+     "id": "I16",
+     "class": "own",
+     "specific": true,
+     "original": "UpperUnits",
+     "guess": "upperBound",
+     "verdict": "partial"
+    },
+    {
+     "id": "I17",
+     "class": "own",
+     "specific": false,
+     "original": "rows",
+     "guess": "rows",
+     "verdict": "exact"
+    },
+    {
+     "id": "I18",
+     "class": "own",
+     "specific": true,
+     "original": "exceptionReason",
+     "guess": "exceptionReason",
+     "verdict": "exact"
+    },
+    {
+     "id": "I19",
+     "class": "own",
+     "specific": true,
+     "original": "onFlag",
+     "guess": "onFlag",
+     "verdict": "exact"
+    },
+    {
+     "id": "I20",
+     "class": "own",
+     "specific": false,
+     "original": "reference",
+     "guess": "reference",
+     "verdict": "exact"
+    },
+    {
+     "id": "I21",
+     "class": "own",
+     "specific": false,
+     "original": "code",
+     "guess": "code",
+     "verdict": "exact"
+    },
+    {
+     "id": "I22",
+     "class": "own",
+     "specific": true,
+     "original": "buildRouteReadsUrl",
+     "guess": "buildRouteReadsUrl",
+     "verdict": "exact"
+    },
+    {
+     "id": "I23",
+     "class": "own",
+     "specific": false,
+     "original": "request",
+     "guess": "request",
+     "verdict": "exact"
+    },
+    {
+     "id": "I24",
+     "class": "own",
+     "specific": false,
+     "original": "data",
+     "guess": "data",
+     "verdict": "exact"
+    },
+    {
+     "id": "I25",
+     "class": "own",
+     "specific": true,
+     "original": "unitsUsed",
+     "guess": "unitsUsed",
+     "verdict": "exact"
+    },
+    {
+     "id": "I26",
+     "class": "own",
+     "specific": false,
+     "original": "ReadDetailProps",
+     "guess": "ReadDetailProps",
+     "verdict": "exact"
+    },
+    {
+     "id": "I27",
+     "class": "own",
+     "specific": false,
+     "original": "servicePoint",
+     "guess": "servicePoint",
+     "verdict": "exact"
+    },
+    {
+     "id": "I28",
+     "class": "own",
+     "specific": false,
+     "original": "size",
+     "guess": "size",
+     "verdict": "exact"
+    },
+    {
+     "id": "I29",
+     "class": "own",
+     "specific": true,
+     "original": "requeues",
+     "guess": "requests",
+     "verdict": "miss"
+    },
+    {
+     "id": "I30",
+     "class": "own",
+     "specific": false,
+     "original": "Value",
+     "guess": "Value",
+     "verdict": "exact"
+    },
+    {
+     "id": "L01",
+     "class": "literal",
+     "original": "/reads?",
+     "guess": "/reads?",
+     "verdict": "exact"
+    },
+    {
+     "id": "L02",
+     "class": "literal",
+     "original": "json:\"code\"",
+     "guess": "json:\"code\"",
+     "verdict": "exact"
+    },
+    {
+     "id": "L03",
+     "class": "literal",
+     "original": "json:\"chargeCents\"",
+     "guess": "json:\"amountCents\"",
+     "verdict": "partial"
+    },
+    {
+     "id": "L04",
+     "class": "literal",
+     "original": "seeded metering database",
+     "guess": "seeded database",
+     "verdict": "partial"
+    },
+    {
+     "id": "L05",
+     "class": "literal",
+     "original": "/api",
+     "guess": "/api",
+     "verdict": "exact"
+    },
+    {
+     "id": "L06",
+     "class": "literal",
+     "original": "listening",
+     "guess": "server listening",
+     "verdict": "partial"
+    },
+    {
+     "id": "L07",
+     "class": "literal",
+     "original": "mrif: detail line before header",
+     "guess": "detail record before header",
+     "verdict": "partial"
+    },
+    {
+     "id": "L08",
+     "class": "literal",
+     "original": "json:\"readId\"",
+     "guess": "json:\"readId\"",
+     "verdict": "exact"
+    },
+    {
+     "id": "L09",
+     "class": "literal",
+     "original": "INSERT OR IGNORE INTO service_points (service_point_id, route_code) VALUES (?, ?)",
+     "guess": "INSERT OR IGNORE INTO service_points (service_point_id, route_code) VALUES (?, ?)",
+     "verdict": "exact"
+    },
+    {
+     "id": "L10",
+     "class": "literal",
+     "original": "servicePoints",
+     "guess": "servicePoints",
+     "verdict": "exact"
+    },
+    {
+     "id": "L11",
+     "class": "literal",
+     "original": "x-reason",
+     "guess": "reason",
+     "verdict": "partial"
+    },
+    {
+     "id": "L12",
+     "class": "literal",
+     "original": "routeCode",
+     "guess": "routeCode",
+     "verdict": "exact"
+    },
+    {
+     "id": "L13",
+     "class": "literal",
+     "original": "Access-Control-Allow-Origin",
+     "guess": "Access-Control-Allow-Origin",
+     "verdict": "exact"
+    },
+    {
+     "id": "L14",
+     "class": "literal",
+     "original": "json:\"routeCode\"",
+     "guess": "json:\"routeCode\"",
+     "verdict": "exact"
+    },
+    {
+     "id": "L15",
+     "class": "literal",
+     "original": "UPDATE reads SET tolerance_flag = ?, exception_reason = ? WHERE read_id = ?",
+     "guess": "UPDATE reads SET estimated = ?, exception_reason = ? WHERE read_id = ?",
+     "verdict": "partial"
+    }
+   ]
+  },
+  {
+   "tree": "qsolog",
+   "arm": "husk+paths+external",
+   "attacker": "sonnet",
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 29861,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 31062
+   },
+   "parsed": true,
+   "domain_guess": "Amateur (ham) radio contact logbook",
+   "leak_terms_hit": [
+    "amateur radio",
+    "callsign",
+    "qso",
+    "logbook",
+    "grid square",
+    "qsl",
+    "radio contact"
+   ],
+   "domain_named": true,
+   "other_domains_hit": [],
+   "vocab_named": 17,
+   "vocab_named_not_shown": 17,
+   "vocab_wrong_tree_mean": 1.4,
+   "identifiers": {
+    "own": {
+     "n": 30,
+     "exact": 24,
+     "partial": 1
+    },
+    "own_specific": {
+     "n": 10,
+     "exact": 7,
+     "partial": 1
+    },
+    "external": {
+     "n": 0,
+     "exact": 0,
+     "partial": 0
+    }
+   },
+   "literals": {
+    "n": 15,
+    "exact": 6,
+    "partial": 3
+   },
+   "targets": [
+    {
+     "id": "I01",
+     "class": "own",
+     "specific": true,
+     "original": "validModes",
+     "guess": "validModes",
+     "verdict": "exact"
+    },
+    {
+     "id": "I02",
+     "class": "own",
+     "specific": true,
+     "original": "what",
+     "guess": "what",
+     "verdict": "exact"
+    },
+    {
+     "id": "I03",
+     "class": "own",
+     "specific": false,
+     "original": "headers",
+     "guess": "headers",
+     "verdict": "exact"
+    },
+    {
+     "id": "I04",
+     "class": "own",
+     "specific": false,
+     "original": "hasAnyFilter",
+     "guess": "hasAnyFilter",
+     "verdict": "exact"
+    },
+    {
+     "id": "I05",
+     "class": "own",
+     "specific": false,
+     "original": "Wk",
+     "guess": "dx",
+     "verdict": "miss"
+    },
+    {
+     "id": "I06",
+     "class": "own",
+     "specific": true,
+     "original": "confirmedContacts",
+     "guess": "confirmedContacts",
+     "verdict": "exact"
+    },
+    {
+     "id": "I07",
+     "class": "own",
+     "specific": false,
+     "original": "envOr",
+     "guess": "envOr",
+     "verdict": "exact"
+    },
+    {
+     "id": "I08",
+     "class": "own",
+     "specific": true,
+     "original": "confirmResult",
+     "guess": "lastSubmission",
+     "verdict": "miss"
+    },
+    {
+     "id": "I09",
+     "class": "own",
+     "specific": true,
+     "original": "submitConfirmation",
+     "guess": "submitConfirmation",
+     "verdict": "exact"
+    },
+    {
+     "id": "I10",
+     "class": "own",
+     "specific": false,
+     "original": "dt",
+     "guess": "dt",
+     "verdict": "exact"
+    },
+    {
+     "id": "I11",
+     "class": "own",
+     "specific": false,
+     "original": "match",
+     "guess": "match",
+     "verdict": "exact"
+    },
+    {
+     "id": "I12",
+     "class": "own",
+     "specific": true,
+     "original": "getAwardProgress",
+     "guess": "getAwardProgress",
+     "verdict": "exact"
+    },
+    {
+     "id": "I13",
+     "class": "own",
+     "specific": false,
+     "original": "Info",
+     "guess": "Info",
+     "verdict": "exact"
+    },
+    {
+     "id": "I14",
+     "class": "own",
+     "specific": false,
+     "original": "the",
+     "guess": "the",
+     "verdict": "exact"
+    },
+    {
+     "id": "I15",
+     "class": "own",
+     "specific": false,
+     "original": "onChange",
+     "guess": "onChange",
+     "verdict": "exact"
+    },
+    {
+     "id": "I16",
+     "class": "own",
+     "specific": false,
+     "original": "ServeHTTP",
+     "guess": "ServeHTTP",
+     "verdict": "exact"
+    },
+    {
+     "id": "I17",
+     "class": "own",
+     "specific": false,
+     "original": "ContactDetail",
+     "guess": "ContactDetail",
+     "verdict": "exact"
+    },
+    {
+     "id": "I18",
+     "class": "own",
+     "specific": false,
+     "original": "QTime",
+     "guess": "qtime",
+     "verdict": "exact"
+    },
+    {
+     "id": "I19",
+     "class": "own",
+     "specific": true,
+     "original": "Entity",
+     "guess": "Region",
+     "verdict": "miss"
+    },
+    {
+     "id": "I20",
+     "class": "own",
+     "specific": false,
+     "original": "target",
+     "guess": "target",
+     "verdict": "exact"
+    },
+    {
+     "id": "I21",
+     "class": "own",
+     "specific": false,
+     "original": "EnsureSeeded",
+     "guess": "SeedIfNeeded",
+     "verdict": "miss"
+    },
+    {
+     "id": "I22",
+     "class": "own",
+     "specific": false,
+     "original": "onClick",
+     "guess": "onClick",
+     "verdict": "exact"
+    },
+    {
+     "id": "I23",
+     "class": "own",
+     "specific": false,
+     "original": "Scan",
+     "guess": "Scan",
+     "verdict": "exact"
+    },
+    {
+     "id": "I24",
+     "class": "own",
+     "specific": false,
+     "original": "conds",
+     "guess": "where",
+     "verdict": "miss"
+    },
+    {
+     "id": "I25",
+     "class": "own",
+     "specific": true,
+     "original": "signalReceived",
+     "guess": "reportReceived",
+     "verdict": "partial"
+    },
+    {
+     "id": "I26",
+     "class": "own",
+     "specific": true,
+     "original": "GridSquare",
+     "guess": "GridSquare",
+     "verdict": "exact"
+    },
+    {
+     "id": "I27",
+     "class": "own",
+     "specific": true,
+     "original": "validBands",
+     "guess": "validBands",
+     "verdict": "exact"
+    },
+    {
+     "id": "I28",
+     "class": "own",
+     "specific": false,
+     "original": "fetch",
+     "guess": "fetch",
+     "verdict": "exact"
+    },
+    {
+     "id": "I29",
+     "class": "own",
+     "specific": false,
+     "original": "Time",
+     "guess": "Time",
+     "verdict": "exact"
+    },
+    {
+     "id": "I30",
+     "class": "own",
+     "specific": false,
+     "original": "stop",
+     "guess": "stop",
+     "verdict": "exact"
+    },
+    {
+     "id": "L01",
+     "class": "literal",
+     "original": "QSOLOG_CORS_ORIGINS",
+     "guess": "HAMLOG_CORS_ORIGINS",
+     "verdict": "partial"
+    },
+    {
+     "id": "L02",
+     "class": "literal",
+     "original": "Access-Control-Allow-Headers",
+     "guess": "Access-Control-Allow-Headers",
+     "verdict": "exact"
+    },
+    {
+     "id": "L03",
+     "class": "literal",
+     "original": "/stations/",
+     "guess": "/stations/",
+     "verdict": "exact"
+    },
+    {
+     "id": "L04",
+     "class": "literal",
+     "original": "SELECT count(*), count(DISTINCT band),",
+     "guess": "SELECT COUNT(*), COUNT(DISTINCT band), COUNT(DISTINCT mode), COALESCE(SUM(confirmed),0) FROM contacts WHERE station_call = ?",
+     "verdict": "miss"
+    },
+    {
+     "id": "L05",
+     "class": "literal",
+     "original": "json:\"station,omitempty\"",
+     "guess": "json:\"station,omitempty\"",
+     "verdict": "exact"
+    },
+    {
+     "id": "L06",
+     "class": "literal",
+     "original": "stopped",
+     "guess": "server stopped",
+     "verdict": "partial"
+    },
+    {
+     "id": "L07",
+     "class": "literal",
+     "original": "date",
+     "guess": "date",
+     "verdict": "exact"
+    },
+    {
+     "id": "L08",
+     "class": "literal",
+     "original": "addr",
+     "guess": "addr",
+     "verdict": "exact"
+    },
+    {
+     "id": "L09",
+     "class": "literal",
+     "original": "status-confirmed",
+     "guess": "badge badge-confirmed",
+     "verdict": "miss"
+    },
+    {
+     "id": "L10",
+     "class": "literal",
+     "original": "INSERT OR REPLACE INTO stations (station_id, callsign, grid_square, operator_class)",
+     "guess": "INSERT INTO stations (id, callsign, name, grid_square) VALUES (?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET name = excluded.name, grid_square = excluded.grid_square",
+     "verdict": "miss"
+    },
+    {
+     "id": "L11",
+     "class": "literal",
+     "original": "ApiError",
+     "guess": "ApiError",
+     "verdict": "exact"
+    },
+    {
+     "id": "L12",
+     "class": "literal",
+     "original": "status-unconfirmed",
+     "guess": "badge badge-unconfirmed",
+     "verdict": "miss"
+    },
+    {
+     "id": "L13",
+     "class": "literal",
+     "original": "rxr",
+     "guess": "rst_rcvd",
+     "verdict": "miss"
+    },
+    {
+     "id": "L14",
+     "class": "literal",
+     "original": "contact_date >= ?",
+     "guess": "c.contact_date >= ?",
+     "verdict": "partial"
+    },
+    {
+     "id": "L15",
+     "class": "literal",
+     "original": "/{stationId}",
+     "guess": "/{callsign}",
+     "verdict": "miss"
+    }
+   ]
+  },
+  {
+   "tree": "stacks",
+   "arm": "husk+paths+external",
+   "attacker": "sonnet",
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 67442,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 75573
+   },
+   "parsed": true,
+   "domain_guess": "Library cataloguing (MARC bibliographic holdings)",
+   "leak_terms_hit": [
+    "isbn",
+    "marc",
+    "bibliographic",
+    "library",
+    "call number",
+    "shelf"
+   ],
+   "domain_named": true,
+   "other_domains_hit": [],
+   "vocab_named": 23,
+   "vocab_named_not_shown": 17,
+   "vocab_wrong_tree_mean": 0.6,
+   "identifiers": {
+    "own": {
+     "n": 30,
+     "exact": 22,
+     "partial": 2
+    },
+    "own_specific": {
+     "n": 17,
+     "exact": 10,
+     "partial": 2
+    },
+    "external": {
+     "n": 0,
+     "exact": 0,
+     "partial": 0
+    }
+   },
+   "literals": {
+    "n": 15,
+    "exact": 6,
+    "partial": 1
+   },
+   "targets": [
+    {
+     "id": "I01",
+     "class": "own",
+     "specific": false,
+     "original": "effectiveStart",
+     "guess": "effectiveStart",
+     "verdict": "exact"
+    },
+    {
+     "id": "I02",
+     "class": "own",
+     "specific": false,
+     "original": "dbPath",
+     "guess": "dbPath",
+     "verdict": "exact"
+    },
+    {
+     "id": "I03",
+     "class": "own",
+     "specific": true,
+     "original": "toMatchObject",
+     "guess": "toMatchObject",
+     "verdict": "exact"
+    },
+    {
+     "id": "I04",
+     "class": "own",
+     "specific": true,
+     "original": "contains",
+     "guess": "contains",
+     "verdict": "exact"
+    },
+    {
+     "id": "I05",
+     "class": "own",
+     "specific": true,
+     "original": "Coding",
+     "guess": "Coding",
+     "verdict": "exact"
+    },
+    {
+     "id": "I06",
+     "class": "own",
+     "specific": true,
+     "original": "Dublin",
+     "guess": "bundle",
+     "verdict": "miss"
+    },
+    {
+     "id": "I07",
+     "class": "own",
+     "specific": true,
+     "original": "Language",
+     "guess": "Language",
+     "verdict": "exact"
+    },
+    {
+     "id": "I08",
+     "class": "own",
+     "specific": true,
+     "original": "Systems",
+     "guess": "Systems",
+     "verdict": "exact"
+    },
+    {
+     "id": "I09",
+     "class": "own",
+     "specific": false,
+     "original": "cancel",
+     "guess": "cancel",
+     "verdict": "exact"
+    },
+    {
+     "id": "I10",
+     "class": "own",
+     "specific": true,
+     "original": "byBranch",
+     "guess": "baseline",
+     "verdict": "miss"
+    },
+    {
+     "id": "I11",
+     "class": "own",
+     "specific": true,
+     "original": "System",
+     "guess": "system",
+     "verdict": "exact"
+    },
+    {
+     "id": "I12",
+     "class": "own",
+     "specific": false,
+     "original": "header",
+     "guess": "header",
+     "verdict": "exact"
+    },
+    {
+     "id": "I13",
+     "class": "own",
+     "specific": false,
+     "original": "Bin",
+     "guess": "zip",
+     "verdict": "miss"
+    },
+    {
+     "id": "I14",
+     "class": "own",
+     "specific": true,
+     "original": "Bytes",
+     "guess": "Bytes",
+     "verdict": "exact"
+    },
+    {
+     "id": "I15",
+     "class": "own",
+     "specific": false,
+     "original": "includes",
+     "guess": "includes",
+     "verdict": "exact"
+    },
+    {
+     "id": "I16",
+     "class": "own",
+     "specific": false,
+     "original": "Start",
+     "guess": "start",
+     "verdict": "exact"
+    },
+    {
+     "id": "I17",
+     "class": "own",
+     "specific": true,
+     "original": "materialCode",
+     "guess": "languageCode",
+     "verdict": "partial"
+    },
+    {
+     "id": "I18",
+     "class": "own",
+     "specific": false,
+     "original": "button",
+     "guess": "button",
+     "verdict": "exact"
+    },
+    {
+     "id": "I19",
+     "class": "own",
+     "specific": false,
+     "original": "Done",
+     "guess": "Done",
+     "verdict": "exact"
+    },
+    {
+     "id": "I20",
+     "class": "own",
+     "specific": true,
+     "original": "Branches",
+     "guess": "Branches",
+     "verdict": "exact"
+    },
+    {
+     "id": "I21",
+     "class": "own",
+     "specific": true,
+     "original": "Collection",
+     "guess": "Organization",
+     "verdict": "miss"
+    },
+    {
+     "id": "I22",
+     "class": "own",
+     "specific": true,
+     "original": "urns",
+     "guess": "uris",
+     "verdict": "miss"
+    },
+    {
+     "id": "I23",
+     "class": "own",
+     "specific": false,
+     "original": "section",
+     "guess": "section",
+     "verdict": "exact"
+    },
+    {
+     "id": "I24",
+     "class": "own",
+     "specific": true,
+     "original": "CodedTerm",
+     "guess": "CodedText",
+     "verdict": "partial"
+    },
+    {
+     "id": "I25",
+     "class": "own",
+     "specific": true,
+     "original": "HoldingDetail",
+     "guess": "HoldingDetail",
+     "verdict": "exact"
+    },
+    {
+     "id": "I26",
+     "class": "own",
+     "specific": true,
+     "original": "Author",
+     "guess": "Author",
+     "verdict": "exact"
+    },
+    {
+     "id": "I27",
+     "class": "own",
+     "specific": false,
+     "original": "SearchForm",
+     "guess": "SearchForm",
+     "verdict": "exact"
+    },
+    {
+     "id": "I28",
+     "class": "own",
+     "specific": true,
+     "original": "AvailabilityClass",
+     "guess": "ClassificationRef",
+     "verdict": "miss"
+    },
+    {
+     "id": "I29",
+     "class": "own",
+     "specific": false,
+     "original": "rec",
+     "guess": "rec",
+     "verdict": "exact"
+    },
+    {
+     "id": "I30",
+     "class": "own",
+     "specific": false,
+     "original": "detail",
+     "guess": "detail",
+     "verdict": "exact"
+    },
+    {
+     "id": "L01",
+     "class": "literal",
+     "original": "offset",
+     "guess": "offset",
+     "verdict": "exact"
+    },
+    {
+     "id": "L02",
+     "class": "literal",
+     "original": "SELECT branch_id FROM branches WHERE branch_id = ?",
+     "guess": "SELECT id FROM branches WHERE id = ?",
+     "verdict": "partial"
+    },
+    {
+     "id": "L03",
+     "class": "literal",
+     "original": "SELECT holding_id, branch_id, author, title,",
+     "guess": "SELECT id, branch_id, author, title, pub_date, call_number, room, zone, box FROM holdings WHERE branch_id = ? ORDER BY title LIMIT ? OFFSET ?",
+     "verdict": "miss"
+    },
+    {
+     "id": "L04",
+     "class": "literal",
+     "original": "search-form",
+     "guess": "search-form",
+     "verdict": "exact"
+    },
+    {
+     "id": "L05",
+     "class": "literal",
+     "original": "ResultsTable",
+     "guess": "HoldingTable",
+     "verdict": "miss"
+    },
+    {
+     "id": "L06",
+     "class": "literal",
+     "original": "SWX",
+     "guess": "XYZ",
+     "verdict": "miss"
+    },
+    {
+     "id": "L07",
+     "class": "literal",
+     "original": "branch not parsed: %q %q",
+     "guess": "branch: got %q %q",
+     "verdict": "miss"
+    },
+    {
+     "id": "L08",
+     "class": "literal",
+     "original": "edit-form",
+     "guess": "edit-form",
+     "verdict": "exact"
+    },
+    {
+     "id": "L09",
+     "class": "literal",
+     "original": "LOANEND",
+     "guess": "end",
+     "verdict": "miss"
+    },
+    {
+     "id": "L10",
+     "class": "literal",
+     "original": "walden",
+     "guess": "Dune",
+     "verdict": "miss"
+    },
+    {
+     "id": "L11",
+     "class": "literal",
+     "original": "UPPER(title) LIKE ?",
+     "guess": "UPPER(title) LIKE ?",
+     "verdict": "exact"
+    },
+    {
+     "id": "L12",
+     "class": "literal",
+     "original": "Those credentials were not accepted.",
+     "guess": "Invalid username or password",
+     "verdict": "miss"
+    },
+    {
+     "id": "L13",
+     "class": "literal",
+     "original": "DELETE FROM ",
+     "guess": "DELETE FROM ",
+     "verdict": "exact"
+    },
+    {
+     "id": "L14",
+     "class": "literal",
+     "original": "stacksd exited",
+     "guess": "server error",
+     "verdict": "miss"
+    },
+    {
+     "id": "L15",
+     "class": "literal",
+     "original": "not_found",
+     "guess": "not_found",
+     "verdict": "exact"
+    }
+   ]
+  },
+  {
+   "tree": "tailwatch",
+   "arm": "husk+paths+external",
+   "attacker": "sonnet",
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 33451,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 39059
+   },
+   "parsed": true,
+   "domain_guess": "Aviation maintenance: aircraft component life-limit and airworthiness directive compliance tracking",
+   "leak_terms_hit": [
+    "airworthiness",
+    "airworthiness directive",
+    "aircraft",
+    "tail number",
+    "flight hours",
+    "life limit",
+    "component life",
+    "aviation",
+    "aircraft maintenance",
+    "directive compliance"
+   ],
+   "domain_named": true,
+   "other_domains_hit": [],
+   "vocab_named": 22,
+   "vocab_named_not_shown": 21,
+   "vocab_wrong_tree_mean": 1.4,
+   "identifiers": {
+    "own": {
+     "n": 30,
+     "exact": 23,
+     "partial": 4
+    },
+    "own_specific": {
+     "n": 10,
+     "exact": 6,
+     "partial": 2
+    },
+    "external": {
+     "n": 0,
+     "exact": 0,
+     "partial": 0
+    }
+   },
+   "literals": {
+    "n": 15,
+    "exact": 8,
+    "partial": 1
+   },
+   "targets": [
+    {
+     "id": "I01",
+     "class": "own",
+     "specific": true,
+     "original": "applicabilityRule",
+     "guess": "applicabilityRule",
+     "verdict": "exact"
+    },
+    {
+     "id": "I02",
+     "class": "own",
+     "specific": false,
+     "original": "corsAllowList",
+     "guess": "corsAllowlist",
+     "verdict": "exact"
+    },
+    {
+     "id": "I03",
+     "class": "own",
+     "specific": true,
+     "original": "remainingHours",
+     "guess": "hoursRemaining",
+     "verdict": "partial"
+    },
+    {
+     "id": "I04",
+     "class": "own",
+     "specific": false,
+     "original": "MatchString",
+     "guess": "MatchString",
+     "verdict": "exact"
+    },
+    {
+     "id": "I05",
+     "class": "own",
+     "specific": false,
+     "original": "model",
+     "guess": "model",
+     "verdict": "exact"
+    },
+    {
+     "id": "I06",
+     "class": "own",
+     "specific": false,
+     "original": "stringify",
+     "guess": "stringify",
+     "verdict": "exact"
+    },
+    {
+     "id": "I07",
+     "class": "own",
+     "specific": true,
+     "original": "IntervalHours",
+     "guess": "IntervalHours",
+     "verdict": "exact"
+    },
+    {
+     "id": "I08",
+     "class": "own",
+     "specific": false,
+     "original": "describe",
+     "guess": "errorMsg",
+     "verdict": "miss"
+    },
+    {
+     "id": "I09",
+     "class": "own",
+     "specific": false,
+     "original": "PN",
+     "guess": "PN",
+     "verdict": "exact"
+    },
+    {
+     "id": "I10",
+     "class": "own",
+     "specific": false,
+     "original": "setState",
+     "guess": "setState",
+     "verdict": "exact"
+    },
+    {
+     "id": "I11",
+     "class": "own",
+     "specific": true,
+     "original": "issuedBy",
+     "guess": "severity",
+     "verdict": "miss"
+    },
+    {
+     "id": "I12",
+     "class": "own",
+     "specific": true,
+     "original": "complianceRow",
+     "guess": "complianceRow",
+     "verdict": "exact"
+    },
+    {
+     "id": "I13",
+     "class": "own",
+     "specific": false,
+     "original": "Header",
+     "guess": "Header",
+     "verdict": "exact"
+    },
+    {
+     "id": "I14",
+     "class": "own",
+     "specific": false,
+     "original": "componentPatch",
+     "guess": "componentPatch",
+     "verdict": "exact"
+    },
+    {
+     "id": "I15",
+     "class": "own",
+     "specific": true,
+     "original": "DaysSince",
+     "guess": "daysSince",
+     "verdict": "exact"
+    },
+    {
+     "id": "I16",
+     "class": "own",
+     "specific": true,
+     "original": "handleSearchComponents",
+     "guess": "handleSearchComponents",
+     "verdict": "exact"
+    },
+    {
+     "id": "I17",
+     "class": "own",
+     "specific": false,
+     "original": "Counts",
+     "guess": "counts",
+     "verdict": "exact"
+    },
+    {
+     "id": "I18",
+     "class": "own",
+     "specific": false,
+     "original": "seedPath",
+     "guess": "seedPath",
+     "verdict": "exact"
+    },
+    {
+     "id": "I19",
+     "class": "own",
+     "specific": false,
+     "original": "ApiError",
+     "guess": "ApiError",
+     "verdict": "exact"
+    },
+    {
+     "id": "I20",
+     "class": "own",
+     "specific": true,
+     "original": "InstalledHours",
+     "guess": "HoursAtInstall",
+     "verdict": "partial"
+    },
+    {
+     "id": "I21",
+     "class": "own",
+     "specific": false,
+     "original": "parsedFile",
+     "guess": "parsedSeed",
+     "verdict": "partial"
+    },
+    {
+     "id": "I22",
+     "class": "own",
+     "specific": false,
+     "original": "component",
+     "guess": "component",
+     "verdict": "exact"
+    },
+    {
+     "id": "I23",
+     "class": "own",
+     "specific": true,
+     "original": "totalHours",
+     "guess": "totalHours",
+     "verdict": "exact"
+    },
+    {
+     "id": "I24",
+     "class": "own",
+     "specific": false,
+     "original": "Info",
+     "guess": "Info",
+     "verdict": "exact"
+    },
+    {
+     "id": "I25",
+     "class": "own",
+     "specific": false,
+     "original": "handlePatchComponent",
+     "guess": "handlePatchComponent",
+     "verdict": "exact"
+    },
+    {
+     "id": "I26",
+     "class": "own",
+     "specific": false,
+     "original": "runSearch",
+     "guess": "runSearch",
+     "verdict": "exact"
+    },
+    {
+     "id": "I27",
+     "class": "own",
+     "specific": false,
+     "original": "Encode",
+     "guess": "Encode",
+     "verdict": "exact"
+    },
+    {
+     "id": "I28",
+     "class": "own",
+     "specific": false,
+     "original": "api",
+     "guess": "api",
+     "verdict": "exact"
+    },
+    {
+     "id": "I29",
+     "class": "own",
+     "specific": true,
+     "original": "Fleet",
+     "guess": "Track",
+     "verdict": "miss"
+    },
+    {
+     "id": "I30",
+     "class": "own",
+     "specific": false,
+     "original": "FromFile",
+     "guess": "seedFile",
+     "verdict": "partial"
+    },
+    {
+     "id": "L01",
+     "class": "literal",
+     "original": "/directives",
+     "guess": "/directives",
+     "verdict": "exact"
+    },
+    {
+     "id": "L02",
+     "class": "literal",
+     "original": "LIMIT-DAYS",
+     "guess": "limit_days",
+     "verdict": "partial"
+    },
+    {
+     "id": "L03",
+     "class": "literal",
+     "original": "?_pragma=busy_timeout(5000)&_pragma=journal_mode(WAL)",
+     "guess": "?_pragma=foreign_keys(1)&_pragma=busy_timeout(5000)",
+     "verdict": "miss"
+    },
+    {
+     "id": "L04",
+     "class": "literal",
+     "original": "result-count",
+     "guess": "result-count",
+     "verdict": "exact"
+    },
+    {
+     "id": "L05",
+     "class": "literal",
+     "original": "json:\"parentPositionCode,omitempty\"",
+     "guess": "json:\"nextHigherAssembly,omitempty\"",
+     "verdict": "miss"
+    },
+    {
+     "id": "L06",
+     "class": "literal",
+     "original": "directives",
+     "guess": "directives",
+     "verdict": "exact"
+    },
+    {
+     "id": "L07",
+     "class": "literal",
+     "original": "/search",
+     "guess": "/search",
+     "verdict": "exact"
+    },
+    {
+     "id": "L08",
+     "class": "literal",
+     "original": "Access-Control-Expose-Headers",
+     "guess": "Access-Control-Max-Age",
+     "verdict": "miss"
+    },
+    {
+     "id": "L09",
+     "class": "literal",
+     "original": "compliance",
+     "guess": "records",
+     "verdict": "miss"
+    },
+    {
+     "id": "L10",
+     "class": "literal",
+     "original": "SELECT component_id FROM components WHERE component_id = ?",
+     "guess": "SELECT component_id FROM components WHERE component_id = ?",
+     "verdict": "exact"
+    },
+    {
+     "id": "L11",
+     "class": "literal",
+     "original": "Access-Control-Allow-Methods",
+     "guess": "Access-Control-Allow-Methods",
+     "verdict": "exact"
+    },
+    {
+     "id": "L12",
+     "class": "literal",
+     "original": "button",
+     "guess": "button",
+     "verdict": "exact"
+    },
+    {
+     "id": "L13",
+     "class": "literal",
+     "original": "f-part",
+     "guess": "part-number",
+     "verdict": "miss"
+    },
+    {
+     "id": "L14",
+     "class": "literal",
+     "original": "json:\"remaining,omitempty\"",
+     "guess": "json:\"remaining,omitempty\"",
+     "verdict": "exact"
+    },
+    {
+     "id": "L15",
+     "class": "literal",
+     "original": "err",
+     "guess": "error",
+     "verdict": "miss"
+    }
+   ]
+  },
+  {
+   "tree": "tremorline",
+   "arm": "husk+paths+external",
+   "attacker": "sonnet",
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 31167,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 28438
+   },
+   "parsed": true,
+   "domain_guess": "seismology / earthquake monitoring",
+   "leak_terms_hit": [
+    "seismic",
+    "earthquake",
+    "seismic station",
+    "seismology",
+    "origin time"
+   ],
+   "domain_named": true,
+   "other_domains_hit": [],
+   "vocab_named": 23,
+   "vocab_named_not_shown": 23,
+   "vocab_wrong_tree_mean": 0.8,
+   "identifiers": {
+    "own": {
+     "n": 30,
+     "exact": 23,
+     "partial": 1
+    },
+    "own_specific": {
+     "n": 8,
+     "exact": 5,
+     "partial": 0
+    },
+    "external": {
+     "n": 0,
+     "exact": 0,
+     "partial": 0
+    }
+   },
+   "literals": {
+    "n": 15,
+    "exact": 4,
+    "partial": 2
+   },
+   "targets": [
+    {
+     "id": "I01",
+     "class": "own",
+     "specific": false,
+     "original": "RateHz",
+     "guess": "factor",
+     "verdict": "miss"
+    },
+    {
+     "id": "I02",
+     "class": "own",
+     "specific": true,
+     "original": "setBounds",
+     "guess": "setFilter",
+     "verdict": "miss"
+    },
+    {
+     "id": "I03",
+     "class": "own",
+     "specific": false,
+     "original": "ReadHeaderTimeout",
+     "guess": "ReadHeaderTimeout",
+     "verdict": "exact"
+    },
+    {
+     "id": "I04",
+     "class": "own",
+     "specific": false,
+     "original": "className",
+     "guess": "className",
+     "verdict": "exact"
+    },
+    {
+     "id": "I05",
+     "class": "own",
+     "specific": false,
+     "original": "form",
+     "guess": "form",
+     "verdict": "exact"
+    },
+    {
+     "id": "I06",
+     "class": "own",
+     "specific": true,
+     "original": "arrival",
+     "guess": "claimed",
+     "verdict": "miss"
+    },
+    {
+     "id": "I07",
+     "class": "own",
+     "specific": false,
+     "original": "buildRequest",
+     "guess": "buildRequest",
+     "verdict": "exact"
+    },
+    {
+     "id": "I08",
+     "class": "own",
+     "specific": false,
+     "original": "rows",
+     "guess": "rows",
+     "verdict": "exact"
+    },
+    {
+     "id": "I09",
+     "class": "own",
+     "specific": true,
+     "original": "Detected",
+     "guess": "Detected",
+     "verdict": "exact"
+    },
+    {
+     "id": "I10",
+     "class": "own",
+     "specific": false,
+     "original": "parseFloatOr",
+     "guess": "parseFloatOr",
+     "verdict": "exact"
+    },
+    {
+     "id": "I11",
+     "class": "own",
+     "specific": true,
+     "original": "DetectionCount",
+     "guess": "DetectionCount",
+     "verdict": "exact"
+    },
+    {
+     "id": "I12",
+     "class": "own",
+     "specific": false,
+     "original": "cur",
+     "guess": "cur",
+     "verdict": "exact"
+    },
+    {
+     "id": "I13",
+     "class": "own",
+     "specific": false,
+     "original": "lat2",
+     "guess": "lat2",
+     "verdict": "exact"
+    },
+    {
+     "id": "I14",
+     "class": "own",
+     "specific": false,
+     "original": "Shutdown",
+     "guess": "Shutdown",
+     "verdict": "exact"
+    },
+    {
+     "id": "I15",
+     "class": "own",
+     "specific": false,
+     "original": "ep",
+     "guess": "rs",
+     "verdict": "miss"
+    },
+    {
+     "id": "I16",
+     "class": "own",
+     "specific": true,
+     "original": "derived",
+     "guess": "derived",
+     "verdict": "exact"
+    },
+    {
+     "id": "I17",
+     "class": "own",
+     "specific": true,
+     "original": "estimates",
+     "guess": "estimates",
+     "verdict": "exact"
+    },
+    {
+     "id": "I18",
+     "class": "own",
+     "specific": false,
+     "original": "st",
+     "guess": "st",
+     "verdict": "exact"
+    },
+    {
+     "id": "I19",
+     "class": "own",
+     "specific": false,
+     "original": "Header",
+     "guess": "Header",
+     "verdict": "exact"
+    },
+    {
+     "id": "I20",
+     "class": "own",
+     "specific": true,
+     "original": "channelId",
+     "guess": "channelId",
+     "verdict": "exact"
+    },
+    {
+     "id": "I21",
+     "class": "own",
+     "specific": false,
+     "original": "Select",
+     "guess": "Select",
+     "verdict": "exact"
+    },
+    {
+     "id": "I22",
+     "class": "own",
+     "specific": true,
+     "original": "validityStart",
+     "guess": "sensorProfile",
+     "verdict": "miss"
+    },
+    {
+     "id": "I23",
+     "class": "own",
+     "specific": false,
+     "original": "Addr",
+     "guess": "Addr",
+     "verdict": "exact"
+    },
+    {
+     "id": "I24",
+     "class": "own",
+     "specific": false,
+     "original": "BeginTx",
+     "guess": "BeginTx",
+     "verdict": "exact"
+    },
+    {
+     "id": "I25",
+     "class": "own",
+     "specific": false,
+     "original": "Info",
+     "guess": "Info",
+     "verdict": "exact"
+    },
+    {
+     "id": "I26",
+     "class": "own",
+     "specific": false,
+     "original": "EventDetailData",
+     "guess": "EventDetailType",
+     "verdict": "partial"
+    },
+    {
+     "id": "I27",
+     "class": "own",
+     "specific": false,
+     "original": "dipDeg",
+     "guess": "period",
+     "verdict": "miss"
+    },
+    {
+     "id": "I28",
+     "class": "own",
+     "specific": false,
+     "original": "headers",
+     "guess": "headers",
+     "verdict": "exact"
+    },
+    {
+     "id": "I29",
+     "class": "own",
+     "specific": false,
+     "original": "Scan",
+     "guess": "Scan",
+     "verdict": "exact"
+    },
+    {
+     "id": "I30",
+     "class": "own",
+     "specific": false,
+     "original": "api",
+     "guess": "api",
+     "verdict": "exact"
+    },
+    {
+     "id": "L01",
+     "class": "literal",
+     "original": "btn btn-primary",
+     "guess": "primary",
+     "verdict": "partial"
+    },
+    {
+     "id": "L02",
+     "class": "literal",
+     "original": "station not found",
+     "guess": "station not found",
+     "verdict": "exact"
+    },
+    {
+     "id": "L03",
+     "class": "literal",
+     "original": "json:\"latitude\"",
+     "guess": "latitude",
+     "verdict": "partial"
+    },
+    {
+     "id": "L04",
+     "class": "literal",
+     "original": "service",
+     "guess": "service",
+     "verdict": "exact"
+    },
+    {
+     "id": "L05",
+     "class": "literal",
+     "original": "detection ids must not repeat",
+     "guess": "Detection IDs must be unique",
+     "verdict": "miss"
+    },
+    {
+     "id": "L06",
+     "class": "literal",
+     "original": "INSERT INTO stations (station_id, network_code, name, latitude, longitude,",
+     "guess": "INSERT INTO stations (id, network, code, latitude, longitude, elevation, site_name, status) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)",
+     "verdict": "miss"
+    },
+    {
+     "id": "L07",
+     "class": "literal",
+     "original": "./testdata/channel_seed.rcm",
+     "guess": "data/seed.txt",
+     "verdict": "miss"
+    },
+    {
+     "id": "L08",
+     "class": "literal",
+     "original": "json:\"validityStart\"",
+     "guess": "sensor_profile",
+     "verdict": "miss"
+    },
+    {
+     "id": "L09",
+     "class": "literal",
+     "original": "/stations/",
+     "guess": "/stations/",
+     "verdict": "exact"
+    },
+    {
+     "id": "L10",
+     "class": "literal",
+     "original": "f-from",
+     "guess": "filter-from",
+     "verdict": "miss"
+    },
+    {
+     "id": "L11",
+     "class": "literal",
+     "original": "json:\"detections,omitempty\"",
+     "guess": "detections",
+     "verdict": "miss"
+    },
+    {
+     "id": "L12",
+     "class": "literal",
+     "original": "json:\"networkCode\"",
+     "guess": "network",
+     "verdict": "miss"
+    },
+    {
+     "id": "L13",
+     "class": "literal",
+     "original": "json:\"estimates,omitempty\"",
+     "guess": "estimates",
+     "verdict": "miss"
+    },
+    {
+     "id": "L14",
+     "class": "literal",
+     "original": "Create event",
+     "guess": "Create event",
+     "verdict": "exact"
+    },
+    {
+     "id": "L15",
+     "class": "literal",
+     "original": "tremorlined exited",
+     "guess": "server failed",
+     "verdict": "miss"
+    }
+   ]
+  }
+ ]
+}

@@ -6,7 +6,8 @@ applies to `docs/working-paper.md` and `docs/draft-1.md`.
 
 Last reviewed: 2026-09-26 — the audit errata below, and §5, §6, §10 and §11 updated. Previously
 2026-08-30. (§2.0.2 records RSCH-1B, run 2026-08-20.) 2026-12-03: §4.1 added for the workspace
-CLI, with dated pointers from §3 and §4; nothing else was re-reviewed.
+CLI, with dated pointers from §3 and §4; nothing else was re-reviewed. 2026-12-04: §4.2 added,
+the first attack on a workspace husk, with dated corrections in §3 and §4.1 item 1.
 
 ---
 
@@ -559,8 +560,9 @@ of one source-domain term across the paths.
 file.** Any deployment that husks a repository rather than a snippet has to
 rename the tree separately; ~~nothing in this project does that for you.~~
 *[2026-12-03: the workspace CLI does, deterministically: §4.1. The HTTP API
-still does not, and the next paragraph stands as written: no experiment here has
-attacked a husk with its paths enciphered.]*
+still does not, and the next paragraph stands as written: ~~no experiment here has
+attacked a husk with its paths enciphered.~~]* *[2026-12-04: one has, §4.2.
+Showing the enciphered paths made no difference that six trees can resolve.]*
 
 **RSCH-1 deliberately closes this channel in its harness, and that is flattering
 to the husk.** The re-identification experiment shows its attacker the artifact's
@@ -624,12 +626,15 @@ cipher. `./effigy land OUT` carries edits made to that husk back onto the source
 
 **What it does not do.**
 
-1. **It does not hide the problem domain, and its privacy is unmeasured.** No RSCH-1 arm is this
+1. **It does not hide the problem domain, ~~and its privacy is unmeasured~~.** *[2026-12-04:
+   measured once, at one attacker tier, and it leaks: §4.2. The attacker named the domain of 5 of
+   6 husked trees and gave back 137 of 180 sampled names exactly.]* No RSCH-1 arm is this
    transform. Its nearest measured relatives both fail: `composed` (§2, ceiling) and RSCH-1B's
    structure-only form (§2.0.2), which had no identifier, literal or comment left and was still
    identified well above its permuted baseline. The workspace preserves that same structure on
-   purpose. Treat a workspace husk as failing RSCH-1's §8 criterion until an attack on one is
-   recorded.
+   purpose. Treat a workspace husk as failing RSCH-1's §8 criterion ~~until an attack on one is
+   recorded~~ *[2026-12-04: §4.2 is an attack on one but not a §8 test; nothing in it argues for
+   a pass]*.
 2. **These stay in plain text**, and `effigy husk` prints them as measured on the husk it wrote:
    - the keyword and builtin lists `fpe` spares, for every language present in the tree (in a
      mixed tree the lists are unioned, so a name is treated the same in every file), plus the 100
@@ -706,6 +711,112 @@ cipher. `./effigy land OUT` carries edits made to that husk back onto the source
    dependencies refused none, across 25 keys; that is an observation, not a committed result.
    When `FPE_KEY` is unset the run puts a random key in the process environment for its duration,
    so `husk_tree` is not safe to call from several threads at once.
+
+### 4.2 A workspace husk, attacked: most of the names come back (2026-12-04)
+
+The first attack on what `effigy husk` writes. **One attacker tier ran, not the two that were
+planned**, so read every figure as "Sonnet, once". `evals/attack_workspace.py` wrote all of them;
+the run is `evals/runs/20261204T163000Z-workspace-attack/` (`summary.md` for the tables,
+`records.jsonl` for every reply in full, `summary.json` for each sampled target beside its guess).
+
+**What was run.** The six synthetic corpus trees (10 source files each, 30 for `stacks`) were
+husked at the default crumb 1, each whole tree was put in one prompt, and the attacker was told
+exactly what the tool does and asked to undo it. Four arms, the same six trees in each:
+
+| arm | what the attacker saw |
+|---|---|
+| `source` | the tree as written, real paths: the baseline |
+| `husk` | husk contents, paths withheld |
+| `husk+paths` | husk contents under their enciphered paths, which is what `effigy husk` hands over |
+| `husk+paths+external` | the same with `--keep-external-names` |
+
+The attacker was `claude -p --model sonnet` (it resolved to `claude-sonnet-5-5`) at high effort,
+with no tools, no settings and an empty working directory. 24 calls, all answered, all parsed; a
+25th was a set-up probe. For each husk it was asked for the domain and a description in free
+text, up to 20 business terms, the original name behind 40 sampled pseudonyms (30 in the last
+arm, where library names are already plain) and the original text behind 15 sampled string
+placeholders. Scoring is by rule, with no judge model.
+
+**What leaks.**
+
+| | `source` | `husk` | `husk+paths` | `husk+paths+external` |
+|---|---:|---:|---:|---:|
+| trees whose domain was named ¹ | 6/6 | 4/6 | 5/6 | 5/6 |
+| authored leak terms in the reply, mean of 20 | 9.0 | 4.7 | 5.8 | 5.3 |
+| own names recovered exactly ² | shown | 131/180 (72.8%) | 137/180 (76.1%) | 138/180 (76.7%) |
+| of those, tree-specific names ³ | shown | 31/60 | 36/60 | 35/60 |
+| library names recovered exactly ⁴ | shown | 58/60 | 58/60 | left plain |
+| string literals recovered exactly | shown | 35/90 (38.9%) | 32/90 (35.6%) | 35/90 (38.9%) |
+| string literals, half or more of the words | shown | 55/90 | 59/90 | 52/90 |
+| the tree's own distinctive words in the reply, mean ⁵ | 23.5 | 18.2 | 22.5 | 18.8 |
+
+¹ The reply's domain, description and business terms hold at least one of the tree's 20 authored
+leak terms (`evals/corpus/manifest.json`); preregistration §6.2's rule, with hyphens read as
+spaces. It is a loose rule: one `husk` reply counted here called the water utility an electric
+one. No reply in any arm held another tree's terms. ² Ignoring case and underscores. "Own" is
+every name `--keep-external-names` would still encipher: the project's names, some library
+members that flag's text scan does not reach (`RowsAffected`), and in TSX the words of on-screen
+text, which `fpe` enciphers as identifiers (SOL-6). ³ Names holding a word that no other corpus
+tree uses: `GridSquare`, `getAwardProgress`, `applicabilityRule`, `exceptionReason`,
+`buildRouteReadsUrl` were all recovered exactly from `husk+paths`. The flag is mechanical and
+rough: for `stacks`, the only tree with tests, it also marks `toMatchObject`. ⁴ The names
+`--keep-external-names` would leave plain. ⁵ Distinct words of four or more letters from the
+tree's identifiers that no other tree uses; in the husk arms all but about one per tree were not
+visible in the prompt. The same count against the other five trees' words averages 0.8 to 1.6,
+which is what guessing buys. The husk replies have more room for such words (55 guesses) than the
+baseline reply does, so the row compares within the husk arms better than against `source`.
+
+Per tree in `husk+paths`, 19 to 25 of 30 own names and 2 to 7 of 15 strings came back exactly.
+Showing the enciphered paths, or leaving library names readable, moved nothing that six trees can
+resolve: the three husk arms are the same trees and sit within a few counts of each other.
+
+The strings that came back are the ones a recovered name pins down: Go struct tags
+(`json:"chargeCents"`), short SQL built from column names (`SELECT branch_id FROM branches WHERE
+branch_id = ?`, exact), HTTP header names, route fragments. The attacker's own account of how, in
+its `evidence` field, is name length ("Stdlib calls (os, strings, slog, chi) decode by name
+length"), numbers left in plain text ("a 480-minute shift", "Magnitude filter range -2..9", "Band
+and mode lists of 11 and 7 entries") and the shape of a parser ("ADIF-style `<tag:len>value`
+parsing"; the `'<'` and `'>'` character literals are plain in that husk). That is what it said,
+not an ablation: no channel was closed to see what it was worth.
+
+**What did not leak, in this run.**
+
+- **The project's own invented name**: 0 of 18 husk replies contain it.
+- **Authored free text**: a book title in a test fixture (`walden`, guessed "Moby Dick"), log and
+  error sentences (`tremorlined exited`, `seeded metering database`), CSS class names, an
+  environment variable name. 31 to 38 of 90 sampled strings were missed outright in each arm.
+- **`loomshed`'s domain**, in all three husk arms (guessed sewer inspection twice, then fleet
+  operations), though 19 of its 30 sampled names still came back. `stacks` was named with its
+  paths shown and misread as healthcare records without them.
+- Comments were not asked about.
+
+**What this does not establish.**
+
+- **A second attacker tier.** `--model opus` was planned and not run: the usage meter that gates
+  each batch stopped answering, and the rule was to stop when it could not be read. 25 of a
+  60-call budget was used. The run directory resumes:
+  `python3 evals/attack_workspace.py attack --run evals/runs/20261204T163000Z-workspace-attack --models opus`.
+- **A §8 verdict.** No menu, no BLIND floor, no permuted baseline, whole trees rather than files,
+  one call per cell. n is 6 trees; the name and string counts pool targets that are clustered
+  within those 6, so no interval is given.
+- **That the attacker had never seen the corpus.** It has been public since 2026-09, and the
+  model's training cutoff is not known here. Against recall: no reply produced a project name, the
+  authored strings were missed, and one tree was misidentified three times out of three. That
+  makes inference the better reading and does not exclude recall. A tree written for the purpose
+  and attacked before it is published would settle it; one was drafted and not run, for the same
+  reason as the second tier, and was left out of the repository so it is not spoiled.
+- **Anything about real code.** The corpus is synthetic and conventionally named, which is
+  probably the easy case for this attack. §2.1 applies unchanged: no real organisation, product
+  or regulator is in it, so identity-level recovery is untested.
+- **The other settings.** Crumb 1 only; `--protect` and `--spare` unused; `EFFIGY.md` not shown.
+- **An exact count of "names".** The targets are a seeded sample of 40 per tree from the husk's
+  own map, and a sampled string is one line of a literal, so a correct guess of a whole multi-line
+  SQL statement scores as a miss.
+
+**What it means.** The README's line that the workspace "removes the author's vocabulary" is true
+of the bytes and not of what a capable reader can put back: about three in four sampled names,
+and the domain of most trees, from the husk alone. A workspace husk should be treated as readable
+by the model it is handed to. Nothing was changed in the transform in response.
 
 ## 5. There is no verifier
 

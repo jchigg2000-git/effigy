@@ -197,10 +197,15 @@ Three things are enforced, and each has a test in
   conflict and is left alone.
 
 **What it does not do: hide the problem domain.** It removes the author's
-vocabulary. Structure is kept on purpose, and item 2 under *Status* below is
-the measurement that structure alone identifies the domain well above chance.
-No experiment in this repository has attacked a workspace husk, so treat it as
-failing RSCH-1 until one does. Numbers, external import paths, tool directives
+vocabulary from the bytes, and a capable reader puts most of it back. Structure
+is kept on purpose, and item 2 under *Status* below is the measurement that
+structure alone identifies the domain well above chance.
+~~No experiment in this repository has attacked a workspace husk, so treat it as
+failing RSCH-1 until one does.~~ *[2026-12-04: one has. Handed six husked
+synthetic trees, one attacker (Sonnet; a second tier is still owed) named the
+domain of 5 and gave back 137 of 180 sampled names exactly and 32 of 90 sampled
+strings; it did not recover any project's own name. `LIMITATIONS.md` §4.2.
+Treat a husk as readable by the model you hand it to.]* Numbers, external import paths, tool directives
 (`//go:embed schema.sql`) and each language's keyword and builtin lists stay in
 plain text; `effigy husk` prints what it left, measured on the husk it wrote.
 Files that are not source code in a supported language are left out, so the
@@ -292,7 +297,10 @@ The seven things a reader should know before trusting anything in this repo:
    111 of 120 (forced choice).
 3. **~~Nothing husks file paths.~~** *[2026-12-03: the workspace CLI enciphers
    directory names, file names and in-tree import paths; the HTTP API still does
-   not, and no experiment here has measured the path channel either way.]*
+   not, and ~~no experiment here has measured the path channel either way~~.
+   2026-12-04: the workspace attack showed its husks with and without their
+   enciphered paths and six trees could not tell the two apart
+   (`LIMITATIONS.md` §4.2); real paths were shown only with the unhusked source.]*
    RSCH-1 shows its attacker the bytes and the
    language and nothing else — no path, no filename, no directory layout —
    deliberately, and flatteringly to the husk. So no result here may be read as
@@ -305,7 +313,8 @@ The seven things a reader should know before trusting anything in this repo:
    recorded results was chained by the eval harness, not by the API.
    *[2026-12-03: the workspace CLI composes them and also hides comment prose.
    The API is unchanged, and the workspace's output is not what any RSCH-1 arm
-   measured.]*
+   measured. 2026-12-04: it has its own attack, outside RSCH-1, and most of the
+   hidden names came back: `LIMITATIONS.md` §4.2.]*
 5. **The verifier does not exist.** The design's own method section calls it
    "the load-bearing piece" and calls prompt-only enforcement of the
    pathology-anchor invariant "a category error." Nothing computes CPG

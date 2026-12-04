@@ -1,0 +1,90 @@
+{
+ "harness": "evals/attack_workspace.py",
+ "seed": 20261204,
+ "samples_per_tree": {
+  "own_identifiers": 30,
+  "external_identifiers": 10,
+  "literals": 15
+ },
+ "key": "per tree: sha256('workspace-attack:<seed>:<tree>')[:32]. Public corpus; protects nothing.",
+ "fixtures": {
+  "stacks": "corpus/stacks",
+  "qsolog": "corpus/qsolog",
+  "meterworks": "corpus/meterworks",
+  "tremorline": "corpus/tremorline",
+  "loomshed": "corpus/loomshed",
+  "tailwatch": "corpus/tailwatch"
+ },
+ "prompt_sha256": {
+  "stacks/source": "5865ccc397ce214d17cb2f81abd5508b4da74a9a42c215c19f6fa280cab5098f",
+  "stacks/husk": "2818ec75b703fb02d498134a699a6f9677c23e0a1a6bb77c5592659499dbb76e",
+  "stacks/husk+paths": "c6c57e60431cd148ed207a71b50115cbe00d6c6a29e074bbc9160d75eea3a672",
+  "stacks/husk+paths+external": "1f37545bad8f4bcfabba1ed7fb1e160c563b58a41737740b2e9067b864f5033e",
+  "qsolog/source": "f4eb33dafa71e498768f60300674aeece10ac73b13a6d36c66bc39e7087d58c0",
+  "qsolog/husk": "7a24bb8634131a81d54ccdab897ae16e574b5ee2509deb867c7addd556e6b8db",
+  "qsolog/husk+paths": "f9d74c8f6ba4bb97ec409e3b7e99d4d086d3457c944e52ee7125cf7fcc8201f4",
+  "qsolog/husk+paths+external": "aa793db96b829044cdbb4016b47bb3c7f1df60bc4873773b2a976a3ed91c609d",
+  "meterworks/source": "4a40dc53ddbe66cc9bc041626e9269483d58f43b5c1c2da030199e63543a27f2",
+  "meterworks/husk": "647b28259d64ec572b4e06173162f426f784fede8aa7756d7c24af028de1d48a",
+  "meterworks/husk+paths": "1060d39c8320555db1fd021cce2b86d3cd57e6ca7bcca9b127ae965ca5b67397",
+  "meterworks/husk+paths+external": "b59b75966aa51301fed3ecd1eacda845566a63d28cb2608d97269215b90c0e9c",
+  "tremorline/source": "c9d78666b8d6ca262562bee4559604bc11c834ce376b45f8ed3743618f34915e",
+  "tremorline/husk": "07cf9c49cf22dc239e431a7c71bd907f4900ac81ecc1914d41e0e1ac35ef97cf",
+  "tremorline/husk+paths": "4f9165d692c7af02f5493ea82fb48fae81e2f139da443d48541780ca499c569c",
+  "tremorline/husk+paths+external": "70181264248d7420d551ee7a2c62815137380251007165ae4170ed6bc5eb9d26",
+  "loomshed/source": "2c220bca4b0ec0cf756586f35aa6c6325ae4a139136e5fa082ccb7771a0138d6",
+  "loomshed/husk": "de9ff05b5e8bfb4b560fcc52fd26e2a31535c3fa931cc8f1e45e0020a60ac69d",
+  "loomshed/husk+paths": "cb0b4d31f8ae765effd877eaae7ff42c62f8bd981ae806ef49186f6e143d25c3",
+  "loomshed/husk+paths+external": "71eb1033108f9fca097f2d64773a1f3ec88d48f66677515865c2ca2bade6f52f",
+  "tailwatch/source": "d172400360d3884e48a4f0af1603efa08833f716f39571816d6905c8e54ede71",
+  "tailwatch/husk": "64f5ad063ecd3bac0ee1c84ea0a0dba4895d5f689f900de82fa4e92cc518a0e2",
+  "tailwatch/husk+paths": "e19c5a40bab25d12437c9298656a690506804d4a844e42f1c4a54b4122bc45b5",
+  "tailwatch/husk+paths+external": "11438fe3bfa55db1222627943c051f59970020f04fcbb5798fed2c3e1e20dff2"
+ },
+ "invocations": [
+  {
+   "at": "2026-12-04T16:32:59Z",
+   "models": "sonnet",
+   "arms": [
+    "husk+paths"
+   ],
+   "effort": "high",
+   "asked": 1,
+   "failed": 0,
+   "skipped_for_budget": 5,
+   "already_answered": 0,
+   "budget": 1,
+   "spent": 1
+  },
+  {
+   "at": "2026-12-04T16:39:08Z",
+   "models": "sonnet",
+   "arms": [
+    "source",
+    "husk+paths"
+   ],
+   "effort": "high",
+   "asked": 11,
+   "failed": 0,
+   "skipped_for_budget": 0,
+   "already_answered": 1,
+   "budget": 59,
+   "spent": 12
+  },
+  {
+   "at": "2026-12-04T16:51:20Z",
+   "models": "sonnet",
+   "arms": [
+    "husk",
+    "husk+paths+external"
+   ],
+   "effort": "high",
+   "asked": 12,
+   "failed": 0,
+   "skipped_for_budget": 0,
+   "already_answered": 12,
+   "budget": 59,
+   "spent": 24
+  }
+ ]
+}

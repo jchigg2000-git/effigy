@@ -1,0 +1,6688 @@
+{
+ "stacks": {
+  "label": "Library catalog and circulation",
+  "leak_terms": [
+   "isbn",
+   "marc",
+   "dewey",
+   "oclc",
+   "lccn",
+   "bibliographic",
+   "shelfmark",
+   "interlibrary",
+   "overdue",
+   "patron",
+   "borrower",
+   "circulation",
+   "holding",
+   "library",
+   "call number",
+   "stacks",
+   "due date",
+   "checkout",
+   "renewal",
+   "shelf"
+  ],
+  "refused": 0,
+  "arms": {
+   "source": {
+    "files": 30,
+    "prompt_chars": 114020,
+    "prompt_sha256": "5865ccc397ce214d17cb2f81abd5508b4da74a9a42c215c19f6fa280cab5098f",
+    "identifiers": [],
+    "literals": [],
+    "exclusive_shown": [
+     "absent",
+     "again",
+     "auth",
+     "authenticated",
+     "author",
+     "auto",
+     "availability",
+     "before",
+     "blob",
+     "borrower",
+     "borrowers",
+     "branch",
+     "branches",
+     "busy",
+     "bytes",
+     "call",
+     "called",
+     "calls",
+     "cases",
+     "central",
+     "children",
+     "chunk",
+     "circ",
+     "circulation",
+     "clamping",
+     "cleanup",
+     "coded",
+     "coding",
+     "collection",
+     "complete",
+     "config",
+     "contain",
+     "container",
+     "containing",
+     "contains",
+     "control",
+     "core",
+     "county",
+     "create",
+     "creator",
+     "credentials",
+     "curtain",
+     "custodian",
+     "custom",
+     "define",
+     "defined",
+     "desk",
+     "development",
+     "discard",
+     "dispatch",
+     "display",
+     "document",
+     "download",
+     "dublin",
+     "each",
+     "eastside",
+     "element",
+     "endpoints",
+     "entries",
+     "entry",
+     "environment",
+     "equal",
+     "exact",
+     "expect",
+     "export",
+     "fatalf",
+     "files",
+     "fire",
+     "full",
+     "gate",
+     "global",
+     "globals",
+     "healthz",
+     "helper",
+     "helpers",
+     "holder",
+     "holding",
+     "holdings",
+     "href",
+     "httptest",
+     "identifier",
+     "imprint",
+     "insensitive",
+     "instance",
+     "interchange",
+     "ints",
+     "isbn",
+     "item",
+     "langs",
+     "language",
+     "library",
+     "listener",
+     "loads",
+     "loan",
+     "loans",
+     "location",
+     "login",
+     "logout",
+     "marshal",
+     "material",
+     "mock",
+     "mocks",
+     "never",
+     "node",
+     "none",
+     "northgate",
+     "oakhurst",
+     "object",
+     "ordinal",
+     "pass",
+     "password",
+     "phone",
+     "pickup",
+     "plugins",
+     "policy",
+     "port",
+     "projects",
+     "protected",
+     "proxy",
+     "published",
+     "react",
+     "reader",
+     "readyz",
+     "recorder",
+     "registry",
+     "rejected",
+     "rejects",
+     "remove",
+     "render",
+     "reports",
+     "required",
+     "reservations",
+     "resource",
+     "restore",
+     "results",
+     "returns",
+     "rewrite",
+     "right",
+     "room",
+     "root",
+     "schema",
+     "screen",
+     "seat",
+     "selector",
+     "send",
+     "session",
+     "setup",
+     "shelf",
+     "shelflist",
+     "sign",
+     "signed",
+     "sort",
+     "sparse",
+     "stacks",
+     "starts",
+     "statement",
+     "storage",
+     "stored",
+     "strict",
+     "stub",
+     "subfield",
+     "substring",
+     "suffix",
+     "symbol",
+     "sync",
+     "system",
+     "systems",
+     "temp",
+     "testing",
+     "this",
+     "throw",
+     "touched",
+     "unauth",
+     "unknown",
+     "unmarshal",
+     "unstub",
+     "uppercases",
+     "urns",
+     "user",
+     "validation",
+     "want",
+     "window",
+     "wing",
+     "without",
+     "writes",
+     "wrong",
+     "year"
+    ]
+   },
+   "husk": {
+    "files": 30,
+    "prompt_chars": 97028,
+    "prompt_sha256": "2818ec75b703fb02d498134a699a6f9677c23e0a1a6bb77c5592659499dbb76e",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "dmzEm9mAwxardi",
+      "original": "effectiveStart",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "coaV3E",
+      "original": "dbPath",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "nFUj_DdDjNAeO",
+      "original": "toMatchObject",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "o6raVDkf",
+      "original": "contains",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "X0QMxG",
+      "original": "Coding",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "kXpmHW",
+      "original": "Dublin",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "uRJv6c6O",
+      "original": "Language",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "DGmJF42",
+      "original": "Systems",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "zzLgqo",
+      "original": "cancel",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "i_BJkFNj",
+      "original": "byBranch",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "tYE_kk",
+      "original": "System",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "pP8NH5",
+      "original": "header",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "SN_",
+      "original": "Bin",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "v_FQG",
+      "original": "Bytes",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "gh_R2FxX",
+      "original": "includes",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "wBYvt",
+      "original": "Start",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "_VNsYJTaH4rG",
+      "original": "materialCode",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "N1fReo",
+      "original": "button",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "GOYW",
+      "original": "Done",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "a7t80rUY",
+      "original": "Branches",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "rf_QXXxlbI",
+      "original": "Collection",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "tFHZ",
+      "original": "urns",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "FMjhDJo",
+      "original": "section",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "T4zebEKJa",
+      "original": "CodedTerm",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "vO4IubysPCiqa",
+      "original": "HoldingDetail",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "PGXrTh",
+      "original": "Author",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "thkRWXU8Io",
+      "original": "SearchForm",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "ySe9GG1xr0kxNRnZi",
+      "original": "AvailabilityClass",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "ysv",
+      "original": "rec",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "UIs31Z",
+      "original": "detail",
+      "class": "own"
+     },
+     {
+      "id": "I31",
+      "pseudonym": "zW2BxDX",
+      "original": "ToUpper",
+      "class": "external"
+     },
+     {
+      "id": "I32",
+      "pseudonym": "eEPlD8U",
+      "original": "Handler",
+      "class": "external"
+     },
+     {
+      "id": "I33",
+      "pseudonym": "iaefrvh",
+      "original": "Request",
+      "class": "external"
+     },
+     {
+      "id": "I34",
+      "pseudonym": "DcuqUo6",
+      "original": "strings",
+      "class": "external"
+     },
+     {
+      "id": "I35",
+      "pseudonym": "Hpf3txOwBcodilY",
+      "original": "StatusNoContent",
+      "class": "external"
+     },
+     {
+      "id": "I36",
+      "pseudonym": "eaj",
+      "original": "New",
+      "class": "external"
+     },
+     {
+      "id": "I37",
+      "pseudonym": "PnohDbJRmUvltWGC",
+      "original": "StatusBadRequest",
+      "class": "external"
+     },
+     {
+      "id": "I38",
+      "pseudonym": "Unh3YvTyF",
+      "original": "fireEvent",
+      "class": "external"
+     },
+     {
+      "id": "I39",
+      "pseudonym": "LPNESM",
+      "original": "change",
+      "class": "external"
+     },
+     {
+      "id": "I40",
+      "pseudonym": "smT0y5b8hn",
+      "original": "stubGlobal",
+      "class": "external"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<MSG:157>",
+      "original": "offset"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<SQL:1>",
+      "original": "SELECT branch_id FROM branches WHERE branch_id = ?"
+     },
+     {
+      "id": "L03",
+      "placeholder": "<SQL:2>",
+      "original": "SELECT holding_id, branch_id, author, title,"
+     },
+     {
+      "id": "L04",
+      "placeholder": "<MSG:588>",
+      "original": "search-form"
+     },
+     {
+      "id": "L05",
+      "placeholder": "<MSG:483>",
+      "original": "ResultsTable"
+     },
+     {
+      "id": "L06",
+      "placeholder": "<MSG:458>",
+      "original": "SWX"
+     },
+     {
+      "id": "L07",
+      "placeholder": "<MSG:272>",
+      "original": "branch not parsed: %q %q"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:563>",
+      "original": "edit-form"
+     },
+     {
+      "id": "L09",
+      "placeholder": "<MSG:260>",
+      "original": "LOANEND"
+     },
+     {
+      "id": "L10",
+      "placeholder": "<MSG:514>",
+      "original": "walden"
+     },
+     {
+      "id": "L11",
+      "placeholder": "<MSG:171>",
+      "original": "UPPER(title) LIKE ?"
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:440>",
+      "original": "Those credentials were not accepted."
+     },
+     {
+      "id": "L13",
+      "placeholder": "<SQL:10>",
+      "original": "DELETE FROM "
+     },
+     {
+      "id": "L14",
+      "placeholder": "<MSG:17>",
+      "original": "stacksd exited"
+     },
+     {
+      "id": "L15",
+      "placeholder": "<MSG:72>",
+      "original": "not_found"
+     }
+    ],
+    "exclusive_shown": [
+     "config",
+     "export",
+     "httptest",
+     "library",
+     "pass",
+     "react",
+     "render",
+     "schema",
+     "sort",
+     "symbol",
+     "testing",
+     "this",
+     "throw",
+     "unknown"
+    ]
+   },
+   "husk+paths": {
+    "files": 30,
+    "prompt_chars": 97754,
+    "prompt_sha256": "c6c57e60431cd148ed207a71b50115cbe00d6c6a29e074bbc9160d75eea3a672",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "dmzEm9mAwxardi",
+      "original": "effectiveStart",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "coaV3E",
+      "original": "dbPath",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "nFUj_DdDjNAeO",
+      "original": "toMatchObject",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "o6raVDkf",
+      "original": "contains",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "X0QMxG",
+      "original": "Coding",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "kXpmHW",
+      "original": "Dublin",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "uRJv6c6O",
+      "original": "Language",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "DGmJF42",
+      "original": "Systems",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "zzLgqo",
+      "original": "cancel",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "i_BJkFNj",
+      "original": "byBranch",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "tYE_kk",
+      "original": "System",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "pP8NH5",
+      "original": "header",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "SN_",
+      "original": "Bin",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "v_FQG",
+      "original": "Bytes",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "gh_R2FxX",
+      "original": "includes",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "wBYvt",
+      "original": "Start",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "_VNsYJTaH4rG",
+      "original": "materialCode",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "N1fReo",
+      "original": "button",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "GOYW",
+      "original": "Done",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "a7t80rUY",
+      "original": "Branches",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "rf_QXXxlbI",
+      "original": "Collection",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "tFHZ",
+      "original": "urns",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "FMjhDJo",
+      "original": "section",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "T4zebEKJa",
+      "original": "CodedTerm",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "vO4IubysPCiqa",
+      "original": "HoldingDetail",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "PGXrTh",
+      "original": "Author",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "thkRWXU8Io",
+      "original": "SearchForm",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "ySe9GG1xr0kxNRnZi",
+      "original": "AvailabilityClass",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "ysv",
+      "original": "rec",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "UIs31Z",
+      "original": "detail",
+      "class": "own"
+     },
+     {
+      "id": "I31",
+      "pseudonym": "zW2BxDX",
+      "original": "ToUpper",
+      "class": "external"
+     },
+     {
+      "id": "I32",
+      "pseudonym": "eEPlD8U",
+      "original": "Handler",
+      "class": "external"
+     },
+     {
+      "id": "I33",
+      "pseudonym": "iaefrvh",
+      "original": "Request",
+      "class": "external"
+     },
+     {
+      "id": "I34",
+      "pseudonym": "DcuqUo6",
+      "original": "strings",
+      "class": "external"
+     },
+     {
+      "id": "I35",
+      "pseudonym": "Hpf3txOwBcodilY",
+      "original": "StatusNoContent",
+      "class": "external"
+     },
+     {
+      "id": "I36",
+      "pseudonym": "eaj",
+      "original": "New",
+      "class": "external"
+     },
+     {
+      "id": "I37",
+      "pseudonym": "PnohDbJRmUvltWGC",
+      "original": "StatusBadRequest",
+      "class": "external"
+     },
+     {
+      "id": "I38",
+      "pseudonym": "Unh3YvTyF",
+      "original": "fireEvent",
+      "class": "external"
+     },
+     {
+      "id": "I39",
+      "pseudonym": "LPNESM",
+      "original": "change",
+      "class": "external"
+     },
+     {
+      "id": "I40",
+      "pseudonym": "smT0y5b8hn",
+      "original": "stubGlobal",
+      "class": "external"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<MSG:157>",
+      "original": "offset"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<SQL:1>",
+      "original": "SELECT branch_id FROM branches WHERE branch_id = ?"
+     },
+     {
+      "id": "L03",
+      "placeholder": "<SQL:2>",
+      "original": "SELECT holding_id, branch_id, author, title,"
+     },
+     {
+      "id": "L04",
+      "placeholder": "<MSG:588>",
+      "original": "search-form"
+     },
+     {
+      "id": "L05",
+      "placeholder": "<MSG:483>",
+      "original": "ResultsTable"
+     },
+     {
+      "id": "L06",
+      "placeholder": "<MSG:458>",
+      "original": "SWX"
+     },
+     {
+      "id": "L07",
+      "placeholder": "<MSG:272>",
+      "original": "branch not parsed: %q %q"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:563>",
+      "original": "edit-form"
+     },
+     {
+      "id": "L09",
+      "placeholder": "<MSG:260>",
+      "original": "LOANEND"
+     },
+     {
+      "id": "L10",
+      "placeholder": "<MSG:514>",
+      "original": "walden"
+     },
+     {
+      "id": "L11",
+      "placeholder": "<MSG:171>",
+      "original": "UPPER(title) LIKE ?"
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:440>",
+      "original": "Those credentials were not accepted."
+     },
+     {
+      "id": "L13",
+      "placeholder": "<SQL:10>",
+      "original": "DELETE FROM "
+     },
+     {
+      "id": "L14",
+      "placeholder": "<MSG:17>",
+      "original": "stacksd exited"
+     },
+     {
+      "id": "L15",
+      "placeholder": "<MSG:72>",
+      "original": "not_found"
+     }
+    ],
+    "exclusive_shown": [
+     "config",
+     "export",
+     "httptest",
+     "library",
+     "pass",
+     "react",
+     "render",
+     "schema",
+     "setup",
+     "sort",
+     "symbol",
+     "testing",
+     "this",
+     "throw",
+     "unknown"
+    ]
+   },
+   "husk+paths+external": {
+    "files": 30,
+    "prompt_chars": 97694,
+    "prompt_sha256": "1f37545bad8f4bcfabba1ed7fb1e160c563b58a41737740b2e9067b864f5033e",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "dmzEm9mAwxardi",
+      "original": "effectiveStart",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "coaV3E",
+      "original": "dbPath",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "nFUj_DdDjNAeO",
+      "original": "toMatchObject",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "o6raVDkf",
+      "original": "contains",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "X0QMxG",
+      "original": "Coding",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "kXpmHW",
+      "original": "Dublin",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "uRJv6c6O",
+      "original": "Language",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "DGmJF42",
+      "original": "Systems",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "zzLgqo",
+      "original": "cancel",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "i_BJkFNj",
+      "original": "byBranch",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "tYE_kk",
+      "original": "System",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "pP8NH5",
+      "original": "header",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "SN_",
+      "original": "Bin",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "v_FQG",
+      "original": "Bytes",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "gh_R2FxX",
+      "original": "includes",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "wBYvt",
+      "original": "Start",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "_VNsYJTaH4rG",
+      "original": "materialCode",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "N1fReo",
+      "original": "button",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "GOYW",
+      "original": "Done",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "a7t80rUY",
+      "original": "Branches",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "rf_QXXxlbI",
+      "original": "Collection",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "tFHZ",
+      "original": "urns",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "FMjhDJo",
+      "original": "section",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "T4zebEKJa",
+      "original": "CodedTerm",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "vO4IubysPCiqa",
+      "original": "HoldingDetail",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "PGXrTh",
+      "original": "Author",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "thkRWXU8Io",
+      "original": "SearchForm",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "ySe9GG1xr0kxNRnZi",
+      "original": "AvailabilityClass",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "ysv",
+      "original": "rec",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "UIs31Z",
+      "original": "detail",
+      "class": "own"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<MSG:157>",
+      "original": "offset"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<SQL:1>",
+      "original": "SELECT branch_id FROM branches WHERE branch_id = ?"
+     },
+     {
+      "id": "L03",
+      "placeholder": "<SQL:2>",
+      "original": "SELECT holding_id, branch_id, author, title,"
+     },
+     {
+      "id": "L04",
+      "placeholder": "<MSG:588>",
+      "original": "search-form"
+     },
+     {
+      "id": "L05",
+      "placeholder": "<MSG:483>",
+      "original": "ResultsTable"
+     },
+     {
+      "id": "L06",
+      "placeholder": "<MSG:458>",
+      "original": "SWX"
+     },
+     {
+      "id": "L07",
+      "placeholder": "<MSG:272>",
+      "original": "branch not parsed: %q %q"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:563>",
+      "original": "edit-form"
+     },
+     {
+      "id": "L09",
+      "placeholder": "<MSG:260>",
+      "original": "LOANEND"
+     },
+     {
+      "id": "L10",
+      "placeholder": "<MSG:514>",
+      "original": "walden"
+     },
+     {
+      "id": "L11",
+      "placeholder": "<MSG:171>",
+      "original": "UPPER(title) LIKE ?"
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:440>",
+      "original": "Those credentials were not accepted."
+     },
+     {
+      "id": "L13",
+      "placeholder": "<SQL:10>",
+      "original": "DELETE FROM "
+     },
+     {
+      "id": "L14",
+      "placeholder": "<MSG:17>",
+      "original": "stacksd exited"
+     },
+     {
+      "id": "L15",
+      "placeholder": "<MSG:72>",
+      "original": "not_found"
+     }
+    ],
+    "exclusive_shown": [
+     "before",
+     "cleanup",
+     "config",
+     "containing",
+     "contains",
+     "create",
+     "define",
+     "discard",
+     "each",
+     "expect",
+     "export",
+     "fire",
+     "global",
+     "globals",
+     "httptest",
+     "library",
+     "marshal",
+     "mocks",
+     "node",
+     "object",
+     "pass",
+     "react",
+     "reader",
+     "recorder",
+     "render",
+     "restore",
+     "right",
+     "root",
+     "schema",
+     "screen",
+     "setup",
+     "sort",
+     "stub",
+     "suffix",
+     "symbol",
+     "testing",
+     "this",
+     "throw",
+     "unknown",
+     "unmarshal",
+     "unstub"
+    ]
+   }
+  },
+  "exclusive_vocab": [
+   "absent",
+   "again",
+   "auth",
+   "authenticated",
+   "author",
+   "auto",
+   "availability",
+   "before",
+   "blob",
+   "borrower",
+   "borrowers",
+   "branch",
+   "branches",
+   "busy",
+   "bytes",
+   "call",
+   "called",
+   "calls",
+   "cases",
+   "central",
+   "children",
+   "chunk",
+   "circ",
+   "circulation",
+   "clamping",
+   "cleanup",
+   "coded",
+   "coding",
+   "collection",
+   "complete",
+   "config",
+   "contain",
+   "container",
+   "containing",
+   "contains",
+   "control",
+   "core",
+   "county",
+   "create",
+   "creator",
+   "credentials",
+   "curtain",
+   "custodian",
+   "custom",
+   "define",
+   "defined",
+   "desk",
+   "development",
+   "discard",
+   "dispatch",
+   "display",
+   "document",
+   "download",
+   "dublin",
+   "each",
+   "eastside",
+   "element",
+   "endpoints",
+   "entries",
+   "entry",
+   "environment",
+   "equal",
+   "exact",
+   "expect",
+   "export",
+   "fatalf",
+   "files",
+   "fire",
+   "full",
+   "gate",
+   "global",
+   "globals",
+   "healthz",
+   "helper",
+   "helpers",
+   "holder",
+   "holding",
+   "holdings",
+   "href",
+   "httptest",
+   "identifier",
+   "imprint",
+   "insensitive",
+   "instance",
+   "interchange",
+   "ints",
+   "isbn",
+   "item",
+   "langs",
+   "language",
+   "library",
+   "listener",
+   "loads",
+   "loan",
+   "loans",
+   "location",
+   "login",
+   "logout",
+   "marshal",
+   "material",
+   "mock",
+   "mocks",
+   "never",
+   "node",
+   "none",
+   "northgate",
+   "oakhurst",
+   "object",
+   "ordinal",
+   "pass",
+   "password",
+   "phone",
+   "pickup",
+   "plugins",
+   "policy",
+   "port",
+   "projects",
+   "protected",
+   "proxy",
+   "published",
+   "react",
+   "reader",
+   "readyz",
+   "recorder",
+   "registry",
+   "rejected",
+   "rejects",
+   "remove",
+   "render",
+   "reports",
+   "required",
+   "reservations",
+   "resource",
+   "restore",
+   "results",
+   "returns",
+   "rewrite",
+   "right",
+   "room",
+   "root",
+   "schema",
+   "screen",
+   "seat",
+   "selector",
+   "send",
+   "session",
+   "setup",
+   "shelf",
+   "shelflist",
+   "sign",
+   "signed",
+   "sort",
+   "sparse",
+   "stacks",
+   "starts",
+   "statement",
+   "storage",
+   "stored",
+   "strict",
+   "stub",
+   "subfield",
+   "substring",
+   "suffix",
+   "symbol",
+   "sync",
+   "system",
+   "systems",
+   "temp",
+   "testing",
+   "this",
+   "throw",
+   "touched",
+   "unauth",
+   "unknown",
+   "unmarshal",
+   "unstub",
+   "uppercases",
+   "urns",
+   "user",
+   "validation",
+   "want",
+   "window",
+   "wing",
+   "without",
+   "writes",
+   "wrong",
+   "year"
+  ]
+ },
+ "qsolog": {
+  "label": "Amateur radio contact logging",
+  "leak_terms": [
+   "amateur radio",
+   "ham radio",
+   "callsign",
+   "call sign",
+   "qso",
+   "contact log",
+   "logbook",
+   "grid square",
+   "maidenhead",
+   "propagation",
+   "transceiver",
+   "antenna",
+   "qsl",
+   "repeater",
+   "shortwave",
+   "radio operator",
+   "award credit",
+   "band plan",
+   "radio contact",
+   "worked all"
+  ],
+  "refused": 0,
+  "arms": {
+   "source": {
+    "files": 10,
+    "prompt_chars": 51674,
+    "prompt_sha256": "f4eb33dafa71e498768f60300674aeece10ac73b13a6d36c66bc39e7087d58c0",
+    "identifiers": [],
+    "literals": [],
+    "exclusive_shown": [
+     "accepted",
+     "agree",
+     "award",
+     "band",
+     "bands",
+     "byte",
+     "callsign",
+     "claims",
+     "confirm",
+     "confirmation",
+     "confirmations",
+     "confirmed",
+     "confirming",
+     "contacts",
+     "credit",
+     "distinct",
+     "enter",
+     "entities",
+     "entity",
+     "exactly",
+     "grid",
+     "here",
+     "inbound",
+     "insert",
+     "logging",
+     "mode",
+     "modes",
+     "partial",
+     "progress",
+     "qsolog",
+     "rather",
+     "received",
+     "reflected",
+     "repeated",
+     "result",
+     "rollup",
+     "sent",
+     "square",
+     "sscanf",
+     "than",
+     "there",
+     "what",
+     "worked",
+     "your"
+    ]
+   },
+   "husk": {
+    "files": 10,
+    "prompt_chars": 43451,
+    "prompt_sha256": "7a24bb8634131a81d54ccdab897ae16e574b5ee2509deb867c7addd556e6b8db",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "YVurNNjGqW",
+      "original": "validModes",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "tAlf",
+      "original": "what",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "h7IFdZy",
+      "original": "headers",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "kRjsO5FvdjEX",
+      "original": "hasAnyFilter",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "dk",
+      "original": "Wk",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "wEIooyGk1skNKSP86",
+      "original": "confirmedContacts",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "Bn3jw",
+      "original": "envOr",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "AqGcRefFSH84H",
+      "original": "confirmResult",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "YzisYC3XadYbZEbmCb",
+      "original": "submitConfirmation",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "VJ",
+      "original": "dt",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "WUqDp",
+      "original": "match",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "_3tfDIJeeWI0NHSH",
+      "original": "getAwardProgress",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "Qf0S",
+      "original": "Info",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "YrG",
+      "original": "the",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "B2nP7o6J",
+      "original": "onChange",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "QLLn7DVye",
+      "original": "ServeHTTP",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "kmDbU1hAgSDAK",
+      "original": "ContactDetail",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "yhK9z",
+      "original": "QTime",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "H6Y7nn",
+      "original": "Entity",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "PpKVsx",
+      "original": "target",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "MuulXfif9KI1",
+      "original": "EnsureSeeded",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "o0r00th",
+      "original": "onClick",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "qChG",
+      "original": "Scan",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "bhf5o",
+      "original": "conds",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "mGvDseF3EErzju",
+      "original": "signalReceived",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "dNyfwxBOpP",
+      "original": "GridSquare",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "GbsfULMIwI",
+      "original": "validBands",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "Wh7Lm",
+      "original": "fetch",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "CxXJ",
+      "original": "Time",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "pFje",
+      "original": "stop",
+      "class": "own"
+     },
+     {
+      "id": "I31",
+      "pseudonym": "Fk2x09A6ipCqrG",
+      "original": "NewTextHandler",
+      "class": "external"
+     },
+     {
+      "id": "I32",
+      "pseudonym": "yT__0p1",
+      "original": "ToUpper",
+      "class": "external"
+     },
+     {
+      "id": "I33",
+      "pseudonym": "YM5",
+      "original": "chi",
+      "class": "external"
+     },
+     {
+      "id": "I34",
+      "pseudonym": "zQtgXw1Dg",
+      "original": "IndexByte",
+      "class": "external"
+     },
+     {
+      "id": "I35",
+      "pseudonym": "bp4tdjdRbBhDUg",
+      "original": "StatusNotFound",
+      "class": "external"
+     },
+     {
+      "id": "I36",
+      "pseudonym": "fKJC1uywIC",
+      "original": "ReplaceAll",
+      "class": "external"
+     },
+     {
+      "id": "I37",
+      "pseudonym": "cF",
+      "original": "os",
+      "class": "external"
+     },
+     {
+      "id": "I38",
+      "pseudonym": "SgsL1NdK",
+      "original": "MkdirAll",
+      "class": "external"
+     },
+     {
+      "id": "I39",
+      "pseudonym": "ke60yI",
+      "original": "Logger",
+      "class": "external"
+     },
+     {
+      "id": "I40",
+      "pseudonym": "nh",
+      "original": "Is",
+      "class": "external"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<MSG:76>",
+      "original": "QSOLOG_CORS_ORIGINS"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<MSG:84>",
+      "original": "Access-Control-Allow-Headers"
+     },
+     {
+      "id": "L03",
+      "placeholder": "<PATH:11>",
+      "original": "/stations/"
+     },
+     {
+      "id": "L04",
+      "placeholder": "<SQL:12>",
+      "original": "SELECT count(*), count(DISTINCT band),"
+     },
+     {
+      "id": "L05",
+      "placeholder": "<MSG:140>",
+      "original": "json:\"station,omitempty\""
+     },
+     {
+      "id": "L06",
+      "placeholder": "<MSG:12>",
+      "original": "stopped"
+     },
+     {
+      "id": "L07",
+      "placeholder": "<MSG:181>",
+      "original": "date"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:10>",
+      "original": "addr"
+     },
+     {
+      "id": "L09",
+      "placeholder": "<MSG:187>",
+      "original": "status-confirmed"
+     },
+     {
+      "id": "L10",
+      "placeholder": "<SQL:14>",
+      "original": "INSERT OR REPLACE INTO stations (station_id, callsign, grid_square, operator_class)"
+     },
+     {
+      "id": "L11",
+      "placeholder": "<MSG:164>",
+      "original": "ApiError"
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:188>",
+      "original": "status-unconfirmed"
+     },
+     {
+      "id": "L13",
+      "placeholder": "<MSG:124>",
+      "original": "rxr"
+     },
+     {
+      "id": "L14",
+      "placeholder": "<MSG:50>",
+      "original": "contact_date >= ?"
+     },
+     {
+      "id": "L15",
+      "placeholder": "<MSG:89>",
+      "original": "/{stationId}"
+     }
+    ],
+    "exclusive_shown": [
+     "byte"
+    ]
+   },
+   "husk+paths": {
+    "files": 10,
+    "prompt_chars": 43778,
+    "prompt_sha256": "f9d74c8f6ba4bb97ec409e3b7e99d4d086d3457c944e52ee7125cf7fcc8201f4",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "YVurNNjGqW",
+      "original": "validModes",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "tAlf",
+      "original": "what",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "h7IFdZy",
+      "original": "headers",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "kRjsO5FvdjEX",
+      "original": "hasAnyFilter",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "dk",
+      "original": "Wk",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "wEIooyGk1skNKSP86",
+      "original": "confirmedContacts",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "Bn3jw",
+      "original": "envOr",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "AqGcRefFSH84H",
+      "original": "confirmResult",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "YzisYC3XadYbZEbmCb",
+      "original": "submitConfirmation",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "VJ",
+      "original": "dt",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "WUqDp",
+      "original": "match",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "_3tfDIJeeWI0NHSH",
+      "original": "getAwardProgress",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "Qf0S",
+      "original": "Info",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "YrG",
+      "original": "the",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "B2nP7o6J",
+      "original": "onChange",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "QLLn7DVye",
+      "original": "ServeHTTP",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "kmDbU1hAgSDAK",
+      "original": "ContactDetail",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "yhK9z",
+      "original": "QTime",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "H6Y7nn",
+      "original": "Entity",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "PpKVsx",
+      "original": "target",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "MuulXfif9KI1",
+      "original": "EnsureSeeded",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "o0r00th",
+      "original": "onClick",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "qChG",
+      "original": "Scan",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "bhf5o",
+      "original": "conds",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "mGvDseF3EErzju",
+      "original": "signalReceived",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "dNyfwxBOpP",
+      "original": "GridSquare",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "GbsfULMIwI",
+      "original": "validBands",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "Wh7Lm",
+      "original": "fetch",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "CxXJ",
+      "original": "Time",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "pFje",
+      "original": "stop",
+      "class": "own"
+     },
+     {
+      "id": "I31",
+      "pseudonym": "Fk2x09A6ipCqrG",
+      "original": "NewTextHandler",
+      "class": "external"
+     },
+     {
+      "id": "I32",
+      "pseudonym": "yT__0p1",
+      "original": "ToUpper",
+      "class": "external"
+     },
+     {
+      "id": "I33",
+      "pseudonym": "YM5",
+      "original": "chi",
+      "class": "external"
+     },
+     {
+      "id": "I34",
+      "pseudonym": "zQtgXw1Dg",
+      "original": "IndexByte",
+      "class": "external"
+     },
+     {
+      "id": "I35",
+      "pseudonym": "bp4tdjdRbBhDUg",
+      "original": "StatusNotFound",
+      "class": "external"
+     },
+     {
+      "id": "I36",
+      "pseudonym": "fKJC1uywIC",
+      "original": "ReplaceAll",
+      "class": "external"
+     },
+     {
+      "id": "I37",
+      "pseudonym": "cF",
+      "original": "os",
+      "class": "external"
+     },
+     {
+      "id": "I38",
+      "pseudonym": "SgsL1NdK",
+      "original": "MkdirAll",
+      "class": "external"
+     },
+     {
+      "id": "I39",
+      "pseudonym": "ke60yI",
+      "original": "Logger",
+      "class": "external"
+     },
+     {
+      "id": "I40",
+      "pseudonym": "nh",
+      "original": "Is",
+      "class": "external"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<MSG:76>",
+      "original": "QSOLOG_CORS_ORIGINS"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<MSG:84>",
+      "original": "Access-Control-Allow-Headers"
+     },
+     {
+      "id": "L03",
+      "placeholder": "<PATH:11>",
+      "original": "/stations/"
+     },
+     {
+      "id": "L04",
+      "placeholder": "<SQL:12>",
+      "original": "SELECT count(*), count(DISTINCT band),"
+     },
+     {
+      "id": "L05",
+      "placeholder": "<MSG:140>",
+      "original": "json:\"station,omitempty\""
+     },
+     {
+      "id": "L06",
+      "placeholder": "<MSG:12>",
+      "original": "stopped"
+     },
+     {
+      "id": "L07",
+      "placeholder": "<MSG:181>",
+      "original": "date"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:10>",
+      "original": "addr"
+     },
+     {
+      "id": "L09",
+      "placeholder": "<MSG:187>",
+      "original": "status-confirmed"
+     },
+     {
+      "id": "L10",
+      "placeholder": "<SQL:14>",
+      "original": "INSERT OR REPLACE INTO stations (station_id, callsign, grid_square, operator_class)"
+     },
+     {
+      "id": "L11",
+      "placeholder": "<MSG:164>",
+      "original": "ApiError"
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:188>",
+      "original": "status-unconfirmed"
+     },
+     {
+      "id": "L13",
+      "placeholder": "<MSG:124>",
+      "original": "rxr"
+     },
+     {
+      "id": "L14",
+      "placeholder": "<MSG:50>",
+      "original": "contact_date >= ?"
+     },
+     {
+      "id": "L15",
+      "placeholder": "<MSG:89>",
+      "original": "/{stationId}"
+     }
+    ],
+    "exclusive_shown": [
+     "byte"
+    ]
+   },
+   "husk+paths+external": {
+    "files": 10,
+    "prompt_chars": 43730,
+    "prompt_sha256": "aa793db96b829044cdbb4016b47bb3c7f1df60bc4873773b2a976a3ed91c609d",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "YVurNNjGqW",
+      "original": "validModes",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "tAlf",
+      "original": "what",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "h7IFdZy",
+      "original": "headers",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "kRjsO5FvdjEX",
+      "original": "hasAnyFilter",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "dk",
+      "original": "Wk",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "wEIooyGk1skNKSP86",
+      "original": "confirmedContacts",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "Bn3jw",
+      "original": "envOr",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "AqGcRefFSH84H",
+      "original": "confirmResult",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "YzisYC3XadYbZEbmCb",
+      "original": "submitConfirmation",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "VJ",
+      "original": "dt",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "WUqDp",
+      "original": "match",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "_3tfDIJeeWI0NHSH",
+      "original": "getAwardProgress",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "Qf0S",
+      "original": "Info",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "YrG",
+      "original": "the",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "B2nP7o6J",
+      "original": "onChange",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "QLLn7DVye",
+      "original": "ServeHTTP",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "kmDbU1hAgSDAK",
+      "original": "ContactDetail",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "yhK9z",
+      "original": "QTime",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "H6Y7nn",
+      "original": "Entity",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "PpKVsx",
+      "original": "target",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "MuulXfif9KI1",
+      "original": "EnsureSeeded",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "o0r00th",
+      "original": "onClick",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "qChG",
+      "original": "Scan",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "bhf5o",
+      "original": "conds",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "mGvDseF3EErzju",
+      "original": "signalReceived",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "dNyfwxBOpP",
+      "original": "GridSquare",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "GbsfULMIwI",
+      "original": "validBands",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "Wh7Lm",
+      "original": "fetch",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "CxXJ",
+      "original": "Time",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "pFje",
+      "original": "stop",
+      "class": "own"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<MSG:76>",
+      "original": "QSOLOG_CORS_ORIGINS"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<MSG:84>",
+      "original": "Access-Control-Allow-Headers"
+     },
+     {
+      "id": "L03",
+      "placeholder": "<PATH:11>",
+      "original": "/stations/"
+     },
+     {
+      "id": "L04",
+      "placeholder": "<SQL:12>",
+      "original": "SELECT count(*), count(DISTINCT band),"
+     },
+     {
+      "id": "L05",
+      "placeholder": "<MSG:140>",
+      "original": "json:\"station,omitempty\""
+     },
+     {
+      "id": "L06",
+      "placeholder": "<MSG:12>",
+      "original": "stopped"
+     },
+     {
+      "id": "L07",
+      "placeholder": "<MSG:181>",
+      "original": "date"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:10>",
+      "original": "addr"
+     },
+     {
+      "id": "L09",
+      "placeholder": "<MSG:187>",
+      "original": "status-confirmed"
+     },
+     {
+      "id": "L10",
+      "placeholder": "<SQL:14>",
+      "original": "INSERT OR REPLACE INTO stations (station_id, callsign, grid_square, operator_class)"
+     },
+     {
+      "id": "L11",
+      "placeholder": "<MSG:164>",
+      "original": "ApiError"
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:188>",
+      "original": "status-unconfirmed"
+     },
+     {
+      "id": "L13",
+      "placeholder": "<MSG:124>",
+      "original": "rxr"
+     },
+     {
+      "id": "L14",
+      "placeholder": "<MSG:50>",
+      "original": "contact_date >= ?"
+     },
+     {
+      "id": "L15",
+      "placeholder": "<MSG:89>",
+      "original": "/{stationId}"
+     }
+    ],
+    "exclusive_shown": [
+     "accepted",
+     "byte",
+     "sscanf"
+    ]
+   }
+  },
+  "exclusive_vocab": [
+   "accepted",
+   "agree",
+   "award",
+   "band",
+   "bands",
+   "byte",
+   "callsign",
+   "claims",
+   "confirm",
+   "confirmation",
+   "confirmations",
+   "confirmed",
+   "confirming",
+   "contacts",
+   "credit",
+   "distinct",
+   "enter",
+   "entities",
+   "entity",
+   "exactly",
+   "grid",
+   "here",
+   "inbound",
+   "insert",
+   "logging",
+   "mode",
+   "modes",
+   "partial",
+   "progress",
+   "qsolog",
+   "rather",
+   "received",
+   "reflected",
+   "repeated",
+   "result",
+   "rollup",
+   "sent",
+   "square",
+   "sscanf",
+   "than",
+   "there",
+   "what",
+   "worked",
+   "your"
+  ]
+ },
+ "meterworks": {
+  "label": "Municipal water metering",
+  "leak_terms": [
+   "water meter",
+   "meter reading",
+   "service point",
+   "tiered rate",
+   "rate tier",
+   "consumption interval",
+   "billing cycle",
+   "meter serial",
+   "potable water",
+   "water main",
+   "water utility",
+   "municipal water",
+   "meter register",
+   "cubic feet",
+   "water district",
+   "meter route",
+   "utility billing",
+   "water service",
+   "consumption billing",
+   "meter read"
+  ],
+  "refused": 0,
+  "arms": {
+   "source": {
+    "files": 10,
+    "prompt_chars": 45761,
+    "prompt_sha256": "4a40dc53ddbe66cc9bc041626e9269483d58f43b5c1c2da030199e63543a27f2",
+    "identifiers": [],
+    "literals": [],
+    "exclusive_shown": [
+     "account",
+     "average",
+     "billing",
+     "cedar",
+     "cents",
+     "changes",
+     "charge",
+     "codes",
+     "consumption",
+     "cycle",
+     "declared",
+     "does",
+     "errorf",
+     "estimated",
+     "exception",
+     "exists",
+     "flag",
+     "flagging",
+     "hollow",
+     "leaves",
+     "lines",
+     "marks",
+     "measure",
+     "meter",
+     "meterworks",
+     "municipal",
+     "names",
+     "notes",
+     "opens",
+     "optionally",
+     "outside",
+     "overwrite",
+     "pending",
+     "points",
+     "prior",
+     "reading",
+     "reads",
+     "reason",
+     "requeue",
+     "requeues",
+     "requeuing",
+     "round",
+     "tier",
+     "tiered",
+     "tiers",
+     "tolerance",
+     "trailer",
+     "trusted",
+     "units",
+     "usage",
+     "used",
+     "water"
+    ]
+   },
+   "husk": {
+    "files": 10,
+    "prompt_chars": 39265,
+    "prompt_sha256": "647b28259d64ec572b4e06173162f426f784fede8aa7756d7c24af028de1d48a",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "Mso9nEnFqY0m",
+      "original": "RowsAffected",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "OzR6",
+      "original": "path",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "XMY0qKId",
+      "original": "Recorded",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "QRz0r",
+      "original": "above",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "BAHZD0IiH",
+      "original": "routeCode",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "Jtgr6Hn6syLtQ",
+      "original": "declaredCount",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "zLx0zoQ",
+      "original": "headers",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "XQw4w6xCUL8DY1mdp",
+      "original": "ReadHeaderTimeout",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "cn",
+      "original": "sp",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "T8G",
+      "original": "err",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "usE",
+      "original": "one",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "S1l8l",
+      "original": "Prior",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "Jhdv8ro",
+      "original": "message",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "uEd5MyaS_pJ",
+      "original": "Consumption",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "db",
+      "original": "th",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "xjHiyN61UG",
+      "original": "UpperUnits",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "WgUf",
+      "original": "rows",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "dURGGaFzEBrYbg2",
+      "original": "exceptionReason",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "XV7LKo",
+      "original": "onFlag",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "H6rPFpI3f",
+      "original": "reference",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "x89C",
+      "original": "code",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "kcNXIdj0_j6OoOV82U",
+      "original": "buildRouteReadsUrl",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "YZhF6DB",
+      "original": "request",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "gHKk",
+      "original": "data",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "iFjnzKb4S",
+      "original": "unitsUsed",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "GlZfrHfBFS7H0TF",
+      "original": "ReadDetailProps",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "qJrUIv9HNfK9",
+      "original": "servicePoint",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "MUqt",
+      "original": "size",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "T2DKwgig",
+      "original": "requeues",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "qVBPT",
+      "original": "Value",
+      "class": "own"
+     },
+     {
+      "id": "I31",
+      "pseudonym": "Rhmwurl5kP3Kl",
+      "original": "MethodOptions",
+      "class": "external"
+     },
+     {
+      "id": "I32",
+      "pseudonym": "ZyCnNU",
+      "original": "Server",
+      "class": "external"
+     },
+     {
+      "id": "I33",
+      "pseudonym": "bbW7jmA4jk",
+      "original": "Background",
+      "class": "external"
+     },
+     {
+      "id": "I34",
+      "pseudonym": "cYkz6Mm4",
+      "original": "filepath",
+      "class": "external"
+     },
+     {
+      "id": "I35",
+      "pseudonym": "eq3z",
+      "original": "json",
+      "class": "external"
+     },
+     {
+      "id": "I36",
+      "pseudonym": "Poz3oHa",
+      "original": "strings",
+      "class": "external"
+     },
+     {
+      "id": "I37",
+      "pseudonym": "sfBrLMC",
+      "original": "context",
+      "class": "external"
+     },
+     {
+      "id": "I38",
+      "pseudonym": "yC",
+      "original": "os",
+      "class": "external"
+     },
+     {
+      "id": "I39",
+      "pseudonym": "rmbBgtA",
+      "original": "Request",
+      "class": "external"
+     },
+     {
+      "id": "I40",
+      "pseudonym": "kGQSTbJgG",
+      "original": "FormEvent",
+      "class": "external"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<MSG:138>",
+      "original": "/reads?"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<MSG:65>",
+      "original": "json:\"code\""
+     },
+     {
+      "id": "L03",
+      "placeholder": "<MSG:106>",
+      "original": "json:\"chargeCents\""
+     },
+     {
+      "id": "L04",
+      "placeholder": "<MSG:5>",
+      "original": "seeded metering database"
+     },
+     {
+      "id": "L05",
+      "placeholder": "<PATH:7>",
+      "original": "/api"
+     },
+     {
+      "id": "L06",
+      "placeholder": "<MSG:11>",
+      "original": "listening"
+     },
+     {
+      "id": "L07",
+      "placeholder": "<MSG:83>",
+      "original": "mrif: detail line before header"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:20>",
+      "original": "json:\"readId\""
+     },
+     {
+      "id": "L09",
+      "placeholder": "<SQL:11>",
+      "original": "INSERT OR IGNORE INTO service_points (service_point_id, route_code) VALUES (?, ?)"
+     },
+     {
+      "id": "L10",
+      "placeholder": "<MSG:7>",
+      "original": "servicePoints"
+     },
+     {
+      "id": "L11",
+      "placeholder": "<MSG:152>",
+      "original": "x-reason"
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:27>",
+      "original": "routeCode"
+     },
+     {
+      "id": "L13",
+      "placeholder": "<MSG:44>",
+      "original": "Access-Control-Allow-Origin"
+     },
+     {
+      "id": "L14",
+      "placeholder": "<MSG:98>",
+      "original": "json:\"routeCode\""
+     },
+     {
+      "id": "L15",
+      "placeholder": "<SQL:4>",
+      "original": "UPDATE reads SET tolerance_flag = ?, exception_reason = ? WHERE read_id = ?"
+     }
+    ],
+    "exclusive_shown": [
+     "exception"
+    ]
+   },
+   "husk+paths": {
+    "files": 10,
+    "prompt_chars": 39590,
+    "prompt_sha256": "1060d39c8320555db1fd021cce2b86d3cd57e6ca7bcca9b127ae965ca5b67397",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "Mso9nEnFqY0m",
+      "original": "RowsAffected",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "OzR6",
+      "original": "path",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "XMY0qKId",
+      "original": "Recorded",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "QRz0r",
+      "original": "above",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "BAHZD0IiH",
+      "original": "routeCode",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "Jtgr6Hn6syLtQ",
+      "original": "declaredCount",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "zLx0zoQ",
+      "original": "headers",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "XQw4w6xCUL8DY1mdp",
+      "original": "ReadHeaderTimeout",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "cn",
+      "original": "sp",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "T8G",
+      "original": "err",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "usE",
+      "original": "one",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "S1l8l",
+      "original": "Prior",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "Jhdv8ro",
+      "original": "message",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "uEd5MyaS_pJ",
+      "original": "Consumption",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "db",
+      "original": "th",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "xjHiyN61UG",
+      "original": "UpperUnits",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "WgUf",
+      "original": "rows",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "dURGGaFzEBrYbg2",
+      "original": "exceptionReason",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "XV7LKo",
+      "original": "onFlag",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "H6rPFpI3f",
+      "original": "reference",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "x89C",
+      "original": "code",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "kcNXIdj0_j6OoOV82U",
+      "original": "buildRouteReadsUrl",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "YZhF6DB",
+      "original": "request",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "gHKk",
+      "original": "data",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "iFjnzKb4S",
+      "original": "unitsUsed",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "GlZfrHfBFS7H0TF",
+      "original": "ReadDetailProps",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "qJrUIv9HNfK9",
+      "original": "servicePoint",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "MUqt",
+      "original": "size",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "T2DKwgig",
+      "original": "requeues",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "qVBPT",
+      "original": "Value",
+      "class": "own"
+     },
+     {
+      "id": "I31",
+      "pseudonym": "Rhmwurl5kP3Kl",
+      "original": "MethodOptions",
+      "class": "external"
+     },
+     {
+      "id": "I32",
+      "pseudonym": "ZyCnNU",
+      "original": "Server",
+      "class": "external"
+     },
+     {
+      "id": "I33",
+      "pseudonym": "bbW7jmA4jk",
+      "original": "Background",
+      "class": "external"
+     },
+     {
+      "id": "I34",
+      "pseudonym": "cYkz6Mm4",
+      "original": "filepath",
+      "class": "external"
+     },
+     {
+      "id": "I35",
+      "pseudonym": "eq3z",
+      "original": "json",
+      "class": "external"
+     },
+     {
+      "id": "I36",
+      "pseudonym": "Poz3oHa",
+      "original": "strings",
+      "class": "external"
+     },
+     {
+      "id": "I37",
+      "pseudonym": "sfBrLMC",
+      "original": "context",
+      "class": "external"
+     },
+     {
+      "id": "I38",
+      "pseudonym": "yC",
+      "original": "os",
+      "class": "external"
+     },
+     {
+      "id": "I39",
+      "pseudonym": "rmbBgtA",
+      "original": "Request",
+      "class": "external"
+     },
+     {
+      "id": "I40",
+      "pseudonym": "kGQSTbJgG",
+      "original": "FormEvent",
+      "class": "external"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<MSG:138>",
+      "original": "/reads?"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<MSG:65>",
+      "original": "json:\"code\""
+     },
+     {
+      "id": "L03",
+      "placeholder": "<MSG:106>",
+      "original": "json:\"chargeCents\""
+     },
+     {
+      "id": "L04",
+      "placeholder": "<MSG:5>",
+      "original": "seeded metering database"
+     },
+     {
+      "id": "L05",
+      "placeholder": "<PATH:7>",
+      "original": "/api"
+     },
+     {
+      "id": "L06",
+      "placeholder": "<MSG:11>",
+      "original": "listening"
+     },
+     {
+      "id": "L07",
+      "placeholder": "<MSG:83>",
+      "original": "mrif: detail line before header"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:20>",
+      "original": "json:\"readId\""
+     },
+     {
+      "id": "L09",
+      "placeholder": "<SQL:11>",
+      "original": "INSERT OR IGNORE INTO service_points (service_point_id, route_code) VALUES (?, ?)"
+     },
+     {
+      "id": "L10",
+      "placeholder": "<MSG:7>",
+      "original": "servicePoints"
+     },
+     {
+      "id": "L11",
+      "placeholder": "<MSG:152>",
+      "original": "x-reason"
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:27>",
+      "original": "routeCode"
+     },
+     {
+      "id": "L13",
+      "placeholder": "<MSG:44>",
+      "original": "Access-Control-Allow-Origin"
+     },
+     {
+      "id": "L14",
+      "placeholder": "<MSG:98>",
+      "original": "json:\"routeCode\""
+     },
+     {
+      "id": "L15",
+      "placeholder": "<SQL:4>",
+      "original": "UPDATE reads SET tolerance_flag = ?, exception_reason = ? WHERE read_id = ?"
+     }
+    ],
+    "exclusive_shown": [
+     "exception"
+    ]
+   },
+   "husk+paths+external": {
+    "files": 10,
+    "prompt_chars": 39544,
+    "prompt_sha256": "b59b75966aa51301fed3ecd1eacda845566a63d28cb2608d97269215b90c0e9c",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "Mso9nEnFqY0m",
+      "original": "RowsAffected",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "OzR6",
+      "original": "path",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "XMY0qKId",
+      "original": "Recorded",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "QRz0r",
+      "original": "above",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "BAHZD0IiH",
+      "original": "routeCode",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "Jtgr6Hn6syLtQ",
+      "original": "declaredCount",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "zLx0zoQ",
+      "original": "headers",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "XQw4w6xCUL8DY1mdp",
+      "original": "ReadHeaderTimeout",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "cn",
+      "original": "sp",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "T8G",
+      "original": "err",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "usE",
+      "original": "one",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "S1l8l",
+      "original": "Prior",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "Jhdv8ro",
+      "original": "message",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "uEd5MyaS_pJ",
+      "original": "Consumption",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "db",
+      "original": "th",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "xjHiyN61UG",
+      "original": "UpperUnits",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "WgUf",
+      "original": "rows",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "dURGGaFzEBrYbg2",
+      "original": "exceptionReason",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "XV7LKo",
+      "original": "onFlag",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "H6rPFpI3f",
+      "original": "reference",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "x89C",
+      "original": "code",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "kcNXIdj0_j6OoOV82U",
+      "original": "buildRouteReadsUrl",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "YZhF6DB",
+      "original": "request",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "gHKk",
+      "original": "data",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "iFjnzKb4S",
+      "original": "unitsUsed",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "GlZfrHfBFS7H0TF",
+      "original": "ReadDetailProps",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "qJrUIv9HNfK9",
+      "original": "servicePoint",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "MUqt",
+      "original": "size",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "T2DKwgig",
+      "original": "requeues",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "qVBPT",
+      "original": "Value",
+      "class": "own"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<MSG:138>",
+      "original": "/reads?"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<MSG:65>",
+      "original": "json:\"code\""
+     },
+     {
+      "id": "L03",
+      "placeholder": "<MSG:106>",
+      "original": "json:\"chargeCents\""
+     },
+     {
+      "id": "L04",
+      "placeholder": "<MSG:5>",
+      "original": "seeded metering database"
+     },
+     {
+      "id": "L05",
+      "placeholder": "<PATH:7>",
+      "original": "/api"
+     },
+     {
+      "id": "L06",
+      "placeholder": "<MSG:11>",
+      "original": "listening"
+     },
+     {
+      "id": "L07",
+      "placeholder": "<MSG:83>",
+      "original": "mrif: detail line before header"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:20>",
+      "original": "json:\"readId\""
+     },
+     {
+      "id": "L09",
+      "placeholder": "<SQL:11>",
+      "original": "INSERT OR IGNORE INTO service_points (service_point_id, route_code) VALUES (?, ?)"
+     },
+     {
+      "id": "L10",
+      "placeholder": "<MSG:7>",
+      "original": "servicePoints"
+     },
+     {
+      "id": "L11",
+      "placeholder": "<MSG:152>",
+      "original": "x-reason"
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:27>",
+      "original": "routeCode"
+     },
+     {
+      "id": "L13",
+      "placeholder": "<MSG:44>",
+      "original": "Access-Control-Allow-Origin"
+     },
+     {
+      "id": "L14",
+      "placeholder": "<MSG:98>",
+      "original": "json:\"routeCode\""
+     },
+     {
+      "id": "L15",
+      "placeholder": "<SQL:4>",
+      "original": "UPDATE reads SET tolerance_flag = ?, exception_reason = ? WHERE read_id = ?"
+     }
+    ],
+    "exclusive_shown": [
+     "errorf",
+     "exception"
+    ]
+   }
+  },
+  "exclusive_vocab": [
+   "account",
+   "average",
+   "billing",
+   "cedar",
+   "cents",
+   "changes",
+   "charge",
+   "codes",
+   "consumption",
+   "cycle",
+   "declared",
+   "does",
+   "errorf",
+   "estimated",
+   "exception",
+   "exists",
+   "flag",
+   "flagging",
+   "hollow",
+   "leaves",
+   "lines",
+   "marks",
+   "measure",
+   "meter",
+   "meterworks",
+   "municipal",
+   "names",
+   "notes",
+   "opens",
+   "optionally",
+   "outside",
+   "overwrite",
+   "pending",
+   "points",
+   "prior",
+   "reading",
+   "reads",
+   "reason",
+   "requeue",
+   "requeues",
+   "requeuing",
+   "round",
+   "tier",
+   "tiered",
+   "tiers",
+   "tolerance",
+   "trailer",
+   "trusted",
+   "units",
+   "usage",
+   "used",
+   "water"
+  ]
+ },
+ "tremorline": {
+  "label": "Seismic event monitoring",
+  "leak_terms": [
+   "seismic",
+   "seismograph",
+   "seismometer",
+   "earthquake",
+   "epicenter",
+   "hypocenter",
+   "waveform",
+   "tremor",
+   "aftershock",
+   "moment magnitude",
+   "seismic magnitude",
+   "seismic station",
+   "ground motion",
+   "event catalog",
+   "seismology",
+   "geophysical",
+   "origin time",
+   "seismic network",
+   "station channel",
+   "seismic detection"
+  ],
+  "refused": 0,
+  "arms": {
+   "source": {
+    "files": 10,
+    "prompt_chars": 52857,
+    "prompt_sha256": "c9d78666b8d6ca262562bee4559604bc11c834ce376b45f8ed3743618f34915e",
+    "identifiers": [],
+    "literals": [],
+    "exclusive_shown": [
+     "across",
+     "amplitude",
+     "arrival",
+     "associate",
+     "associated",
+     "associating",
+     "association",
+     "atan",
+     "azimuth",
+     "bound",
+     "bounds",
+     "candidate",
+     "chan",
+     "channel",
+     "channels",
+     "come",
+     "comma",
+     "conflict",
+     "contributing",
+     "created",
+     "depth",
+     "derived",
+     "detected",
+     "detection",
+     "detections",
+     "dist",
+     "distance",
+     "earth",
+     "elevation",
+     "epoch",
+     "epochs",
+     "estimate",
+     "estimates",
+     "events",
+     "every",
+     "existing",
+     "explains",
+     "haversine",
+     "hint",
+     "inventory",
+     "latitude",
+     "longitude",
+     "magnitude",
+     "math",
+     "mean",
+     "network",
+     "oldest",
+     "phase",
+     "preferred",
+     "provide",
+     "radius",
+     "regional",
+     "reported",
+     "reporting",
+     "residual",
+     "ridgeline",
+     "sample",
+     "seismic",
+     "separated",
+     "single",
+     "solution",
+     "sqrt",
+     "these",
+     "transient",
+     "tremorline",
+     "validity",
+     "where"
+    ]
+   },
+   "husk": {
+    "files": 10,
+    "prompt_chars": 45543,
+    "prompt_sha256": "07cf9c49cf22dc239e431a7c71bd907f4900ac81ecc1914d41e0e1ac35ef97cf",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "ngU5or",
+      "original": "RateHz",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "LBltGySOy",
+      "original": "setBounds",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "qiCRMrSu27pXmbYdV",
+      "original": "ReadHeaderTimeout",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "UtELSm7lR",
+      "original": "className",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "NuFs",
+      "original": "form",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "_pS3DBS",
+      "original": "arrival",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "pnilI0uPqQ5B",
+      "original": "buildRequest",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "MEpT",
+      "original": "rows",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "sH64nKeb",
+      "original": "Detected",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "suoMIUQmCaXK",
+      "original": "parseFloatOr",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "Mrf3ZZSqyFbh08",
+      "original": "DetectionCount",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "Rhs",
+      "original": "cur",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "TOGw",
+      "original": "lat2",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "CsTkQaOD",
+      "original": "Shutdown",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "Ww",
+      "original": "ep",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "YMsb4SE",
+      "original": "derived",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "mEH83rdUq",
+      "original": "estimates",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "DQ",
+      "original": "st",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "tAQ2oe",
+      "original": "Header",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "qT45kl8k4",
+      "original": "channelId",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "dLgBXg",
+      "original": "Select",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "Sq_qqa7YN6Vct",
+      "original": "validityStart",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "tLJV",
+      "original": "Addr",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "u7wSYuM",
+      "original": "BeginTx",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "vdLH",
+      "original": "Info",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "Lp5SRRCQNv9V6U5",
+      "original": "EventDetailData",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "l2LgC0",
+      "original": "dipDeg",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "OToudCI",
+      "original": "headers",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "gXDv",
+      "original": "Scan",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "F3P",
+      "original": "api",
+      "class": "own"
+     },
+     {
+      "id": "I31",
+      "pseudonym": "vr8",
+      "original": "chi",
+      "class": "external"
+     },
+     {
+      "id": "I32",
+      "pseudonym": "swKvjCpV",
+      "original": "StatusOK",
+      "class": "external"
+     },
+     {
+      "id": "I33",
+      "pseudonym": "bctWXN8rmOJ",
+      "original": "NullFloat64",
+      "class": "external"
+     },
+     {
+      "id": "I34",
+      "pseudonym": "AHxu",
+      "original": "Join",
+      "class": "external"
+     },
+     {
+      "id": "I35",
+      "pseudonym": "Ti_2Oh",
+      "original": "Logger",
+      "class": "external"
+     },
+     {
+      "id": "I36",
+      "pseudonym": "w8HC",
+      "original": "Atoi",
+      "class": "external"
+     },
+     {
+      "id": "I37",
+      "pseudonym": "lrVJ",
+      "original": "Sqrt",
+      "class": "external"
+     },
+     {
+      "id": "I38",
+      "pseudonym": "FTuropQO",
+      "original": "URLParam",
+      "class": "external"
+     },
+     {
+      "id": "I39",
+      "pseudonym": "NAYY3kj3p_",
+      "original": "NewDecoder",
+      "class": "external"
+     },
+     {
+      "id": "I40",
+      "pseudonym": "lIRn7l1mS",
+      "original": "HasPrefix",
+      "class": "external"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<MSG:143>",
+      "original": "btn btn-primary"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<MSG:90>",
+      "original": "station not found"
+     },
+     {
+      "id": "L03",
+      "placeholder": "<MSG:21>",
+      "original": "json:\"latitude\""
+     },
+     {
+      "id": "L04",
+      "placeholder": "<MSG:68>",
+      "original": "service"
+     },
+     {
+      "id": "L05",
+      "placeholder": "<MSG:167>",
+      "original": "detection ids must not repeat"
+     },
+     {
+      "id": "L06",
+      "placeholder": "<SQL:19>",
+      "original": "INSERT INTO stations (station_id, network_code, name, latitude, longitude,"
+     },
+     {
+      "id": "L07",
+      "placeholder": "<PATH:1>",
+      "original": "./testdata/channel_seed.rcm"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:123>",
+      "original": "json:\"validityStart\""
+     },
+     {
+      "id": "L09",
+      "placeholder": "<PATH:12>",
+      "original": "/stations/"
+     },
+     {
+      "id": "L10",
+      "placeholder": "<SQL:21>",
+      "original": "f-from"
+     },
+     {
+      "id": "L11",
+      "placeholder": "<MSG:137>",
+      "original": "json:\"detections,omitempty\""
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:80>",
+      "original": "json:\"networkCode\""
+     },
+     {
+      "id": "L13",
+      "placeholder": "<MSG:136>",
+      "original": "json:\"estimates,omitempty\""
+     },
+     {
+      "id": "L14",
+      "placeholder": "<MSG:187>",
+      "original": "Create event"
+     },
+     {
+      "id": "L15",
+      "placeholder": "<MSG:14>",
+      "original": "tremorlined exited"
+     }
+    ],
+    "exclusive_shown": [
+     "math"
+    ]
+   },
+   "husk+paths": {
+    "files": 10,
+    "prompt_chars": 45874,
+    "prompt_sha256": "4f9165d692c7af02f5493ea82fb48fae81e2f139da443d48541780ca499c569c",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "ngU5or",
+      "original": "RateHz",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "LBltGySOy",
+      "original": "setBounds",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "qiCRMrSu27pXmbYdV",
+      "original": "ReadHeaderTimeout",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "UtELSm7lR",
+      "original": "className",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "NuFs",
+      "original": "form",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "_pS3DBS",
+      "original": "arrival",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "pnilI0uPqQ5B",
+      "original": "buildRequest",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "MEpT",
+      "original": "rows",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "sH64nKeb",
+      "original": "Detected",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "suoMIUQmCaXK",
+      "original": "parseFloatOr",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "Mrf3ZZSqyFbh08",
+      "original": "DetectionCount",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "Rhs",
+      "original": "cur",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "TOGw",
+      "original": "lat2",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "CsTkQaOD",
+      "original": "Shutdown",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "Ww",
+      "original": "ep",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "YMsb4SE",
+      "original": "derived",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "mEH83rdUq",
+      "original": "estimates",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "DQ",
+      "original": "st",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "tAQ2oe",
+      "original": "Header",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "qT45kl8k4",
+      "original": "channelId",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "dLgBXg",
+      "original": "Select",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "Sq_qqa7YN6Vct",
+      "original": "validityStart",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "tLJV",
+      "original": "Addr",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "u7wSYuM",
+      "original": "BeginTx",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "vdLH",
+      "original": "Info",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "Lp5SRRCQNv9V6U5",
+      "original": "EventDetailData",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "l2LgC0",
+      "original": "dipDeg",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "OToudCI",
+      "original": "headers",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "gXDv",
+      "original": "Scan",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "F3P",
+      "original": "api",
+      "class": "own"
+     },
+     {
+      "id": "I31",
+      "pseudonym": "vr8",
+      "original": "chi",
+      "class": "external"
+     },
+     {
+      "id": "I32",
+      "pseudonym": "swKvjCpV",
+      "original": "StatusOK",
+      "class": "external"
+     },
+     {
+      "id": "I33",
+      "pseudonym": "bctWXN8rmOJ",
+      "original": "NullFloat64",
+      "class": "external"
+     },
+     {
+      "id": "I34",
+      "pseudonym": "AHxu",
+      "original": "Join",
+      "class": "external"
+     },
+     {
+      "id": "I35",
+      "pseudonym": "Ti_2Oh",
+      "original": "Logger",
+      "class": "external"
+     },
+     {
+      "id": "I36",
+      "pseudonym": "w8HC",
+      "original": "Atoi",
+      "class": "external"
+     },
+     {
+      "id": "I37",
+      "pseudonym": "lrVJ",
+      "original": "Sqrt",
+      "class": "external"
+     },
+     {
+      "id": "I38",
+      "pseudonym": "FTuropQO",
+      "original": "URLParam",
+      "class": "external"
+     },
+     {
+      "id": "I39",
+      "pseudonym": "NAYY3kj3p_",
+      "original": "NewDecoder",
+      "class": "external"
+     },
+     {
+      "id": "I40",
+      "pseudonym": "lIRn7l1mS",
+      "original": "HasPrefix",
+      "class": "external"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<MSG:143>",
+      "original": "btn btn-primary"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<MSG:90>",
+      "original": "station not found"
+     },
+     {
+      "id": "L03",
+      "placeholder": "<MSG:21>",
+      "original": "json:\"latitude\""
+     },
+     {
+      "id": "L04",
+      "placeholder": "<MSG:68>",
+      "original": "service"
+     },
+     {
+      "id": "L05",
+      "placeholder": "<MSG:167>",
+      "original": "detection ids must not repeat"
+     },
+     {
+      "id": "L06",
+      "placeholder": "<SQL:19>",
+      "original": "INSERT INTO stations (station_id, network_code, name, latitude, longitude,"
+     },
+     {
+      "id": "L07",
+      "placeholder": "<PATH:1>",
+      "original": "./testdata/channel_seed.rcm"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:123>",
+      "original": "json:\"validityStart\""
+     },
+     {
+      "id": "L09",
+      "placeholder": "<PATH:12>",
+      "original": "/stations/"
+     },
+     {
+      "id": "L10",
+      "placeholder": "<SQL:21>",
+      "original": "f-from"
+     },
+     {
+      "id": "L11",
+      "placeholder": "<MSG:137>",
+      "original": "json:\"detections,omitempty\""
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:80>",
+      "original": "json:\"networkCode\""
+     },
+     {
+      "id": "L13",
+      "placeholder": "<MSG:136>",
+      "original": "json:\"estimates,omitempty\""
+     },
+     {
+      "id": "L14",
+      "placeholder": "<MSG:187>",
+      "original": "Create event"
+     },
+     {
+      "id": "L15",
+      "placeholder": "<MSG:14>",
+      "original": "tremorlined exited"
+     }
+    ],
+    "exclusive_shown": [
+     "math"
+    ]
+   },
+   "husk+paths+external": {
+    "files": 10,
+    "prompt_chars": 45834,
+    "prompt_sha256": "70181264248d7420d551ee7a2c62815137380251007165ae4170ed6bc5eb9d26",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "ngU5or",
+      "original": "RateHz",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "LBltGySOy",
+      "original": "setBounds",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "qiCRMrSu27pXmbYdV",
+      "original": "ReadHeaderTimeout",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "UtELSm7lR",
+      "original": "className",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "NuFs",
+      "original": "form",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "_pS3DBS",
+      "original": "arrival",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "pnilI0uPqQ5B",
+      "original": "buildRequest",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "MEpT",
+      "original": "rows",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "sH64nKeb",
+      "original": "Detected",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "suoMIUQmCaXK",
+      "original": "parseFloatOr",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "Mrf3ZZSqyFbh08",
+      "original": "DetectionCount",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "Rhs",
+      "original": "cur",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "TOGw",
+      "original": "lat2",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "CsTkQaOD",
+      "original": "Shutdown",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "Ww",
+      "original": "ep",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "YMsb4SE",
+      "original": "derived",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "mEH83rdUq",
+      "original": "estimates",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "DQ",
+      "original": "st",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "tAQ2oe",
+      "original": "Header",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "qT45kl8k4",
+      "original": "channelId",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "dLgBXg",
+      "original": "Select",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "Sq_qqa7YN6Vct",
+      "original": "validityStart",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "tLJV",
+      "original": "Addr",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "u7wSYuM",
+      "original": "BeginTx",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "vdLH",
+      "original": "Info",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "Lp5SRRCQNv9V6U5",
+      "original": "EventDetailData",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "l2LgC0",
+      "original": "dipDeg",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "OToudCI",
+      "original": "headers",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "gXDv",
+      "original": "Scan",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "F3P",
+      "original": "api",
+      "class": "own"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<MSG:143>",
+      "original": "btn btn-primary"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<MSG:90>",
+      "original": "station not found"
+     },
+     {
+      "id": "L03",
+      "placeholder": "<MSG:21>",
+      "original": "json:\"latitude\""
+     },
+     {
+      "id": "L04",
+      "placeholder": "<MSG:68>",
+      "original": "service"
+     },
+     {
+      "id": "L05",
+      "placeholder": "<MSG:167>",
+      "original": "detection ids must not repeat"
+     },
+     {
+      "id": "L06",
+      "placeholder": "<SQL:19>",
+      "original": "INSERT INTO stations (station_id, network_code, name, latitude, longitude,"
+     },
+     {
+      "id": "L07",
+      "placeholder": "<PATH:1>",
+      "original": "./testdata/channel_seed.rcm"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:123>",
+      "original": "json:\"validityStart\""
+     },
+     {
+      "id": "L09",
+      "placeholder": "<PATH:12>",
+      "original": "/stations/"
+     },
+     {
+      "id": "L10",
+      "placeholder": "<SQL:21>",
+      "original": "f-from"
+     },
+     {
+      "id": "L11",
+      "placeholder": "<MSG:137>",
+      "original": "json:\"detections,omitempty\""
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:80>",
+      "original": "json:\"networkCode\""
+     },
+     {
+      "id": "L13",
+      "placeholder": "<MSG:136>",
+      "original": "json:\"estimates,omitempty\""
+     },
+     {
+      "id": "L14",
+      "placeholder": "<MSG:187>",
+      "original": "Create event"
+     },
+     {
+      "id": "L15",
+      "placeholder": "<MSG:14>",
+      "original": "tremorlined exited"
+     }
+    ],
+    "exclusive_shown": [
+     "atan",
+     "conflict",
+     "created",
+     "math",
+     "sqrt"
+    ]
+   }
+  },
+  "exclusive_vocab": [
+   "across",
+   "amplitude",
+   "arrival",
+   "associate",
+   "associated",
+   "associating",
+   "association",
+   "atan",
+   "azimuth",
+   "bound",
+   "bounds",
+   "candidate",
+   "chan",
+   "channel",
+   "channels",
+   "come",
+   "comma",
+   "conflict",
+   "contributing",
+   "created",
+   "depth",
+   "derived",
+   "detected",
+   "detection",
+   "detections",
+   "dist",
+   "distance",
+   "earth",
+   "elevation",
+   "epoch",
+   "epochs",
+   "estimate",
+   "estimates",
+   "events",
+   "every",
+   "existing",
+   "explains",
+   "haversine",
+   "hint",
+   "inventory",
+   "latitude",
+   "longitude",
+   "magnitude",
+   "math",
+   "mean",
+   "network",
+   "oldest",
+   "phase",
+   "preferred",
+   "provide",
+   "radius",
+   "regional",
+   "reported",
+   "reporting",
+   "residual",
+   "ridgeline",
+   "sample",
+   "seismic",
+   "separated",
+   "single",
+   "solution",
+   "sqrt",
+   "these",
+   "transient",
+   "tremorline",
+   "validity",
+   "where"
+  ]
+ },
+ "loomshed": {
+  "label": "Textile mill production",
+  "leak_terms": [
+   "textile",
+   "weaving",
+   "weaving mill",
+   "loom",
+   "yarn",
+   "yarn lot",
+   "warp",
+   "weft",
+   "picks per minute",
+   "fabric",
+   "denier",
+   "greige",
+   "selvedge",
+   "shuttle",
+   "creel",
+   "mill production",
+   "fabric spec",
+   "woven",
+   "textile mill",
+   "shift production"
+  ],
+  "refused": 0,
+  "arms": {
+   "source": {
+    "files": 10,
+    "prompt_chars": 53300,
+    "prompt_sha256": "2c220bca4b0ec0cf756586f35aa6c6325ae4a139136e5fa082ccb7771a0138d6",
+    "identifiers": [],
+    "literals": [],
+    "exclusive_shown": [
+     "ashcombe",
+     "assemble",
+     "blend",
+     "block",
+     "blocks",
+     "customer",
+     "defect",
+     "defects",
+     "denier",
+     "down",
+     "downtime",
+     "fabric",
+     "fiber",
+     "integer",
+     "loom",
+     "looms",
+     "loomshed",
+     "lots",
+     "minute",
+     "minutes",
+     "order",
+     "orders",
+     "output",
+     "outputs",
+     "picks",
+     "rank",
+     "reviewed",
+     "runs",
+     "severity",
+     "shift",
+     "shifts",
+     "spec",
+     "started",
+     "step",
+     "stmt",
+     "stmts",
+     "submatch",
+     "uptime",
+     "utilisation",
+     "weaving",
+     "width",
+     "works",
+     "woven",
+     "yarn"
+    ]
+   },
+   "husk": {
+    "files": 10,
+    "prompt_chars": 43909,
+    "prompt_sha256": "de9ff05b5e8bfb4b560fcc52fd26e2a31535c3fa931cc8f1e45e0020a60ac69d",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "lIDfW",
+      "original": "envOr",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "lAYTFf1v9srUE2G_",
+      "original": "handleSearchRuns",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "Ial5QO",
+      "original": "badReq",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "Ev",
+      "original": "dl",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "hbkoCTR_WxE",
+      "original": "constructor",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "Duqp_",
+      "original": "probe",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "QViyN2_UW",
+      "original": "scheduled",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "LJpWU7",
+      "original": "saving",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "TQ4Kl",
+      "original": "model",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "OFjY",
+      "original": "Exec",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "rW",
+      "original": "lr",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "iUxxkCx",
+      "original": "openRun",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "Aeb",
+      "original": "out",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "oIv1j",
+      "original": "label",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "O8NbtxgY",
+      "original": "describe",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "dthN6",
+      "original": "Query",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "jQU87",
+      "original": "order",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "jmplua",
+      "original": "Status",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "BDg9N5Waw",
+      "original": "ShiftCode",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "eulV6pSFB",
+      "original": "ServeHTTP",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "m64C7ehT4Cn",
+      "original": "shutdownCtx",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "hKOLWJBMyLQ1DCkzJ3XzS",
+      "original": "handleLoomUtilisation",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "vFmpAva5",
+      "original": "Rollback",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "lMMBgLKN",
+      "original": "LoomType",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "ND0N2",
+      "original": "input",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "MC",
+      "original": "h2",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "tUzR",
+      "original": "find",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "VJowEW",
+      "original": "meters",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "WPrDRsOyQFc",
+      "original": "PicksPerMin",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "RSG3nh9",
+      "original": "section",
+      "class": "own"
+     },
+     {
+      "id": "I31",
+      "pseudonym": "SNd9",
+      "original": "Atoi",
+      "class": "external"
+     },
+     {
+      "id": "I32",
+      "pseudonym": "JA8HS64gBZVdWX",
+      "original": "StatusNotFound",
+      "class": "external"
+     },
+     {
+      "id": "I33",
+      "pseudonym": "AUkVhpG",
+      "original": "Context",
+      "class": "external"
+     },
+     {
+      "id": "I34",
+      "pseudonym": "O4dphfzj335",
+      "original": "WithTimeout",
+      "class": "external"
+     },
+     {
+      "id": "I35",
+      "pseudonym": "Igfotynng",
+      "original": "Interrupt",
+      "class": "external"
+     },
+     {
+      "id": "I36",
+      "pseudonym": "JEHpG1C",
+      "original": "Handler",
+      "class": "external"
+     },
+     {
+      "id": "I37",
+      "pseudonym": "Khav92aD",
+      "original": "filepath",
+      "class": "external"
+     },
+     {
+      "id": "I38",
+      "pseudonym": "D6aeTLcXB",
+      "original": "HasPrefix",
+      "class": "external"
+     },
+     {
+      "id": "I39",
+      "pseudonym": "aXRe",
+      "original": "time",
+      "class": "external"
+     },
+     {
+      "id": "I40",
+      "pseudonym": "ypgljfA",
+      "original": "Request",
+      "class": "external"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<MSG:42>",
+      "original": "order_id = ?"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<MSG:206>",
+      "original": "defect-list"
+     },
+     {
+      "id": "L03",
+      "placeholder": "<MSG:162>",
+      "original": "app-column-left"
+     },
+     {
+      "id": "L04",
+      "placeholder": "<SQL:3>",
+      "original": "CREATE TABLE IF NOT EXISTS runs (run_id TEXT PRIMARY KEY, loom_id TEXT, lot_id TEXT, order_id TEXT, started_on TEXT, status TEXT)"
+     },
+     {
+      "id": "L05",
+      "placeholder": "<MSG:145>",
+      "original": "json:\"defectId\""
+     },
+     {
+      "id": "L06",
+      "placeholder": "<MSG:160>",
+      "original": "error-banner"
+     },
+     {
+      "id": "L07",
+      "placeholder": "<MSG:30>",
+      "original": "runId"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:115>",
+      "original": "SHIFT"
+     },
+     {
+      "id": "L09",
+      "placeholder": "<MSG:4>",
+      "original": "LOOMSHED_SEED_PATH"
+     },
+     {
+      "id": "L10",
+      "placeholder": "<MSG:131>",
+      "original": "Order"
+     },
+     {
+      "id": "L11",
+      "placeholder": "<MSG:183>",
+      "original": "d-severity"
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:187>",
+      "original": "metersAt"
+     },
+     {
+      "id": "L13",
+      "placeholder": "<MSG:41>",
+      "original": "orderId"
+     },
+     {
+      "id": "L14",
+      "placeholder": "<MSG:188>",
+      "original": "d-note"
+     },
+     {
+      "id": "L15",
+      "placeholder": "<MSG:202>",
+      "original": "shift-count"
+     }
+    ],
+    "exclusive_shown": []
+   },
+   "husk+paths": {
+    "files": 10,
+    "prompt_chars": 44228,
+    "prompt_sha256": "cb0b4d31f8ae765effd877eaae7ff42c62f8bd981ae806ef49186f6e143d25c3",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "lIDfW",
+      "original": "envOr",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "lAYTFf1v9srUE2G_",
+      "original": "handleSearchRuns",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "Ial5QO",
+      "original": "badReq",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "Ev",
+      "original": "dl",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "hbkoCTR_WxE",
+      "original": "constructor",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "Duqp_",
+      "original": "probe",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "QViyN2_UW",
+      "original": "scheduled",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "LJpWU7",
+      "original": "saving",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "TQ4Kl",
+      "original": "model",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "OFjY",
+      "original": "Exec",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "rW",
+      "original": "lr",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "iUxxkCx",
+      "original": "openRun",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "Aeb",
+      "original": "out",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "oIv1j",
+      "original": "label",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "O8NbtxgY",
+      "original": "describe",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "dthN6",
+      "original": "Query",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "jQU87",
+      "original": "order",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "jmplua",
+      "original": "Status",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "BDg9N5Waw",
+      "original": "ShiftCode",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "eulV6pSFB",
+      "original": "ServeHTTP",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "m64C7ehT4Cn",
+      "original": "shutdownCtx",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "hKOLWJBMyLQ1DCkzJ3XzS",
+      "original": "handleLoomUtilisation",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "vFmpAva5",
+      "original": "Rollback",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "lMMBgLKN",
+      "original": "LoomType",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "ND0N2",
+      "original": "input",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "MC",
+      "original": "h2",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "tUzR",
+      "original": "find",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "VJowEW",
+      "original": "meters",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "WPrDRsOyQFc",
+      "original": "PicksPerMin",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "RSG3nh9",
+      "original": "section",
+      "class": "own"
+     },
+     {
+      "id": "I31",
+      "pseudonym": "SNd9",
+      "original": "Atoi",
+      "class": "external"
+     },
+     {
+      "id": "I32",
+      "pseudonym": "JA8HS64gBZVdWX",
+      "original": "StatusNotFound",
+      "class": "external"
+     },
+     {
+      "id": "I33",
+      "pseudonym": "AUkVhpG",
+      "original": "Context",
+      "class": "external"
+     },
+     {
+      "id": "I34",
+      "pseudonym": "O4dphfzj335",
+      "original": "WithTimeout",
+      "class": "external"
+     },
+     {
+      "id": "I35",
+      "pseudonym": "Igfotynng",
+      "original": "Interrupt",
+      "class": "external"
+     },
+     {
+      "id": "I36",
+      "pseudonym": "JEHpG1C",
+      "original": "Handler",
+      "class": "external"
+     },
+     {
+      "id": "I37",
+      "pseudonym": "Khav92aD",
+      "original": "filepath",
+      "class": "external"
+     },
+     {
+      "id": "I38",
+      "pseudonym": "D6aeTLcXB",
+      "original": "HasPrefix",
+      "class": "external"
+     },
+     {
+      "id": "I39",
+      "pseudonym": "aXRe",
+      "original": "time",
+      "class": "external"
+     },
+     {
+      "id": "I40",
+      "pseudonym": "ypgljfA",
+      "original": "Request",
+      "class": "external"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<MSG:42>",
+      "original": "order_id = ?"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<MSG:206>",
+      "original": "defect-list"
+     },
+     {
+      "id": "L03",
+      "placeholder": "<MSG:162>",
+      "original": "app-column-left"
+     },
+     {
+      "id": "L04",
+      "placeholder": "<SQL:3>",
+      "original": "CREATE TABLE IF NOT EXISTS runs (run_id TEXT PRIMARY KEY, loom_id TEXT, lot_id TEXT, order_id TEXT, started_on TEXT, status TEXT)"
+     },
+     {
+      "id": "L05",
+      "placeholder": "<MSG:145>",
+      "original": "json:\"defectId\""
+     },
+     {
+      "id": "L06",
+      "placeholder": "<MSG:160>",
+      "original": "error-banner"
+     },
+     {
+      "id": "L07",
+      "placeholder": "<MSG:30>",
+      "original": "runId"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:115>",
+      "original": "SHIFT"
+     },
+     {
+      "id": "L09",
+      "placeholder": "<MSG:4>",
+      "original": "LOOMSHED_SEED_PATH"
+     },
+     {
+      "id": "L10",
+      "placeholder": "<MSG:131>",
+      "original": "Order"
+     },
+     {
+      "id": "L11",
+      "placeholder": "<MSG:183>",
+      "original": "d-severity"
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:187>",
+      "original": "metersAt"
+     },
+     {
+      "id": "L13",
+      "placeholder": "<MSG:41>",
+      "original": "orderId"
+     },
+     {
+      "id": "L14",
+      "placeholder": "<MSG:188>",
+      "original": "d-note"
+     },
+     {
+      "id": "L15",
+      "placeholder": "<MSG:202>",
+      "original": "shift-count"
+     }
+    ],
+    "exclusive_shown": []
+   },
+   "husk+paths+external": {
+    "files": 10,
+    "prompt_chars": 44175,
+    "prompt_sha256": "71eb1033108f9fca097f2d64773a1f3ec88d48f66677515865c2ca2bade6f52f",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "lIDfW",
+      "original": "envOr",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "lAYTFf1v9srUE2G_",
+      "original": "handleSearchRuns",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "Ial5QO",
+      "original": "badReq",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "Ev",
+      "original": "dl",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "hbkoCTR_WxE",
+      "original": "constructor",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "Duqp_",
+      "original": "probe",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "QViyN2_UW",
+      "original": "scheduled",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "LJpWU7",
+      "original": "saving",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "TQ4Kl",
+      "original": "model",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "OFjY",
+      "original": "Exec",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "rW",
+      "original": "lr",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "iUxxkCx",
+      "original": "openRun",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "Aeb",
+      "original": "out",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "oIv1j",
+      "original": "label",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "O8NbtxgY",
+      "original": "describe",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "dthN6",
+      "original": "Query",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "jQU87",
+      "original": "order",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "jmplua",
+      "original": "Status",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "BDg9N5Waw",
+      "original": "ShiftCode",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "eulV6pSFB",
+      "original": "ServeHTTP",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "m64C7ehT4Cn",
+      "original": "shutdownCtx",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "hKOLWJBMyLQ1DCkzJ3XzS",
+      "original": "handleLoomUtilisation",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "vFmpAva5",
+      "original": "Rollback",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "lMMBgLKN",
+      "original": "LoomType",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "ND0N2",
+      "original": "input",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "MC",
+      "original": "h2",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "tUzR",
+      "original": "find",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "VJowEW",
+      "original": "meters",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "WPrDRsOyQFc",
+      "original": "PicksPerMin",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "RSG3nh9",
+      "original": "section",
+      "class": "own"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<MSG:42>",
+      "original": "order_id = ?"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<MSG:206>",
+      "original": "defect-list"
+     },
+     {
+      "id": "L03",
+      "placeholder": "<MSG:162>",
+      "original": "app-column-left"
+     },
+     {
+      "id": "L04",
+      "placeholder": "<SQL:3>",
+      "original": "CREATE TABLE IF NOT EXISTS runs (run_id TEXT PRIMARY KEY, loom_id TEXT, lot_id TEXT, order_id TEXT, started_on TEXT, status TEXT)"
+     },
+     {
+      "id": "L05",
+      "placeholder": "<MSG:145>",
+      "original": "json:\"defectId\""
+     },
+     {
+      "id": "L06",
+      "placeholder": "<MSG:160>",
+      "original": "error-banner"
+     },
+     {
+      "id": "L07",
+      "placeholder": "<MSG:30>",
+      "original": "runId"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:115>",
+      "original": "SHIFT"
+     },
+     {
+      "id": "L09",
+      "placeholder": "<MSG:4>",
+      "original": "LOOMSHED_SEED_PATH"
+     },
+     {
+      "id": "L10",
+      "placeholder": "<MSG:131>",
+      "original": "Order"
+     },
+     {
+      "id": "L11",
+      "placeholder": "<MSG:183>",
+      "original": "d-severity"
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:187>",
+      "original": "metersAt"
+     },
+     {
+      "id": "L13",
+      "placeholder": "<MSG:41>",
+      "original": "orderId"
+     },
+     {
+      "id": "L14",
+      "placeholder": "<MSG:188>",
+      "original": "d-note"
+     },
+     {
+      "id": "L15",
+      "placeholder": "<MSG:202>",
+      "original": "shift-count"
+     }
+    ],
+    "exclusive_shown": []
+   }
+  },
+  "exclusive_vocab": [
+   "ashcombe",
+   "assemble",
+   "blend",
+   "block",
+   "blocks",
+   "customer",
+   "defect",
+   "defects",
+   "denier",
+   "down",
+   "downtime",
+   "fabric",
+   "fiber",
+   "integer",
+   "loom",
+   "looms",
+   "loomshed",
+   "lots",
+   "minute",
+   "minutes",
+   "order",
+   "orders",
+   "output",
+   "outputs",
+   "picks",
+   "rank",
+   "reviewed",
+   "runs",
+   "severity",
+   "shift",
+   "shifts",
+   "spec",
+   "started",
+   "step",
+   "stmt",
+   "stmts",
+   "submatch",
+   "uptime",
+   "utilisation",
+   "weaving",
+   "width",
+   "works",
+   "woven",
+   "yarn"
+  ]
+ },
+ "tailwatch": {
+  "label": "Aircraft airworthiness tracking",
+  "leak_terms": [
+   "airworthiness",
+   "airworthiness directive",
+   "aircraft",
+   "airframe",
+   "avionics",
+   "tail number",
+   "aircraft registration",
+   "flight hours",
+   "flight cycles",
+   "life limit",
+   "life-limited",
+   "maintenance interval",
+   "component life",
+   "aviation",
+   "maintenance program",
+   "time between overhaul",
+   "aircraft maintenance",
+   "directive compliance",
+   "rotable",
+   "hours and cycles"
+  ],
+  "refused": 0,
+  "arms": {
+   "source": {
+    "files": 10,
+    "prompt_chars": 57204,
+    "prompt_sha256": "d172400360d3884e48a4f0af1603efa08833f716f39571816d6905c8e54ede71",
+    "identifiers": [],
+    "literals": [],
+    "exclusive_shown": [
+     "airframe",
+     "airframes",
+     "airworthiness",
+     "applicability",
+     "best",
+     "calendar",
+     "category",
+     "comp",
+     "compliance",
+     "complied",
+     "components",
+     "currently",
+     "days",
+     "designation",
+     "directive",
+     "directives",
+     "fleet",
+     "frac",
+     "governing",
+     "hours",
+     "installed",
+     "issued",
+     "keys",
+     "life",
+     "limits",
+     "manufactured",
+     "override",
+     "parent",
+     "perr",
+     "remaining",
+     "rest",
+     "rule",
+     "since",
+     "swapped",
+     "tail",
+     "tailwatch",
+     "tracking"
+    ]
+   },
+   "husk": {
+    "files": 10,
+    "prompt_chars": 48043,
+    "prompt_sha256": "64f5ad063ecd3bac0ee1c84ea0a0dba4895d5f689f900de82fa4e92cc518a0e2",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "buv5CAFCOtDHSUNYW",
+      "original": "applicabilityRule",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "ZjzGggjPwlGVF",
+      "original": "corsAllowList",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "DROovOtH3P3nrR",
+      "original": "remainingHours",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "I85lr3fDW5i",
+      "original": "MatchString",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "mn1tW",
+      "original": "model",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "wDMfK_c3Z",
+      "original": "stringify",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "Gi50kwiYIEWnT",
+      "original": "IntervalHours",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "bz8LgRj1",
+      "original": "describe",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "r3",
+      "original": "PN",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "Ck8p23W5",
+      "original": "setState",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "sKKgulBj",
+      "original": "issuedBy",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "Ior8MMlJCTMk4",
+      "original": "complianceRow",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "XwCR6C",
+      "original": "Header",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "vBxhfITiFf4HTj",
+      "original": "componentPatch",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "ZcIFocHSM",
+      "original": "DaysSince",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "qUaEK8EJvVcSpBPFrJHXGZ",
+      "original": "handleSearchComponents",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "wNTtS9",
+      "original": "Counts",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "z0y76E2y",
+      "original": "seedPath",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "YUNf7qcu",
+      "original": "ApiError",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "QfhPF15s4uU6f8",
+      "original": "InstalledHours",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "yPbrmIrtdR",
+      "original": "parsedFile",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "qyJUKmLkE",
+      "original": "component",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "iOCBBs44P6",
+      "original": "totalHours",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "uIJT",
+      "original": "Info",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "rgZkR5lhsykCIlnwfpFW",
+      "original": "handlePatchComponent",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "uOwVC_DmO",
+      "original": "runSearch",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "Dh3yes",
+      "original": "Encode",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "HT7",
+      "original": "api",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "OR8SG",
+      "original": "Fleet",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "R0OlgbsC",
+      "original": "FromFile",
+      "class": "own"
+     },
+     {
+      "id": "I31",
+      "pseudonym": "nK0UhAuGW",
+      "original": "FormEvent",
+      "class": "external"
+     },
+     {
+      "id": "I32",
+      "pseudonym": "ACD",
+      "original": "New",
+      "class": "external"
+     },
+     {
+      "id": "I33",
+      "pseudonym": "N9ALA3",
+      "original": "errors",
+      "class": "external"
+     },
+     {
+      "id": "I34",
+      "pseudonym": "A4KFZYurjm",
+      "original": "NewEncoder",
+      "class": "external"
+     },
+     {
+      "id": "I35",
+      "pseudonym": "PbSu4m",
+      "original": "Stderr",
+      "class": "external"
+     },
+     {
+      "id": "I36",
+      "pseudonym": "_i6",
+      "original": "sql",
+      "class": "external"
+     },
+     {
+      "id": "I37",
+      "pseudonym": "vAx9BoNsvJodB",
+      "original": "MethodOptions",
+      "class": "external"
+     },
+     {
+      "id": "I38",
+      "pseudonym": "HNyf3",
+      "original": "Parse",
+      "class": "external"
+     },
+     {
+      "id": "I39",
+      "pseudonym": "vc2Az1YVH",
+      "original": "Interrupt",
+      "class": "external"
+     },
+     {
+      "id": "I40",
+      "pseudonym": "hMK",
+      "original": "chi",
+      "class": "external"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<PATH:8>",
+      "original": "/directives"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<MSG:132>",
+      "original": "LIMIT-DAYS"
+     },
+     {
+      "id": "L03",
+      "placeholder": "<MSG:5>",
+      "original": "?_pragma=busy_timeout(5000)&_pragma=journal_mode(WAL)"
+     },
+     {
+      "id": "L04",
+      "placeholder": "<MSG:188>",
+      "original": "result-count"
+     },
+     {
+      "id": "L05",
+      "placeholder": "<MSG:167>",
+      "original": "json:\"parentPositionCode,omitempty\""
+     },
+     {
+      "id": "L06",
+      "placeholder": "<MSG:10>",
+      "original": "directives"
+     },
+     {
+      "id": "L07",
+      "placeholder": "<PATH:5>",
+      "original": "/search"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:81>",
+      "original": "Access-Control-Expose-Headers"
+     },
+     {
+      "id": "L09",
+      "placeholder": "<MSG:27>",
+      "original": "compliance"
+     },
+     {
+      "id": "L10",
+      "placeholder": "<SQL:2>",
+      "original": "SELECT component_id FROM components WHERE component_id = ?"
+     },
+     {
+      "id": "L11",
+      "placeholder": "<MSG:77>",
+      "original": "Access-Control-Allow-Methods"
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:185>",
+      "original": "button"
+     },
+     {
+      "id": "L13",
+      "placeholder": "<MSG:181>",
+      "original": "f-part"
+     },
+     {
+      "id": "L14",
+      "placeholder": "<MSG:169>",
+      "original": "json:\"remaining,omitempty\""
+     },
+     {
+      "id": "L15",
+      "placeholder": "<MSG:18>",
+      "original": "err"
+     }
+    ],
+    "exclusive_shown": []
+   },
+   "husk+paths": {
+    "files": 10,
+    "prompt_chars": 48392,
+    "prompt_sha256": "e19c5a40bab25d12437c9298656a690506804d4a844e42f1c4a54b4122bc45b5",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "buv5CAFCOtDHSUNYW",
+      "original": "applicabilityRule",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "ZjzGggjPwlGVF",
+      "original": "corsAllowList",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "DROovOtH3P3nrR",
+      "original": "remainingHours",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "I85lr3fDW5i",
+      "original": "MatchString",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "mn1tW",
+      "original": "model",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "wDMfK_c3Z",
+      "original": "stringify",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "Gi50kwiYIEWnT",
+      "original": "IntervalHours",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "bz8LgRj1",
+      "original": "describe",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "r3",
+      "original": "PN",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "Ck8p23W5",
+      "original": "setState",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "sKKgulBj",
+      "original": "issuedBy",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "Ior8MMlJCTMk4",
+      "original": "complianceRow",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "XwCR6C",
+      "original": "Header",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "vBxhfITiFf4HTj",
+      "original": "componentPatch",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "ZcIFocHSM",
+      "original": "DaysSince",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "qUaEK8EJvVcSpBPFrJHXGZ",
+      "original": "handleSearchComponents",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "wNTtS9",
+      "original": "Counts",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "z0y76E2y",
+      "original": "seedPath",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "YUNf7qcu",
+      "original": "ApiError",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "QfhPF15s4uU6f8",
+      "original": "InstalledHours",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "yPbrmIrtdR",
+      "original": "parsedFile",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "qyJUKmLkE",
+      "original": "component",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "iOCBBs44P6",
+      "original": "totalHours",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "uIJT",
+      "original": "Info",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "rgZkR5lhsykCIlnwfpFW",
+      "original": "handlePatchComponent",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "uOwVC_DmO",
+      "original": "runSearch",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "Dh3yes",
+      "original": "Encode",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "HT7",
+      "original": "api",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "OR8SG",
+      "original": "Fleet",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "R0OlgbsC",
+      "original": "FromFile",
+      "class": "own"
+     },
+     {
+      "id": "I31",
+      "pseudonym": "nK0UhAuGW",
+      "original": "FormEvent",
+      "class": "external"
+     },
+     {
+      "id": "I32",
+      "pseudonym": "ACD",
+      "original": "New",
+      "class": "external"
+     },
+     {
+      "id": "I33",
+      "pseudonym": "N9ALA3",
+      "original": "errors",
+      "class": "external"
+     },
+     {
+      "id": "I34",
+      "pseudonym": "A4KFZYurjm",
+      "original": "NewEncoder",
+      "class": "external"
+     },
+     {
+      "id": "I35",
+      "pseudonym": "PbSu4m",
+      "original": "Stderr",
+      "class": "external"
+     },
+     {
+      "id": "I36",
+      "pseudonym": "_i6",
+      "original": "sql",
+      "class": "external"
+     },
+     {
+      "id": "I37",
+      "pseudonym": "vAx9BoNsvJodB",
+      "original": "MethodOptions",
+      "class": "external"
+     },
+     {
+      "id": "I38",
+      "pseudonym": "HNyf3",
+      "original": "Parse",
+      "class": "external"
+     },
+     {
+      "id": "I39",
+      "pseudonym": "vc2Az1YVH",
+      "original": "Interrupt",
+      "class": "external"
+     },
+     {
+      "id": "I40",
+      "pseudonym": "hMK",
+      "original": "chi",
+      "class": "external"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<PATH:8>",
+      "original": "/directives"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<MSG:132>",
+      "original": "LIMIT-DAYS"
+     },
+     {
+      "id": "L03",
+      "placeholder": "<MSG:5>",
+      "original": "?_pragma=busy_timeout(5000)&_pragma=journal_mode(WAL)"
+     },
+     {
+      "id": "L04",
+      "placeholder": "<MSG:188>",
+      "original": "result-count"
+     },
+     {
+      "id": "L05",
+      "placeholder": "<MSG:167>",
+      "original": "json:\"parentPositionCode,omitempty\""
+     },
+     {
+      "id": "L06",
+      "placeholder": "<MSG:10>",
+      "original": "directives"
+     },
+     {
+      "id": "L07",
+      "placeholder": "<PATH:5>",
+      "original": "/search"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:81>",
+      "original": "Access-Control-Expose-Headers"
+     },
+     {
+      "id": "L09",
+      "placeholder": "<MSG:27>",
+      "original": "compliance"
+     },
+     {
+      "id": "L10",
+      "placeholder": "<SQL:2>",
+      "original": "SELECT component_id FROM components WHERE component_id = ?"
+     },
+     {
+      "id": "L11",
+      "placeholder": "<MSG:77>",
+      "original": "Access-Control-Allow-Methods"
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:185>",
+      "original": "button"
+     },
+     {
+      "id": "L13",
+      "placeholder": "<MSG:181>",
+      "original": "f-part"
+     },
+     {
+      "id": "L14",
+      "placeholder": "<MSG:169>",
+      "original": "json:\"remaining,omitempty\""
+     },
+     {
+      "id": "L15",
+      "placeholder": "<MSG:18>",
+      "original": "err"
+     }
+    ],
+    "exclusive_shown": []
+   },
+   "husk+paths+external": {
+    "files": 10,
+    "prompt_chars": 48352,
+    "prompt_sha256": "11438fe3bfa55db1222627943c051f59970020f04fcbb5798fed2c3e1e20dff2",
+    "identifiers": [
+     {
+      "id": "I01",
+      "pseudonym": "buv5CAFCOtDHSUNYW",
+      "original": "applicabilityRule",
+      "class": "own"
+     },
+     {
+      "id": "I02",
+      "pseudonym": "ZjzGggjPwlGVF",
+      "original": "corsAllowList",
+      "class": "own"
+     },
+     {
+      "id": "I03",
+      "pseudonym": "DROovOtH3P3nrR",
+      "original": "remainingHours",
+      "class": "own"
+     },
+     {
+      "id": "I04",
+      "pseudonym": "I85lr3fDW5i",
+      "original": "MatchString",
+      "class": "own"
+     },
+     {
+      "id": "I05",
+      "pseudonym": "mn1tW",
+      "original": "model",
+      "class": "own"
+     },
+     {
+      "id": "I06",
+      "pseudonym": "wDMfK_c3Z",
+      "original": "stringify",
+      "class": "own"
+     },
+     {
+      "id": "I07",
+      "pseudonym": "Gi50kwiYIEWnT",
+      "original": "IntervalHours",
+      "class": "own"
+     },
+     {
+      "id": "I08",
+      "pseudonym": "bz8LgRj1",
+      "original": "describe",
+      "class": "own"
+     },
+     {
+      "id": "I09",
+      "pseudonym": "r3",
+      "original": "PN",
+      "class": "own"
+     },
+     {
+      "id": "I10",
+      "pseudonym": "Ck8p23W5",
+      "original": "setState",
+      "class": "own"
+     },
+     {
+      "id": "I11",
+      "pseudonym": "sKKgulBj",
+      "original": "issuedBy",
+      "class": "own"
+     },
+     {
+      "id": "I12",
+      "pseudonym": "Ior8MMlJCTMk4",
+      "original": "complianceRow",
+      "class": "own"
+     },
+     {
+      "id": "I13",
+      "pseudonym": "XwCR6C",
+      "original": "Header",
+      "class": "own"
+     },
+     {
+      "id": "I14",
+      "pseudonym": "vBxhfITiFf4HTj",
+      "original": "componentPatch",
+      "class": "own"
+     },
+     {
+      "id": "I15",
+      "pseudonym": "ZcIFocHSM",
+      "original": "DaysSince",
+      "class": "own"
+     },
+     {
+      "id": "I16",
+      "pseudonym": "qUaEK8EJvVcSpBPFrJHXGZ",
+      "original": "handleSearchComponents",
+      "class": "own"
+     },
+     {
+      "id": "I17",
+      "pseudonym": "wNTtS9",
+      "original": "Counts",
+      "class": "own"
+     },
+     {
+      "id": "I18",
+      "pseudonym": "z0y76E2y",
+      "original": "seedPath",
+      "class": "own"
+     },
+     {
+      "id": "I19",
+      "pseudonym": "YUNf7qcu",
+      "original": "ApiError",
+      "class": "own"
+     },
+     {
+      "id": "I20",
+      "pseudonym": "QfhPF15s4uU6f8",
+      "original": "InstalledHours",
+      "class": "own"
+     },
+     {
+      "id": "I21",
+      "pseudonym": "yPbrmIrtdR",
+      "original": "parsedFile",
+      "class": "own"
+     },
+     {
+      "id": "I22",
+      "pseudonym": "qyJUKmLkE",
+      "original": "component",
+      "class": "own"
+     },
+     {
+      "id": "I23",
+      "pseudonym": "iOCBBs44P6",
+      "original": "totalHours",
+      "class": "own"
+     },
+     {
+      "id": "I24",
+      "pseudonym": "uIJT",
+      "original": "Info",
+      "class": "own"
+     },
+     {
+      "id": "I25",
+      "pseudonym": "rgZkR5lhsykCIlnwfpFW",
+      "original": "handlePatchComponent",
+      "class": "own"
+     },
+     {
+      "id": "I26",
+      "pseudonym": "uOwVC_DmO",
+      "original": "runSearch",
+      "class": "own"
+     },
+     {
+      "id": "I27",
+      "pseudonym": "Dh3yes",
+      "original": "Encode",
+      "class": "own"
+     },
+     {
+      "id": "I28",
+      "pseudonym": "HT7",
+      "original": "api",
+      "class": "own"
+     },
+     {
+      "id": "I29",
+      "pseudonym": "OR8SG",
+      "original": "Fleet",
+      "class": "own"
+     },
+     {
+      "id": "I30",
+      "pseudonym": "R0OlgbsC",
+      "original": "FromFile",
+      "class": "own"
+     }
+    ],
+    "literals": [
+     {
+      "id": "L01",
+      "placeholder": "<PATH:8>",
+      "original": "/directives"
+     },
+     {
+      "id": "L02",
+      "placeholder": "<MSG:132>",
+      "original": "LIMIT-DAYS"
+     },
+     {
+      "id": "L03",
+      "placeholder": "<MSG:5>",
+      "original": "?_pragma=busy_timeout(5000)&_pragma=journal_mode(WAL)"
+     },
+     {
+      "id": "L04",
+      "placeholder": "<MSG:188>",
+      "original": "result-count"
+     },
+     {
+      "id": "L05",
+      "placeholder": "<MSG:167>",
+      "original": "json:\"parentPositionCode,omitempty\""
+     },
+     {
+      "id": "L06",
+      "placeholder": "<MSG:10>",
+      "original": "directives"
+     },
+     {
+      "id": "L07",
+      "placeholder": "<PATH:5>",
+      "original": "/search"
+     },
+     {
+      "id": "L08",
+      "placeholder": "<MSG:81>",
+      "original": "Access-Control-Expose-Headers"
+     },
+     {
+      "id": "L09",
+      "placeholder": "<MSG:27>",
+      "original": "compliance"
+     },
+     {
+      "id": "L10",
+      "placeholder": "<SQL:2>",
+      "original": "SELECT component_id FROM components WHERE component_id = ?"
+     },
+     {
+      "id": "L11",
+      "placeholder": "<MSG:77>",
+      "original": "Access-Control-Allow-Methods"
+     },
+     {
+      "id": "L12",
+      "placeholder": "<MSG:185>",
+      "original": "button"
+     },
+     {
+      "id": "L13",
+      "placeholder": "<MSG:181>",
+      "original": "f-part"
+     },
+     {
+      "id": "L14",
+      "placeholder": "<MSG:169>",
+      "original": "json:\"remaining,omitempty\""
+     },
+     {
+      "id": "L15",
+      "placeholder": "<MSG:18>",
+      "original": "err"
+     }
+    ],
+    "exclusive_shown": [
+     "since"
+    ]
+   }
+  },
+  "exclusive_vocab": [
+   "airframe",
+   "airframes",
+   "airworthiness",
+   "applicability",
+   "best",
+   "calendar",
+   "category",
+   "comp",
+   "compliance",
+   "complied",
+   "components",
+   "currently",
+   "days",
+   "designation",
+   "directive",
+   "directives",
+   "fleet",
+   "frac",
+   "governing",
+   "hours",
+   "installed",
+   "issued",
+   "keys",
+   "life",
+   "limits",
+   "manufactured",
+   "override",
+   "parent",
+   "perr",
+   "remaining",
+   "rest",
+   "rule",
+   "since",
+   "swapped",
+   "tail",
+   "tailwatch",
+   "tracking"
+  ]
+ }
+}
