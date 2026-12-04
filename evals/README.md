@@ -32,6 +32,7 @@ noticing.
 | `run_smell_loop.py` | The diagnostic-validity loop: does a husk still smell the same? |
 | `husk_tree.py` | Husks the whole corpus tree with one model, preserving directory structure, so repository-level defects stay visible to a multi-file reviewer. |
 | `husk_paths.py` | Husks the file paths of an already-husked tree and makes its imports resolve; writes `_path_map.json` (gitignored) beside the tree. |
+| `attack_workspace.py` | **The workspace attack.** Husks whole trees with the blind-edit workspace (`husk-api/app/workspace.py`), hands each to an attacker through the local `claude -p` CLI (no tools, no settings, an empty working directory) and scores what comes back against the husk's own maps: the domain in free text, business vocabulary, the names behind sampled pseudonyms and the text behind sampled placeholders, with the unhusked tree as the baseline arm. `build` makes no model call; `attack` resumes and holds an invocation budget for the life of the run directory; `score` writes `summary.md`. Not an RSCH-1 arm: whole trees, no menu, no BLIND floor. |
 | `canonicalize.py` + `canon/` | The RSCH-1B canonicaliser (pre-registration A4): strips identifiers, strings, comments and JSX text from one Go or TS/TSX file. `canon/canon_go` is a gitignored binary — build it with `(cd evals/canon && go build -o canon_go ./canon_go.go)`. |
 | `structure_probes.py` / `structure_probes.json` | Model-free probes of the canonicalised artifacts (RSCH-1B); the JSON is the script's committed output, regenerated 2026-11-27 after the 2026-09-26 gate fix (see below). |
 | `permutation_baseline.py` | Permuted-null correction for attacker answer bias; folded into `score_rsch1.py` §2b. p is (b+1)/(m+1); a cell whose files all carry one domain is reported as not computable. |
@@ -46,7 +47,10 @@ directories were written by `run_rsch1.py` (`*-rsch1-held-out/`: `config.json`, 
 was written plus a `DISCARDED.md`; a resume since 2026-09-26 can also write `raw_superseded/` and
 `artifacts/*.attemptN.error.json`, described below), `run_smell_loop.py` (`*-smell-loop/`: `config.json`,
 `cases.jsonl`, `husks/`, `summary.json`), `probe_models.py` (`*-model-probe/`: `probe.json`, plus
-`PANEL.md` where a panel was chosen), and — for the four `20260819-*` directories — by hand or by
+`PANEL.md` where a panel was chosen), `attack_workspace.py` (`*-workspace-attack/`: `config.json`
+with a hash of every prompt, `truth.json`, `calls.jsonl`, `records.jsonl` with each reply in full,
+then `summary.json` and `summary.md`; the prompts themselves are rebuilt from the seed, and
+`--dump-prompts DIR` writes them out), and — for the four `20260819-*` directories — by hand or by
 `run_replicates.py` / `score_husk.py` / `calibrate_postcondition.py`, each carrying its own
 `RESULT.md` or JSON write-up.
 
@@ -58,6 +62,11 @@ was written plus a `DISCARDED.md`; a resume since 2026-09-26 can also write `raw
 
     python3 evals/husk_tree.py --model <id> --target <target_id> --src <dir> --out <dir>
     python3 evals/score_husk.py --src <dir> --husk <dir> --terms electric-transmission
+
+    # Attack workspace husks of the six corpus trees (attacker: the local `claude -p` login)
+    python3 evals/attack_workspace.py build  --run evals/runs/<id>   # no model call
+    python3 evals/attack_workspace.py attack --run evals/runs/<id> --models sonnet,opus --budget 60
+    python3 evals/attack_workspace.py score  --run evals/runs/<id>
 
     # RSCH-1, the pre-registered re-identification experiment
     python3 evals/verify_domains.py                                  # gate the corpus first
@@ -71,21 +80,23 @@ was written plus a `DISCARDED.md`; a resume since 2026-09-26 can also write `raw
 
 ## Tests
 
-`evals/tests/` holds 28 offline tests of the runner, the scorer and the canonicaliser. No test
+`evals/tests/` holds 29 offline tests of the runners, the scorers and the canonicaliser. No test
 makes a network call: every model client is replaced by a stub, and where a test sets an endpoint
 it is a closed local port. Run them from the repo root with the `husk-api` virtualenv, which has
 pytest; `conftest.py` puts `evals/` on `sys.path`, the way the scripts import each other.
 
     husk-api/.venv/bin/python -m pytest -q evals/tests
 
-Ten of the 28 skip on a fresh clone: three need Node and `corpus/stacks/app/node_modules/typescript`
+Ten of the 29 skip on a fresh clone: three need Node and `corpus/stacks/app/node_modules/typescript`
 (`npm ci --prefix corpus/stacks/app`), and seven need the gitignored `evals/canon/canon_go` binary and
 `gofmt`. Each test fails on the code as it stood before the fix it covers (2026-09-26, or
 2026-11-27 for HAR-7, the stale-binary check and G11's import paths), except one guard: a real
-literal with no placeholder still fails G11.
+literal with no placeholder still fails G11. `test_attack_workspace.py` (2026-12-04) covers a new
+harness, not a fix.
 
 | file | covers |
 | --- | --- |
+| `test_attack_workspace.py` | the workspace attack with a scripted attacker: husk prompts hold no sampled original and the baseline holds them all; replies are scored by count; the invocation budget holds across resumes; a transport failure is re-asked and an answer is not |
 | `test_harness_gate_race.py` | each `llm-translation` arm keeps its own gate state under six worker threads |
 | `test_harness_attack_resume.py` | a transport failure neither spends the §6.1 retry nor stays cached |
 | `test_harness_resume_provenance.py` | a resume keeps the first `config.json`; gate refusals are kept and retried errors preserved |
@@ -148,6 +159,7 @@ provider sent none or the call raised; absence is not zero.
 | `run_smell_loop.py` | `husk_usage` and `diagnose_usage` per case; `baseline_usage` in `config.json` |
 | `run_models.py` | `usage` on each row of `cases.jsonl` (summed over post-condition attempts; a refusal's usage when the service reported it) |
 | `husk_tree.py` | `usage` on each file row of `_husk_manifest.json`, same rule |
+| `attack_workspace.py` | `usage` in each `records.jsonl` row, under the CLI's own field names (`input_tokens`, `cache_creation_input_tokens`, `cache_read_input_tokens`, `output_tokens`, thinking included in output); summary §4 sums it per (attacker, arm) |
 
 The committed runs predate this for attacker and judge calls, which record latency
 only; their artifact metas do carry the rewriter's final-attempt `solution_meta.usage`, which
