@@ -1079,6 +1079,8 @@ class LandReport:
     ignored: list[str]
     applied: bool = False
     deletes_held: int = 0
+    # path -> why `land` will not read, write or delete there (see _target)
+    refused: dict[str, str] = field(default_factory=dict)
 
     def diff(self) -> str:
         return "\n".join(d for c in self.changes if (d := c.diff()))
@@ -1100,6 +1102,49 @@ def _merge(source: str, pristine: str, edited: str, restored: str) -> str:
     return "\n".join(out)
 
 
+def _target(root: Path, rel: str, *, skipped: bool = True) -> Path:
+    """`root / rel`, or WorkspaceError saying why `land` will not touch it.
+
+    The one gate for every path `land` reads, writes or deletes, whether the
+    path came from the husk or from the state directory. `rel` must be a plain
+    relative path; no directory on it may be a symbolic link, nor may the
+    target itself be one, dangling or not; and what it resolves to must lie
+    under the real path of `root`. With `skipped`, it must also keep out of the
+    directories the husk step never reads (`_SKIP_DIRS`, dot-directories)."""
+    pure = PurePosixPath(rel)
+    if not pure.parts or pure.is_absolute() or ".." in pure.parts or "\0" in rel:
+        raise WorkspaceError("not a path inside the tree")
+    if ".git" in pure.parts:
+        raise WorkspaceError("is inside .git")
+    if skipped:
+        for part in pure.parts[:-1]:
+            if part in _SKIP_DIRS or part.startswith("."):
+                raise WorkspaceError(f"is under {part}/, a directory the husk step skips")
+    step = root
+    for part in pure.parts:
+        step = step / part
+        if step.is_symlink():
+            raise WorkspaceError(
+                f"{step.relative_to(root).as_posix()} is a symbolic link; "
+                "nothing is read or written through one")
+    real_root, real = Path(os.path.realpath(root)), Path(os.path.realpath(step))
+    if real_root not in real.parents:
+        raise WorkspaceError("resolves outside the tree")
+    return step
+
+
+def _put(root: Path, rel: str, text: str, *, skipped: bool = True) -> None:
+    """Write `text` at `root / rel`, through _target. The directories are made
+    only after the path passes, it is checked again once they exist, and the
+    file is opened so that a link put there in between is not followed."""
+    path = _target(root, rel, skipped=skipped)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path = _target(root, rel, skipped=skipped)
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | getattr(os, "O_NOFOLLOW", 0), 0o666)
+    with os.fdopen(fd, "wb") as f:
+        f.write(text.encode("utf-8"))
+
+
 def land(out: Path | str, state: Path | str | None = None, into: Path | str | None = None, *,
          apply: bool = False, delete: bool = False) -> LandReport:
     """Carry the edits made to the husk at `out` back to the source tree.
@@ -1118,6 +1163,16 @@ def land(out: Path | str, state: Path | str | None = None, into: Path | str | No
                  manifest["path_words"], tuple(manifest.get("modules", ())))
     files: dict[str, dict] = manifest["files"]
     report = LandReport(root, [], {}, [])
+    pristine_root = state / "pristine"
+
+    def allowed(rel: str, at: Path = root) -> bool:
+        """Whether `land` may touch this path; if not, the report says why."""
+        try:
+            _target(at, rel, skipped=at is root)
+        except WorkspaceError as e:
+            report.refused[rel] = str(e)
+            return False
+        return True
 
     present: set[str] = set()
     # Every directory of the husk is walked: a pseudonym may spell `build`.
@@ -1137,14 +1192,20 @@ def land(out: Path | str, state: Path | str | None = None, into: Path | str | No
         entry = files.get(rel)
         if entry is None:
             target = _restore_path(rel, maps)
+            if not allowed(target):
+                continue
             if (root / target).exists():
                 report.conflicts[target] = "the husk adds this file, but it already exists"
                 continue
             report.changes.append(Change("add", target, rel, None,
                                          _restore(edited, language, maps), language, edited))
             continue
-        pristine = _read(state / "pristine" / rel)
+        pristine = _read(pristine_root / rel)
         if edited == pristine:
+            continue
+        # The source path comes from the state directory: it is not trusted
+        # to stay inside the tree either.
+        if not allowed(entry["source"]):
             continue
         source = _read(root / entry["source"]) if (root / entry["source"]).is_file() else None
         if source is None or pristine is None or _sha(source) != entry["source_sha256"]:
@@ -1162,6 +1223,8 @@ def land(out: Path | str, state: Path | str | None = None, into: Path | str | No
     for rel, entry in files.items():
         if rel in present:
             continue
+        if not (allowed(entry["source"]) and allowed(rel, pristine_root)):
+            continue
         source = _read(root / entry["source"]) if (root / entry["source"]).is_file() else None
         if source is None:
             continue
@@ -1178,15 +1241,15 @@ def land(out: Path | str, state: Path | str | None = None, into: Path | str | No
                 if not delete:
                     report.deletes_held += 1
                     continue
-                (root / c.path).unlink()
-                (state / "pristine" / c.husk_path).unlink(missing_ok=True)
+                _target(root, c.path).unlink()
+                _target(pristine_root, c.husk_path, skipped=False).unlink(missing_ok=True)
                 del files[c.husk_path]
                 continue
-            _write(root / c.path, c.new)
+            _put(root, c.path, c.new)
             # The edited husk is the new pristine: it is line-aligned with what
             # was just written, so the next round of edits lands the same way.
             # Were this write to fail, the next land reports a conflict.
-            _write(state / "pristine" / c.husk_path, c.husk_text)
+            _put(pristine_root, c.husk_path, c.husk_text, skipped=False)
             files[c.husk_path] = {"source": c.path, "language": c.language,
                                   "source_sha256": _sha(c.new)}
     finally:

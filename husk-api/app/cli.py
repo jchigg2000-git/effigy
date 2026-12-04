@@ -62,20 +62,23 @@ def _land(a: argparse.Namespace) -> int:
         print(diff, flush=True)
     kinds = [c.kind for c in r.changes]
     summary = (f"{kinds.count('modify')} modified, {kinds.count('add')} added, "
-               f"{kinds.count('delete')} deleted, {len(r.conflicts)} conflicts")
+               f"{kinds.count('delete')} deleted, {len(r.conflicts)} conflicts"
+               + (f", {len(r.refused)} refused" if r.refused else ""))
     err = sys.stderr
     for path, why in r.conflicts.items():
         print(f"conflict  {path}: {why}", file=err)
+    for path, why in r.refused.items():
+        print(f"refused   {path}: {why}", file=err)
     if r.ignored:
         print(f"ignored   {len(r.ignored)} files of unsupported types in the husk", file=err)
-    if not r.changes and not r.conflicts:
+    if not r.changes and not r.conflicts and not r.refused:
         print("nothing to land: the husk is unchanged", file=err)
     elif r.applied:
         held = (f"; {r.deletes_held} deletions held back (pass --delete)" if r.deletes_held else "")
         print(f"applied to {r.source_root}: {summary}{held}", file=err)
     else:
         print(f"dry run against {r.source_root}: {summary}. Pass --apply to write.", file=err)
-    return 1 if r.conflicts else 0
+    return 1 if r.conflicts or r.refused else 0
 
 
 def main(argv: list[str] | None = None) -> int:

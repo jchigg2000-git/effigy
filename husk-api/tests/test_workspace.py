@@ -289,6 +289,74 @@ def test_a_rename_reaches_interpolated_code_and_new_paths_land_with_real_names(t
     assert 'import _ "example.com/ledgerhouse/pay/audit"\n' in (src / "main.go").read_text()
 
 
+def _husked_workspace(tmp_path: Path) -> tuple[Path, Path, Path]:
+    """A one-file tree, husked, beside a directory nothing may write to."""
+    src = _tree(tmp_path / "src", {"rates.py": SOURCE["pkg/billing/rates.py"]})
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    out = tmp_path / "husk"
+    ws.husk_tree(src, out)
+    return src, out, outside
+
+
+def _lands_nothing(out: Path, outside: Path, path: str, why: str) -> None:
+    """The dry run refuses `path` for `why`, and applying writes nothing outside."""
+    dry = ws.land(out)
+    assert why in dry.refused[path] and not any(c.path == path for c in dry.changes)
+    applied = ws.land(out, apply=True)
+    assert why in applied.refused[path]
+    assert list(outside.iterdir()) == []
+
+
+def test_land_does_not_write_through_a_directory_symlink(tmp_path):
+    src, out, outside = _husked_workspace(tmp_path)
+    (src / "linked").symlink_to(outside, target_is_directory=True)
+    _tree(out / "linked", {"newfile.py": "x = 1\n"})
+    # A safe add in the same run still lands: a refusal is per path.
+    _tree(out, {"fine.py": "y = 2\n"})
+    _lands_nothing(out, outside, "linked/newfile.py", "symbolic link")
+    assert (src / "fine.py").read_text() == "y = 2\n"
+
+
+def test_land_does_not_write_through_a_dangling_file_symlink(tmp_path):
+    src, out, outside = _husked_workspace(tmp_path)
+    (src / "dangle.py").symlink_to(outside / "dangle_target.py")
+    _tree(out, {"dangle.py": "x = 1\n"})
+    _lands_nothing(out, outside, "dangle.py", "symbolic link")
+    assert (src / "dangle.py").is_symlink()
+
+
+def test_land_does_not_follow_a_manifest_path_out_of_the_tree(tmp_path):
+    src, out, outside = _husked_workspace(tmp_path)
+    state = ws.default_state(out) / "manifest.json"
+    manifest = json.loads(state.read_text())
+    (husk_path, entry), = manifest["files"].items()
+    entry["source"] = "../outside/m.py"
+    state.write_text(json.dumps(manifest))
+    husked = out / husk_path
+    husked.write_text(husked.read_text().replace("25", "50"))
+    _lands_nothing(out, outside, "../outside/m.py", "not a path inside the tree")
+    assert (src / "rates.py").read_text() == SOURCE["pkg/billing/rates.py"]
+    # Nor is such a path deleted: with the husk file gone it is still refused.
+    (outside / "m.py").write_text("keep\n")
+    husked.unlink()
+    assert "../outside/m.py" in ws.land(out, apply=True, delete=True).refused
+    assert (outside / "m.py").read_text() == "keep\n"
+
+
+def test_land_does_not_add_files_where_the_husk_step_never_reads(tmp_path):
+    src, out, outside = _husked_workspace(tmp_path)
+    _tree(out, {"node_modules/pkg/index.js": "module.exports = 1;\n", ".git": ""})
+    dry = ws.land(out)
+    assert "node_modules/" in dry.refused["node_modules/pkg/index.js"] and dry.changes == []
+    ws.land(out, apply=True)
+    assert sorted(p.name for p in src.iterdir()) == ["rates.py"]
+    # The gate itself, for the paths a husk walk cannot produce.
+    for rel in (".git/hooks/pre-commit.py", ".github/x.py", "a/.git", "/etc/x.py", "a/../../x.py"):
+        with pytest.raises(ws.WorkspaceError):
+            ws._target(src, rel)
+
+
 LANGUAGE_SAMPLES = {
     "ledger.py": (
         "#!/usr/bin/env python3\n"
