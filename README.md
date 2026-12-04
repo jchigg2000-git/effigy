@@ -197,8 +197,9 @@ Three things are enforced, and each has a test in
   conflict and is left alone.
 
 **What it does not do: hide the problem domain.** It removes the author's
-vocabulary from the bytes; a capable reader works out the subject about half
-the time, and then puts back about half of the names that carry it. Structure
+vocabulary from the bytes; a capable reader works out the subject ~~about half
+the time~~ *[in 33 of 36 replies on six unseen trees, three calls each]*, and then
+puts back about half of the names that carry it. Structure
 is kept on purpose, and item 2 under *Status* below is the measurement that
 structure alone identifies the domain well above chance.
 ~~No experiment in this repository has attacked a workspace husk, so treat it as
@@ -217,7 +218,17 @@ nouns and, in 47 of 48 replies, the project's own name did not come back. n is
 small (2 trees, one call per cell), the trees were written by a model related
 to the attacker, and the public corpus scored higher (about two thirds of its
 domain-specific names), which may be recall. `LIMITATIONS.md` §4.2. Treat a
-husk as readable by the model you hand it to.]* Numbers, external import paths, tool directives
+husk as readable by the model you hand it to.]* *[Later on 2026-12-04, with four
+more never-published trees (Rust, Java, C#, TypeScript; labelled before any
+reply) and three calls per cell, the husk as shipped gave back **61 of 108
+sampled domain-specific names to Opus (56%; single passes 47% to 67%) and 53 of
+108 to Sonnet (49%; 39% to 56%)**, and the domain was named in 33 of 36 replies.
+The Opus/Sonnet gap above (43% and 23%) pooled three arms of one call each;
+on the one arm that was repeated (the husk as shipped) the same two trees gave Opus 9 and Sonnet 6 of 23 in the first run and 34 and 33 of 69 over three calls, so most of
+that gap was one call's draw. Zeroing every number cut 61 and 53 to 48 and 36 of 108,
+mostly on the first two trees; on the four new ones it made no consistent
+difference (Opus 27 to 24, Sonnet 20 to 23 of 39). All six trees were written
+by Claude agents, the new four by Sonnet.]* Numbers, external import paths, tool directives
 (`//go:embed schema.sql`) and each language's keyword and builtin lists stay in
 plain text; `effigy husk` prints what it left, measured on the husk it wrote.
 Files that are not source code in a supported language are left out, so the
@@ -326,11 +337,16 @@ The seven things a reader should know before trusting anything in this repo:
    recorded results was chained by the eval harness, not by the API.
    *[2026-12-03: the workspace CLI composes them and also hides comment prose.
    The API is unchanged, and the workspace's output is not what any RSCH-1 arm
-   measured. 2026-12-04: it has its own attack, outside RSCH-1. On two
+   measured. 2026-12-04: it has its own attack, outside RSCH-1. ~~On two
    never-published trees 43% (Opus) and 23% (Sonnet) of the sampled
-   domain-specific names came back, with the domain named in 7 of 12 replies;
+   domain-specific names came back, with the domain named in 7 of 12 replies;~~
+   *[Repeated the same day on six never-published trees, three calls per cell:
+   56% (Opus, single passes 47% to 67%) and 49% (Sonnet, 39% to 56%) of 108
+   sampled domain-specific names came back from the husk as shipped, with the
+   domain named in 33 of 36 replies;]*
    library and generic names, which were never the secret, came back far more
-   often. n is 2 trees and 23 such names: `LIMITATIONS.md` §4.2.]*
+   often. n is ~~2 trees and 23 such names~~ *[6 trees, 36 such names per pass,
+   3 passes]*: `LIMITATIONS.md` §4.2.]*
 5. **The verifier does not exist.** The design's own method section calls it
    "the load-bearing piece" and calls prompt-only enforcement of the
    pathology-anchor invariant "a category error." Nothing computes CPG

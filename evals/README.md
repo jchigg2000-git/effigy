@@ -37,7 +37,7 @@ noticing.
 | `structure_probes.py` / `structure_probes.json` | Model-free probes of the canonicalised artifacts (RSCH-1B); the JSON is the script's committed output, regenerated 2026-11-27 after the 2026-09-26 gate fix (see below). |
 | `permutation_baseline.py` | Permuted-null correction for attacker answer bias; folded into `score_rsch1.py` §2b. p is (b+1)/(m+1); a cell whose files all carry one domain is reported as not computable. |
 | `domains.json` | The six declared source domains; read by `run_rsch1.py`, `kappa_judge.py` and `verify_domains.py`. |
-| `fixtures/` | Control trees for `attack_workspace.py --src`, outside the corpus and its manifest: `hivebook/` (Go and TSX) and `kilnledger/` (Python), each with a `<name>.json` beside it carrying its label and authored leak terms. They were written on 2026-12-04 and attacked before they were ever published, to tell inference from recall of the public corpus (`20261204T171000Z-workspace-attack-control/`); once they are published, a repeat of that check needs a newly written tree. `name_classes.json` holds one hand label (library, generic or domain) for every name the attack samples at its default seed, in the corpus trees as well as these two, with the rule it was assigned by. |
+| `fixtures/` | Control trees for `attack_workspace.py --src`, outside the corpus and its manifest: `hivebook/` (Go and TSX), `kilnledger/` (Python), and four added later the same day, `cellarbook/` (Rust), `tidedesk/` (Java), `slopelog/` (C#) and `mowline/` (TypeScript), each with a `<name>.json` beside it carrying its label and authored leak terms. They were written on 2026-12-04 and attacked before they were ever published, to tell inference from recall of the public corpus (`20261204T171000Z-workspace-attack-control/`, and all six with three calls per cell in `20261204T193900Z-workspace-attack-six-controls/`); once they are published, a repeat of that check needs a newly written tree. `name_classes.json` holds one hand label (library, generic or domain) for every name the attack samples at its default seed, in the corpus trees as well as these six, with the rule it was assigned by. |
 | `tests/` | Offline pytest suite for the runner, scorer and canonicaliser — see *Tests* below. |
 | `runs/` | One directory per run. Layout depends on which script wrote it — see below. |
 
@@ -69,6 +69,7 @@ then `summary.json` and `summary.md`; the prompts themselves are rebuilt from th
     python3 evals/attack_workspace.py attack --run evals/runs/<id> --models sonnet,opus --budget 60
     python3 evals/attack_workspace.py score  --run evals/runs/<id>
     # ablation arms are opt-in: add e.g. --arms husk.nonum,husk.shape to attack
+    # --reps 3 asks each prompt three times (jobs #2, #3), so each cell has a spread
 
     # RSCH-1, the pre-registered re-identification experiment
     python3 evals/verify_domains.py                                  # gate the corpus first
@@ -98,7 +99,7 @@ harness, not a fix.
 
 | file | covers |
 | --- | --- |
-| `test_attack_workspace.py` | the workspace attack with a scripted attacker: husk prompts hold no sampled original and the baseline holds them all; replies are scored by count; the invocation budget holds across resumes; a transport failure is re-asked and an answer is not. A second test: ablation arms join an existing run without moving what it recorded, `.nonum` holds no number, `.shape` holds no pseudonym, and names are counted by kind |
+| `test_attack_workspace.py` | the workspace attack with a scripted attacker: husk prompts hold no sampled original and the baseline holds them all; replies are scored by count; the invocation budget holds across resumes; a transport failure is re-asked and an answer is not. A second test: ablation arms join an existing run without moving what it recorded, `.nonum` holds no number, `.shape` holds no pseudonym, and names are counted by kind. A third: `--reps` asks each prompt again under its own job id, resumes without asking twice, and the scorer reports one figure per rep |
 | `test_harness_gate_race.py` | each `llm-translation` arm keeps its own gate state under six worker threads |
 | `test_harness_attack_resume.py` | a transport failure neither spends the §6.1 retry nor stays cached |
 | `test_harness_resume_provenance.py` | a resume keeps the first `config.json`; gate refusals are kept and retried errors preserved |

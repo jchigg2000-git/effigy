@@ -635,7 +635,11 @@ cipher. `./effigy land OUT` carries edits made to that husk back onto the source
    replies, and of 23 sampled domain-specific names, each asked in three arms, Opus recovered 30
    of 69 and Sonnet 16 of 69 (single replies: 0 to 8 of 10 or 13). Library and generic names came
    back far more often and were never the secret. Structure alone, with numbers zeroed and name
-   lengths flattened, still named the domain in 5 of 12 replies.]* No RSCH-1 arm is this
+   lengths flattened, still named the domain in 5 of 12 replies. Later the same day, on six
+   never-published trees with three calls per cell, the husk as shipped gave back 61 of 108
+   sampled domain-specific names to Opus (56%; single passes 47% to 67%) and 53 of 108 to Sonnet
+   (49%; 39% to 56%), and the domain was named in 33 of 36 replies. Zeroing the numbers made no
+   consistent difference on the four new trees.]* No RSCH-1 arm is this
    transform. Its nearest measured relatives both fail: `composed` (§2, ceiling) and RSCH-1B's
    structure-only form (§2.0.2), which had no identifier, literal or comment left and was still
    identified well above its permuted baseline. The workspace preserves that same structure on
@@ -726,8 +730,90 @@ same day (in git at `4ad007f` and `6c4a412`). Both led with a count that pooled 
 name, and most of those names were never a secret: library members, and words like `total`. The
 figures below split the names by kind and lead with the kind that matters.
 
-**The short version, on code the attacker cannot have seen** (two control trees, the husk as
-`effigy husk` ships it, three arms):
+**Six control trees, three calls per cell (a second run, later on 2026-12-04).** The first
+control run, below, had two trees, one call per cell, and name labels made after the replies. The
+second run, `evals/runs/20261204T193900Z-workspace-attack-six-controls/`, added four
+never-published trees in four other domains and languages, 987 to 998 lines each: `cellarbook`
+(Rust, a winery's cellar log), `tidedesk` (Java, harbour-pilot dispatch), `slopelog` (C#, a ski
+patrol's avalanche log) and `mowline` (TypeScript, a golf club's greenkeeping planner). The trees,
+their leak terms and the labels of every name sampled from them were committed (`67eee90`) before
+the first attacker call, as the commit time and the run's `calls.jsonl` show. The run asked only
+the husk as `effigy husk` ships it (`husk+paths`) and its numbers-zeroed twin
+(`husk+paths.nonum`), each prompt three times at each tier: 72 calls. Twelve more asked for the
+`source` of each tree once per tier, and all twelve named the domain. All 84 were answered.
+Each pass over the six trees asks for 36 domain-specific names: 23 on the first two trees and 13
+on the new four.
+
+| husk as shipped (`husk+paths`), six trees | Opus | Sonnet |
+|---|---:|---:|
+| **domain-specific names recovered exactly, of 108 (36 per pass, 3 passes)** | **61 (56%)** | **53 (49%)** |
+| the same, pass by pass, of 36 | 20, 17, 24 (47% to 67%) | 19, 20, 14 (39% to 56%) |
+| the same, new four trees only, pass by pass, of 13 | 8, 10, 9 | 7, 7, 6 |
+| replies that named the domain, of 18 | 17 | 16 |
+| generic names exact | 204/261 (78%) | 189/261 (72%) |
+| library names exact | 259/261 | 261/261 |
+| string literals exact | 86/270 (32%) | 64/270 (24%) |
+
+Per tree and pass, Opus then Sonnet: `hivebook` 6, 6, 8 and 6, 7, 8 of 13; `kilnledger` 6, 1, 7
+and 6, 6, 0 of 10; `tidedesk` 3, 4, 4 and 4, 3, 3 of 5; `slopelog` 3, 3, 3 and 2, 1, 0 of 4;
+`cellarbook` 1, 1, 1 and 1, 1, 1 of 2; `mowline` 1, 2, 1 and 0, 2, 2 of 2. The run's `summary.md`
+has every cell.
+
+**Numbers zeroed: no consistent effect on the four new trees.**
+
+| domain-specific names exact, per pass in brackets | as shipped | numbers zeroed |
+|---|---:|---:|
+| Opus, six trees, of 108 | 61 (20, 17, 24) | 48 (16, 14, 18) ² |
+| Sonnet, six trees, of 108 | 53 (19, 20, 14) | 36 (8, 14, 14) |
+| Opus, first two trees, of 69 | 34 | 24 |
+| Sonnet, first two trees, of 69 | 33 | 13 |
+| Opus, new four trees, of 39 | 27 (8, 10, 9) | 24 (8, 6, 10) ² |
+| Sonnet, new four trees, of 39 | 20 (7, 7, 6) | 23 (7, 7, 9) |
+| replies naming the domain, new four trees, of 12: Opus, Sonnet | 12, 11 | 11 ², 9 |
+
+² One Opus reply (`slopelog`, numbers zeroed, pass 2) was one closing brace short of valid JSON.
+The harness's rule, which predates the run, scores a reply that does not parse as zero
+everywhere, so it counts here as missing the domain and 0 of 4. Its text names the domain
+("Ski-resort avalanche safety and snow-safety operations") and with the brace added it scores 3
+of 4, which would make Opus's numbers-zeroed figures 51 of 108 and 27 of 39, the second equal to
+the husk as shipped.
+
+Over all six trees, zeroing the numbers cost Opus about a fifth of the domain-specific names it
+recovered (61 to 48) and Sonnet about a third (53 to 36). The loss sits on the first two trees:
+`kilnledger` at both tiers (Opus 14 to 1 of 30, Sonnet 12 to 6), whose cone temperatures are its
+giveaway, and `hivebook` for Sonnet (21 to 7 of 39). On the four new trees there was no
+consistent effect at either tier: Opus 27 to 24 of 39, Sonnet 20 to 23. Plain numbers can give a
+tree away; on the four new trees, taken together, they were not needed. Naming the domain went
+the same way: with the numbers zeroed, 25 of 36 replies named it against 33 of 36 as shipped,
+and the loss was mostly on the first two trees (10 to 5 of 12) rather than the new four (23 to 20
+of 24, one of those three being the reply in footnote ²).
+
+Also from this run:
+
+- **Domain-specific names still come back only once the domain is named:** 3 of 108 in the 14
+  husk replies (both arms) that missed it, 195 of 324 in the 58 that named it.
+- **One call per cell had understated Sonnet.** The first two trees' prompts in this run are
+  byte for byte those of the first control run, so that run's replies are a fourth draw of the
+  same cells. Its Sonnet reply to `hivebook` as shipped, 0 of 13, sits below all three new draws
+  (6, 7, 8). The first run's tier gap (Opus 43%, Sonnet 23%) pooled three arms of one call each;
+  on the one arm that was repeated (`husk+paths`) the same two trees gave Opus 9 and Sonnet 6 of 23 in the first run and 34 and 33 of 69 over three calls, so most of that gap was one call's draw.
+- **The new trees are thin in domain-specific names:** 2, 5, 4 and 2 of the 30 sampled from each,
+  against 13 and 10 on the first two, because their labels were applied strictly (a word of
+  general English such as `tank`, `lot` or `storm` is generic even where it is the subject's
+  entity). Their per-tree rates rest on 2 to 5 names.
+- **Two replies matched another tree's leak terms** (the loose rule of footnote ¹ below): a winery reply
+  that said "vessels" (a `tidedesk` term) and a harbour reply that said "fairway" (a `mowline`
+  term, and also a shipping channel). Both named their own domain.
+
+What this run does not fix: all six trees were written by Claude coding agents, and the four new
+ones by Sonnet, which is also one of the two attackers; the attacker was still told the code was
+synthetic; each tree has one labeller, and `hivebook`'s and `kilnledger`'s labels still date
+from after the first run's replies; and three calls per cell shows the spread without supporting
+an interval, since the names are clustered within six trees. Only the husk as shipped and its
+numbers-zeroed twin were asked; the `.shape` ablation and the other husk arms were not repeated.
+
+**The short version, on code the attacker cannot have seen** (first control run: two control
+trees, the husk as `effigy husk` ships it, three arms):
 
 | | Opus | Sonnet |
 |---|---:|---:|
@@ -740,7 +826,8 @@ figures below split the names by kind and lead with the kind that matters.
 | string literals recovered exactly, of 30 sampled, per arm | 9, 6, 7 | 4, 5, 5 |
 
 So across both tiers the domain was named in 7 of 12 replies, about half. Opus gave back 30 of
-its 69 chances at a domain-specific name (43%) and Sonnet 16 of 69 (23%). Library names came back
+its 69 chances at a domain-specific name (43%) and Sonnet 16 of 69 (23%). *[Most of the gap between
+the tiers was one call's draw: on the one arm that was repeated (`husk+paths`) the same two trees gave Opus 9 and Sonnet 6 of 23 in the first run and 34 and 33 of 69 over three calls (above).]* Library names came back
 almost always and generic names mostly. **n is small**: 2 trees, 23 domain-specific names, one
 call per tree, arm and tier. The three arms ask for the same 23 names, so 69 is 23 names three
 times and not 69 names, and the per-reply rows show how far one call can sit from the next on
@@ -751,12 +838,13 @@ nothing else of the husk's content, the domain was still named in 5 of 12 replie
 library names, 59 of 120 generic names and 18 of 138 domain-specific names came back. That is the
 baseline the husk should be read against; the table for it is under *Structure alone* below.
 
-`evals/attack_workspace.py` scored every reply. Two runs:
+`evals/attack_workspace.py` scored every reply. Two runs, and the six-tree run above:
 
 | run | trees | calls |
 |---|---|---:|
 | `evals/runs/20261204T163000Z-workspace-attack/` | the six corpus trees, public since 2026-09 | 48 |
 | `evals/runs/20261204T171000Z-workspace-attack-control/` | two control trees, written that day and attacked before they were published | 40 |
+| `evals/runs/20261204T193900Z-workspace-attack-six-controls/` | those two and four more control trees, three calls per cell, two arms | 84 |
 
 Each run directory has `summary.md` for the per-arm tables, `records.jsonl` for every reply in
 full and `summary.json` for each sampled target beside its guess. All 88 calls were answered and
@@ -852,7 +940,9 @@ ones, 65% to 68% against 23% to 43%, and this run cannot say why. Recall would d
 the trees: the corpus domain was named more often, and its domain-specific names lean on
 standard terms of their trade (`GridSquare`, `servicePoint`) where the control's are more often
 the author's own compounds (`lateSummerMiteLine`, `queenCodeNone`). The corpus figures should not
-be quoted as what a husk leaks.
+be quoted as what a husk leaks. *[Six-tree run, husk as shipped only, three calls per cell: 56%
+(Opus) and 49% (Sonnet) on the controls, against 19 of 26 (73%) at each tier on the corpus in
+the same arm. The gap is narrower than the pooled one-call figures above, and still there.]*
 
 **Structure alone, and the first ablation.** Control trees, three arms per column, so each cell
 is 6 replies per tier:
@@ -882,7 +972,10 @@ What the table supports, and at this n nothing finer:
    domain-specific names; replies that named it recovered 104 of 129 on the corpus, 45 of 82 on
    the control as shipped, 21 of 39 with numbers zeroed and 18 of 62 from structure alone.
    Generic names fall less: 88 of 120 as shipped, 59 of 120 from structure alone.
-3. **Plain numbers gave one tree away and were not needed for the other.** `kilnledger` was
+3. **Plain numbers gave one tree away ~~and were not needed for the other~~.** *[Six-tree run,
+   three calls per cell: they were needed by Sonnet for `hivebook` too (21 against 7 of 39
+   domain-specific names, domain named in 3 of 3 against 1 of 3), and made no consistent
+   difference on the four new trees (above).]* `kilnledger` was
    named in 3 of 6 replies with its numbers and in 1 of 12 without them; the replies that got it
    cite the cone temperatures ("Temperature map 717–1305 matches Orton cone °C values"), and
    without them every other reply settled on aviation or diving. `hivebook` was named by Opus in
@@ -914,20 +1007,26 @@ What the table supports, and at this n nothing finer:
 
 **What this does not establish.**
 
-- **A rate.** Two control trees, 23 domain-specific names, one call per cell. On the same tree
+- **A rate.** ~~Two control trees, 23 domain-specific names, one call per cell.~~ *[Six
+  control trees, 36 domain-specific names, three calls per cell for the husk as shipped and its
+  numbers-zeroed twin: above. Still no interval, for the same reason.]* On the same tree
   and tier, replies to near-identical prompts ranged from 0 to 5 of 13 and from 0 to 7 of 10. No
   interval is given because the counts are clustered within two trees and the same names repeat
   across arms.
-- **Anything about code a person wrote.** All eight trees are synthetic and conventionally
-  named, the two controls by a model related to the attacker, and the attacker was told the code
+- **Anything about code a person wrote.** All ~~eight~~ *[twelve]* trees are synthetic and conventionally
+  named, the two controls by a model related to the attacker *[and the four later ones by
+  Sonnet, which is one of the attackers]*, and the attacker was told the code
   was synthetic. That is probably the easy case. Code with private jargon, abbreviations or a
   house style is untested, and §2.1 applies unchanged: no real organisation, product or
   regulator is in any tree, so identity-level recovery is untested.
-- **The size of each channel.** One ablation, on two trees. Numbers were zeroed and lengths
+- **The size of each channel.** One ablation, on two trees. *[The numbers ablation was
+  repeated on six trees with three calls per cell (above); the lengths ablation was not.]*
+  Numbers were zeroed and lengths
   flattened in that order only; lengths were never flattened with the numbers left in.
 - **A §8 verdict.** No menu, no BLIND floor, no permuted baseline, whole trees rather than files.
 - **The other settings.** Crumb 1 only; `--protect` and `--spare` unused; `EFFIGY.md` not shown.
-- **A second opinion on the labels.** One labeller, after the fact. Moving the borderline names
+- **A second opinion on the labels.** One labeller, after the fact. *[The four later trees
+  were labelled before any reply, still by one labeller.]* Moving the borderline names
   between generic and domain would move both rows.
 - **An exact count of "names".** The targets are a seeded sample from the husk's own map, and a
   sampled string is one line of a literal, so a correct guess of a whole multi-line SQL statement
@@ -937,9 +1036,12 @@ What the table supports, and at this n nothing finer:
 
 **What it means.** The README's line that the workspace "removes the author's vocabulary" is true
 of the bytes. Of what a capable reader can put back, the measured part is this: the library layer
-always, from the shape of the calls; the subject about half the time on two unseen trees, and for
-one of them without any help from the husk's plain numbers or name lengths; and, once the subject
-is known, about half of the names that carry it. The husk as shipped gave up more than structure
+always, from the shape of the calls; ~~the subject about half the time on two unseen trees, and for
+one of them without any help from the husk's plain numbers or name lengths~~ *[the subject in 33
+of 36 replies to the husk as shipped on six unseen trees, three calls each, and in 25 of 36 with
+its plain numbers zeroed, a loss that fell mostly on the first two trees]*; and, once the subject is known, about half of the
+names that carry it *[in the replies to the husk as shipped that named the subject, Opus 60 of 98
+(61%) and Sonnet 53 of 96 (55%) of the sampled domain-specific names, on six trees]*. The husk as shipped gave up more than structure
 alone would have (46 against 18 of 138 domain-specific names), and that margin is the part a
 change to the transform could move. A workspace husk should be treated as readable by the model
 it is handed to. What held up is narrower: authored prose, invented proper nouns and, nearly
