@@ -106,24 +106,31 @@ a parked item as a blocker is misreading this file.
 > to the source. `husk-api/app/workspace.py`, `app/cli.py`, 14 tests; limits in `LIMITATIONS.md`
 > §4.1; choices recorded in `DECISIONS.md` 2026-12-03. Nothing here blocks another item.
 >
-> - 🐞 **Measured 2026-12-04, and it leaks, on unseen code too** (`LIMITATIONS.md` §4.2). On six
->   never-published control trees, three calls per cell, the husk as shipped gave back 61 of 108
->   sampled domain-specific names to Opus (56%; single passes 47% to 67%) and 53 of 108 to Sonnet
->   (49%; 39% to 56%), and the domain was named in 33 of 36 replies. ~~On two trees, one call
->   per cell: Opus 30 of 69, Sonnet 16 of 69~~ *[2026-12-04, six-tree run: those were three arms
->   pooled; on the one arm repeated, the first run's 9 and 6 of 23 closed to 34 and 33 of 69, and
->   the arms holding most of that gap were not repeated]*.
+> - 🐞 **Measured 2026-12-04, and it leaks, on unseen code too** (`LIMITATIONS.md` §4.2): on two
+>   never-published trees the domain was named in 7 of 12 husk replies, and of 23 sampled
+>   domain-specific names (each asked three times) Opus recovered 30 of 69 and Sonnet 16 of 69.
+>   *[2026-12-04, six-tree run: on six never-published control trees, three calls per cell, the
+>   husk as shipped gave back 61 of 108 sampled domain-specific names to Opus (56%; single passes
+>   47% to 67%) and 53 of 108 to Sonnet (49%; 39% to 56%), and the domain was named in 33 of 36
+>   replies. The 30 and 16 above pooled three arms of one call each; on the one arm repeated, the
+>   first run's 9 and 6 of 23 closed to 34 and 33 of 69, and the arms holding most of that gap
+>   were not repeated.]*
 >   Library and generic names came back far more often and were never the secret. Not fixed.
-> - 🔬 **Channel ablation.** Numbers zeroed, six trees, three calls per cell: 48 and 36 of 108
->   domain-specific names (Opus, Sonnet), against 61 and 53 as shipped, most of the loss on the first
->   two trees (`kilnledger` at both tiers, `hivebook` for Sonnet); on the four new
->   trees no consistent effect (Opus 27 to 24, Sonnet 20 to 23 of 39). Structure alone (lengths
->   flattened too) was measured once, on two trees: domain named in 5 of 12, 18 of 138
->   domain-specific names, 173 of 182 library names. Open: a control tree not written by the
->   attackers' model family (all six are Claude's, the newest four Sonnet's); a second labeller;
->   lengths flattened with numbers left in; the `.shape` arm repeated. No paid key needed
->   (`evals/attack_workspace.py --arms --reps`); a repeat needs newly written control trees,
->   since `evals/fixtures/` stops being unseen once published.
+> - 🔬 **Channel ablation: first result, n too small to size anything.** With numbers zeroed the
+>   domain was named in 3 of 12 replies, and with name lengths flattened as well in 5 of 12,
+>   against 7 of 12 as shipped; domain-specific names 22 and 18 of 138 against 46. Plain numbers
+>   gave `kilnledger` away (3 of 6, then 1 of 12) ~~and were not needed for `hivebook` (Opus 9 of
+>   9)~~ *[2026-12-04, six-tree run: zeroing them also cut Sonnet on `hivebook`, 21 to 7 of 39
+>   domain-specific names; over six trees, three calls per cell, they cut 61 and 53 to 48 and 36
+>   of 108 (Opus, Sonnet), most of the loss on the first two trees, with no consistent effect on
+>   the four new ones (Opus 27 to 24, Sonnet 20 to 23 of 39)]*. Library names survive everything
+>   (173 of 182 from structure alone). Open: ~~more trees and repeated calls per cell (one call
+>   each so far, and replies swing from 0 to 8 names);~~ *[2026-12-04: done for the husk as
+>   shipped and numbers zeroed, six trees, three calls per cell]* a control tree not written by
+>   the attackers' model family (all six are Claude's, the newest four Sonnet's); a second
+>   labeller; lengths flattened with numbers left in; the `.shape` arm repeated. No paid key
+>   needed (`evals/attack_workspace.py --arms --reps`); a repeat needs newly written control
+>   trees, since `evals/fixtures/` stops being unseen once published.
 > - ⬜ **Owner: ratify or reverse the defaults** — external import paths and numeric literals stay
 >   in plain text; `--keep-external-names` is opt-in; the run makes its own key when `FPE_KEY` is
 >   unset; non-source files are left out rather than husked.

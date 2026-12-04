@@ -791,7 +791,7 @@ of 24, one of those three being the reply in footnote ²).
 
 Also from this run:
 
-- **Domain-specific names still come back only once the domain is named:** 3 of 108 in the 14
+- **Domain-specific names still come back almost only once the domain is named:** 3 of 108 in the 14
   husk replies (both arms) that missed it, 195 of 324 in the 58 that named it.
 - **A single call can sit far from the next.** The first two trees' prompts in this run are
   byte for byte those of the first control run, so that run's replies are a fourth draw of the
@@ -847,8 +847,8 @@ baseline the husk should be read against; the table for it is under *Structure a
 | `evals/runs/20261204T193900Z-workspace-attack-six-controls/` | those two and four more control trees, three calls per cell, two arms | 84 |
 
 Each run directory has `summary.md` for the per-arm tables, `records.jsonl` for every reply in
-full and `summary.json` for each sampled target beside its guess. All 88 calls were answered and
-parsed; an 89th was a set-up probe. The tables here that pool arms or split by whether the domain
+full and `summary.json` for each sampled target beside its guess. The first two runs' 88 calls
+were all answered and parsed; an 89th was a set-up probe. The tables here that pool arms or split by whether the domain
 was named were computed from the two `summary.json` files.
 
 **What was run.** Each tree was husked at the default crumb 1 and put whole into one prompt. The
@@ -942,7 +942,8 @@ standard terms of their trade (`GridSquare`, `servicePoint`) where the control's
 the author's own compounds (`lateSummerMiteLine`, `queenCodeNone`). The corpus figures should not
 be quoted as what a husk leaks. *[2026-12-04, six-tree run: husk as shipped only, three calls per cell: 56%
 (Opus) and 49% (Sonnet) on the controls, against 19 of 26 (73%) at each tier on the corpus in
-the same arm. The gap is narrower than the pooled one-call figures above, and still there.]*
+the same arm. The gap is narrower than the pooled one-call figures above; the corpus side is one
+call per cell with no spread, so whether a gap remains is suggestive only.]*
 
 **Structure alone, and the first ablation.** Control trees, three arms per column, so each cell
 is 6 replies per tier:
@@ -1014,18 +1015,18 @@ What the table supports, and at this n nothing finer:
   interval is given because the counts are clustered within two trees and the same names repeat
   across arms.
 - **Anything about code a person wrote.** All ~~eight~~ *[2026-12-04: twelve]* trees are synthetic and conventionally
-  named, the two controls by a model related to the attacker *[and the four later ones by
+  named, the two controls by a model related to the attacker *[2026-12-04: and the four later ones by
   Sonnet, which is one of the attackers]*, and the attacker was told the code
   was synthetic. That is probably the easy case. Code with private jargon, abbreviations or a
   house style is untested, and §2.1 applies unchanged: no real organisation, product or
   regulator is in any tree, so identity-level recovery is untested.
-- **The size of each channel.** One ablation, on two trees. *[The numbers ablation was
+- **The size of each channel.** One ablation, on two trees. *[2026-12-04: the numbers ablation was
   repeated on six trees with three calls per cell (above); the lengths ablation was not.]*
   Numbers were zeroed and lengths
   flattened in that order only; lengths were never flattened with the numbers left in.
 - **A §8 verdict.** No menu, no BLIND floor, no permuted baseline, whole trees rather than files.
 - **The other settings.** Crumb 1 only; `--protect` and `--spare` unused; `EFFIGY.md` not shown.
-- **A second opinion on the labels.** One labeller, after the fact. *[The four later trees
+- **A second opinion on the labels.** One labeller, after the fact. *[2026-12-04: the four later trees
   were labelled before any reply, still by one labeller.]* Moving the borderline names
   between generic and domain would move both rows.
 - **An exact count of "names".** The targets are a seeded sample from the husk's own map, and a
