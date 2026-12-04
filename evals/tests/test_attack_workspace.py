@@ -96,6 +96,48 @@ def test_scripted_attacker_is_scored_and_budgeted(tmp_path):
     assert "| m | `husk+paths` | 2 | 1/2 (50.0%) |" in (run / "summary.md").read_text()
 
 
+def test_reps_ask_each_prompt_again_and_score_a_spread(tmp_path):
+    fixtures = []
+    for name, text, terms in (("clinic", CLINIC, ("clinic",)), ("bakery", BAKERY, ("bakery",))):
+        (tmp_path / name).mkdir()
+        (tmp_path / name / "app.py").write_text(text)
+        fixtures.append(aw.Fixture(name, tmp_path / name, name, terms))
+    run = tmp_path / "run"
+    truth, prompts = aw.build(fixtures, run, seed=7, n_own=3, n_external=1, n_literals=1)
+    own = {t: [x for x in truth[t]["arms"]["husk+paths"]["identifiers"] if x["class"] == "own"]
+           for t in truth}
+    calls = []
+
+    def attacker(prompt, model):
+        tree = next(t for (t, a), v in prompts.items() if v == prompt)
+        calls.append(tree)
+        # The k-th call on a tree gets k-1 own names right: a spread to see.
+        got = own[tree][:calls.count(tree) - 1]
+        reply = {"domain": tree if calls.count(tree) > 1 else "no idea",
+                 "identifiers": {x["id"]: x["original"] for x in got}}
+        return {"text": json.dumps(reply), "error": None, "model_ids": ["fake-1"], "usage": {}}
+
+    # Budget runs out mid-pass; the rest is asked on resume, and nothing twice.
+    first = aw.attack(run, prompts, attacker, ["m"], ["husk+paths"], budget=4, workers=1, reps=3)
+    assert (first["asked"], first["skipped_for_budget"]) == (4, 2)
+    again = aw.attack(run, prompts, attacker, ["m"], ["husk+paths"], budget=6, workers=1, reps=3)
+    assert (again["asked"], again["already_answered"]) == (2, 4)
+    assert sorted(aw.answered(run)) == sorted(aw.job_id(t, "husk+paths", "m", k)
+                                              for t in ("clinic", "bakery") for k in (1, 2, 3))
+    assert "clinic/husk+paths/m" in aw.answered(run)        # rep 1 keeps the old job id
+
+    kinds = {t: {x["original"]: "domain" for x in own[t]} for t in own}
+    (cell,) = aw.score(run, kinds)["cells"]
+    n = len(own["clinic"]) + len(own["bakery"])
+    assert (cell["trees"], cell["replies"], cell["reps"]) == (2, 6, 3)
+    assert cell["domain_exact_per_rep"] == [f"0/{n}", f"2/{n}", f"4/{n}"]
+    assert cell["domain_named_per_rep"] == ["0/2", "2/2", "2/2"]
+    assert cell["domain"]["exact"] == 6 and cell["domain"]["n"] == 3 * n
+    md = (run / "summary.md").read_text()
+    assert "| replies | domain named | per rep |" in md and "| m | `husk+paths` | 6 | 4/6 (66.7%) | 0/2, 2/2, 2/2 |" in md
+    assert "clinic #3" in md
+
+
 KILN = '''import json
 
 PEAK_C = 1305

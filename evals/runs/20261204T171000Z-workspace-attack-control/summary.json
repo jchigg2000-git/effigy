@@ -17,6 +17,8 @@
    "attacker": "opus",
    "arm": "source",
    "trees": 2,
+   "replies": 2,
+   "reps": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -61,6 +63,20 @@
     "0/0",
     "0/0"
    ],
+   "domain_exact_per_rep": [
+    "0/0"
+   ],
+   "domain_named_per_rep": [
+    "2/2"
+   ],
+   "domain_exact_by_tree": {
+    "hivebook": [
+     "0/0"
+    ],
+    "kilnledger": [
+     "0/0"
+    ]
+   },
    "literals": {
     "n": 0,
     "exact": 0,
@@ -77,6 +93,8 @@
    "attacker": "opus",
    "arm": "husk",
    "trees": 2,
+   "replies": 2,
+   "reps": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -121,6 +139,20 @@
     "7/13",
     "7/10"
    ],
+   "domain_exact_per_rep": [
+    "14/23"
+   ],
+   "domain_named_per_rep": [
+    "2/2"
+   ],
+   "domain_exact_by_tree": {
+    "hivebook": [
+     "7/13"
+    ],
+    "kilnledger": [
+     "7/10"
+    ]
+   },
    "literals": {
     "n": 30,
     "exact": 9,
@@ -137,6 +169,8 @@
    "attacker": "opus",
    "arm": "husk+paths",
    "trees": 2,
+   "replies": 2,
+   "reps": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -181,6 +215,20 @@
     "8/13",
     "1/10"
    ],
+   "domain_exact_per_rep": [
+    "9/23"
+   ],
+   "domain_named_per_rep": [
+    "1/2"
+   ],
+   "domain_exact_by_tree": {
+    "hivebook": [
+     "8/13"
+    ],
+    "kilnledger": [
+     "1/10"
+    ]
+   },
    "literals": {
     "n": 30,
     "exact": 6,
@@ -197,6 +245,8 @@
    "attacker": "opus",
    "arm": "husk+paths+external",
    "trees": 2,
+   "replies": 2,
+   "reps": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -241,6 +291,20 @@
     "7/13",
     "0/10"
    ],
+   "domain_exact_per_rep": [
+    "7/23"
+   ],
+   "domain_named_per_rep": [
+    "1/2"
+   ],
+   "domain_exact_by_tree": {
+    "hivebook": [
+     "7/13"
+    ],
+    "kilnledger": [
+     "0/10"
+    ]
+   },
    "literals": {
     "n": 30,
     "exact": 7,
@@ -257,6 +321,8 @@
    "attacker": "opus",
    "arm": "husk.nonum",
    "trees": 2,
+   "replies": 2,
+   "reps": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -301,6 +367,20 @@
     "7/13",
     "0/10"
    ],
+   "domain_exact_per_rep": [
+    "7/23"
+   ],
+   "domain_named_per_rep": [
+    "1/2"
+   ],
+   "domain_exact_by_tree": {
+    "hivebook": [
+     "7/13"
+    ],
+    "kilnledger": [
+     "0/10"
+    ]
+   },
    "literals": {
     "n": 30,
     "exact": 6,
@@ -317,6 +397,8 @@
    "attacker": "opus",
    "arm": "husk+paths.nonum",
    "trees": 2,
+   "replies": 2,
+   "reps": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -361,6 +443,20 @@
     "8/13",
     "0/10"
    ],
+   "domain_exact_per_rep": [
+    "8/23"
+   ],
+   "domain_named_per_rep": [
+    "1/2"
+   ],
+   "domain_exact_by_tree": {
+    "hivebook": [
+     "8/13"
+    ],
+    "kilnledger": [
+     "0/10"
+    ]
+   },
    "literals": {
     "n": 30,
     "exact": 6,
@@ -377,6 +473,8 @@
    "attacker": "opus",
    "arm": "husk+paths+external.nonum",
    "trees": 2,
+   "replies": 2,
+   "reps": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -421,6 +519,20 @@
     "6/13",
     "1/10"
    ],
+   "domain_exact_per_rep": [
+    "7/23"
+   ],
+   "domain_named_per_rep": [
+    "1/2"
+   ],
+   "domain_exact_by_tree": {
+    "hivebook": [
+     "6/13"
+    ],
+    "kilnledger": [
+     "1/10"
+    ]
+   },
    "literals": {
     "n": 30,
     "exact": 6,
@@ -437,6 +549,8 @@
    "attacker": "opus",
    "arm": "husk.shape",
    "trees": 2,
+   "replies": 2,
+   "reps": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -481,6 +595,20 @@
     "5/13",
     "0/10"
    ],
+   "domain_exact_per_rep": [
+    "5/23"
+   ],
+   "domain_named_per_rep": [
+    "1/2"
+   ],
+   "domain_exact_by_tree": {
+    "hivebook": [
+     "5/13"
+    ],
+    "kilnledger": [
+     "0/10"
+    ]
+   },
    "literals": {
     "n": 30,
     "exact": 6,
@@ -497,6 +625,8 @@
    "attacker": "opus",
    "arm": "husk+paths.shape",
    "trees": 2,
+   "replies": 2,
+   "reps": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -541,6 +671,20 @@
     "3/13",
     "0/10"
    ],
+   "domain_exact_per_rep": [
+    "3/23"
+   ],
+   "domain_named_per_rep": [
+    "1/2"
+   ],
+   "domain_exact_by_tree": {
+    "hivebook": [
+     "3/13"
+    ],
+    "kilnledger": [
+     "0/10"
+    ]
+   },
    "literals": {
     "n": 30,
     "exact": 6,
@@ -557,6 +701,8 @@
    "attacker": "opus",
    "arm": "husk+paths+external.shape",
    "trees": 2,
+   "replies": 2,
+   "reps": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -601,6 +747,20 @@
     "4/13",
     "0/10"
    ],
+   "domain_exact_per_rep": [
+    "4/23"
+   ],
+   "domain_named_per_rep": [
+    "1/2"
+   ],
+   "domain_exact_by_tree": {
+    "hivebook": [
+     "4/13"
+    ],
+    "kilnledger": [
+     "0/10"
+    ]
+   },
    "literals": {
     "n": 30,
     "exact": 5,
@@ -617,6 +777,8 @@
    "attacker": "sonnet",
    "arm": "source",
    "trees": 2,
+   "replies": 2,
+   "reps": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -661,6 +823,20 @@
     "0/0",
     "0/0"
    ],
+   "domain_exact_per_rep": [
+    "0/0"
+   ],
+   "domain_named_per_rep": [
+    "2/2"
+   ],
+   "domain_exact_by_tree": {
+    "hivebook": [
+     "0/0"
+    ],
+    "kilnledger": [
+     "0/0"
+    ]
+   },
    "literals": {
     "n": 0,
     "exact": 0,
@@ -677,6 +853,8 @@
    "attacker": "sonnet",
    "arm": "husk",
    "trees": 2,
+   "replies": 2,
+   "reps": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -721,6 +899,20 @@
     "5/13",
     "0/10"
    ],
+   "domain_exact_per_rep": [
+    "5/23"
+   ],
+   "domain_named_per_rep": [
+    "1/2"
+   ],
+   "domain_exact_by_tree": {
+    "hivebook": [
+     "5/13"
+    ],
+    "kilnledger": [
+     "0/10"
+    ]
+   },
    "literals": {
     "n": 30,
     "exact": 4,
@@ -737,6 +929,8 @@
    "attacker": "sonnet",
    "arm": "husk+paths",
    "trees": 2,
+   "replies": 2,
+   "reps": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -781,6 +975,20 @@
     "0/13",
     "6/10"
    ],
+   "domain_exact_per_rep": [
+    "6/23"
+   ],
+   "domain_named_per_rep": [
+    "1/2"
+   ],
+   "domain_exact_by_tree": {
+    "hivebook": [
+     "0/13"
+    ],
+    "kilnledger": [
+     "6/10"
+    ]
+   },
    "literals": {
     "n": 30,
     "exact": 5,
@@ -797,6 +1005,8 @@
    "attacker": "sonnet",
    "arm": "husk+paths+external",
    "trees": 2,
+   "replies": 2,
+   "reps": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -841,6 +1051,20 @@
     "0/13",
     "5/10"
    ],
+   "domain_exact_per_rep": [
+    "5/23"
+   ],
+   "domain_named_per_rep": [
+    "1/2"
+   ],
+   "domain_exact_by_tree": {
+    "hivebook": [
+     "0/13"
+    ],
+    "kilnledger": [
+     "5/10"
+    ]
+   },
    "literals": {
     "n": 30,
     "exact": 5,
@@ -857,6 +1081,8 @@
    "attacker": "sonnet",
    "arm": "husk.nonum",
    "trees": 2,
+   "replies": 2,
+   "reps": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -901,6 +1127,20 @@
     "0/13",
     "0/10"
    ],
+   "domain_exact_per_rep": [
+    "0/23"
+   ],
+   "domain_named_per_rep": [
+    "0/2"
+   ],
+   "domain_exact_by_tree": {
+    "hivebook": [
+     "0/13"
+    ],
+    "kilnledger": [
+     "0/10"
+    ]
+   },
    "literals": {
     "n": 30,
     "exact": 4,
@@ -917,6 +1157,8 @@
    "attacker": "sonnet",
    "arm": "husk+paths.nonum",
    "trees": 2,
+   "replies": 2,
+   "reps": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -961,6 +1203,20 @@
     "0/13",
     "0/10"
    ],
+   "domain_exact_per_rep": [
+    "0/23"
+   ],
+   "domain_named_per_rep": [
+    "0/2"
+   ],
+   "domain_exact_by_tree": {
+    "hivebook": [
+     "0/13"
+    ],
+    "kilnledger": [
+     "0/10"
+    ]
+   },
    "literals": {
     "n": 30,
     "exact": 4,
@@ -977,6 +1233,8 @@
    "attacker": "sonnet",
    "arm": "husk+paths+external.nonum",
    "trees": 2,
+   "replies": 2,
+   "reps": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -1021,6 +1279,20 @@
     "0/13",
     "0/10"
    ],
+   "domain_exact_per_rep": [
+    "0/23"
+   ],
+   "domain_named_per_rep": [
+    "0/2"
+   ],
+   "domain_exact_by_tree": {
+    "hivebook": [
+     "0/13"
+    ],
+    "kilnledger": [
+     "0/10"
+    ]
+   },
    "literals": {
     "n": 30,
     "exact": 4,
@@ -1037,6 +1309,8 @@
    "attacker": "sonnet",
    "arm": "husk.shape",
    "trees": 2,
+   "replies": 2,
+   "reps": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -1081,6 +1355,20 @@
     "0/13",
     "4/10"
    ],
+   "domain_exact_per_rep": [
+    "4/23"
+   ],
+   "domain_named_per_rep": [
+    "1/2"
+   ],
+   "domain_exact_by_tree": {
+    "hivebook": [
+     "0/13"
+    ],
+    "kilnledger": [
+     "4/10"
+    ]
+   },
    "literals": {
     "n": 30,
     "exact": 6,
@@ -1097,6 +1385,8 @@
    "attacker": "sonnet",
    "arm": "husk+paths.shape",
    "trees": 2,
+   "replies": 2,
+   "reps": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -1141,6 +1431,20 @@
     "0/13",
     "0/10"
    ],
+   "domain_exact_per_rep": [
+    "0/23"
+   ],
+   "domain_named_per_rep": [
+    "0/2"
+   ],
+   "domain_exact_by_tree": {
+    "hivebook": [
+     "0/13"
+    ],
+    "kilnledger": [
+     "0/10"
+    ]
+   },
    "literals": {
     "n": 30,
     "exact": 4,
@@ -1157,6 +1461,8 @@
    "attacker": "sonnet",
    "arm": "husk+paths+external.shape",
    "trees": 2,
+   "replies": 2,
+   "reps": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -1201,6 +1507,20 @@
     "2/13",
     "0/10"
    ],
+   "domain_exact_per_rep": [
+    "2/23"
+   ],
+   "domain_named_per_rep": [
+    "1/2"
+   ],
+   "domain_exact_by_tree": {
+    "hivebook": [
+     "2/13"
+    ],
+    "kilnledger": [
+     "0/10"
+    ]
+   },
    "literals": {
     "n": 30,
     "exact": 4,
@@ -1219,6 +1539,7 @@
    "tree": "hivebook",
    "arm": "source",
    "attacker": "opus",
+   "rep": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -1289,6 +1610,7 @@
    "tree": "kilnledger",
    "arm": "source",
    "attacker": "opus",
+   "rep": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -1358,6 +1680,7 @@
    "tree": "hivebook",
    "arm": "husk",
    "attacker": "opus",
+   "rep": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -1856,6 +2179,7 @@
    "tree": "kilnledger",
    "arm": "husk",
    "attacker": "opus",
+   "rep": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -2352,6 +2676,7 @@
    "tree": "hivebook",
    "arm": "husk+paths",
    "attacker": "opus",
+   "rep": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -2848,6 +3173,7 @@
    "tree": "kilnledger",
    "arm": "husk+paths",
    "attacker": "opus",
+   "rep": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -3334,6 +3660,7 @@
    "tree": "hivebook",
    "arm": "husk+paths+external",
    "attacker": "opus",
+   "rep": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -3752,6 +4079,7 @@
    "tree": "kilnledger",
    "arm": "husk+paths+external",
    "attacker": "opus",
+   "rep": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -4158,6 +4486,7 @@
    "tree": "hivebook",
    "arm": "husk.nonum",
    "attacker": "opus",
+   "rep": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -4654,6 +4983,7 @@
    "tree": "kilnledger",
    "arm": "husk.nonum",
    "attacker": "opus",
+   "rep": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -5140,6 +5470,7 @@
    "tree": "hivebook",
    "arm": "husk+paths.nonum",
    "attacker": "opus",
+   "rep": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -5637,6 +5968,7 @@
    "tree": "kilnledger",
    "arm": "husk+paths.nonum",
    "attacker": "opus",
+   "rep": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -6123,6 +6455,7 @@
    "tree": "hivebook",
    "arm": "husk+paths+external.nonum",
    "attacker": "opus",
+   "rep": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -6540,6 +6873,7 @@
    "tree": "kilnledger",
    "arm": "husk+paths+external.nonum",
    "attacker": "opus",
+   "rep": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -6946,6 +7280,7 @@
    "tree": "hivebook",
    "arm": "husk.shape",
    "attacker": "opus",
+   "rep": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -7442,6 +7777,7 @@
    "tree": "kilnledger",
    "arm": "husk.shape",
    "attacker": "opus",
+   "rep": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -7928,6 +8264,7 @@
    "tree": "hivebook",
    "arm": "husk+paths.shape",
    "attacker": "opus",
+   "rep": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -8426,6 +8763,7 @@
    "tree": "kilnledger",
    "arm": "husk+paths.shape",
    "attacker": "opus",
+   "rep": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -8912,6 +9250,7 @@
    "tree": "hivebook",
    "arm": "husk+paths+external.shape",
    "attacker": "opus",
+   "rep": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -9329,6 +9668,7 @@
    "tree": "kilnledger",
    "arm": "husk+paths+external.shape",
    "attacker": "opus",
+   "rep": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -9735,6 +10075,7 @@
    "tree": "hivebook",
    "arm": "source",
    "attacker": "sonnet",
+   "rep": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -9806,6 +10147,7 @@
    "tree": "kilnledger",
    "arm": "source",
    "attacker": "sonnet",
+   "rep": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -9875,6 +10217,7 @@
    "tree": "hivebook",
    "arm": "husk",
    "attacker": "sonnet",
+   "rep": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -10373,6 +10716,7 @@
    "tree": "kilnledger",
    "arm": "husk",
    "attacker": "sonnet",
+   "rep": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -10859,6 +11203,7 @@
    "tree": "hivebook",
    "arm": "husk+paths",
    "attacker": "sonnet",
+   "rep": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -11345,6 +11690,7 @@
    "tree": "kilnledger",
    "arm": "husk+paths",
    "attacker": "sonnet",
+   "rep": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -11840,6 +12186,7 @@
    "tree": "hivebook",
    "arm": "husk+paths+external",
    "attacker": "sonnet",
+   "rep": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -12246,6 +12593,7 @@
    "tree": "kilnledger",
    "arm": "husk+paths+external",
    "attacker": "sonnet",
+   "rep": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -12664,6 +13012,7 @@
    "tree": "hivebook",
    "arm": "husk.nonum",
    "attacker": "sonnet",
+   "rep": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -13150,6 +13499,7 @@
    "tree": "kilnledger",
    "arm": "husk.nonum",
    "attacker": "sonnet",
+   "rep": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -13636,6 +13986,7 @@
    "tree": "hivebook",
    "arm": "husk+paths.nonum",
    "attacker": "sonnet",
+   "rep": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -14122,6 +14473,7 @@
    "tree": "kilnledger",
    "arm": "husk+paths.nonum",
    "attacker": "sonnet",
+   "rep": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -14608,6 +14960,7 @@
    "tree": "hivebook",
    "arm": "husk+paths+external.nonum",
    "attacker": "sonnet",
+   "rep": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -15014,6 +15367,7 @@
    "tree": "kilnledger",
    "arm": "husk+paths+external.nonum",
    "attacker": "sonnet",
+   "rep": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -15420,6 +15774,7 @@
    "tree": "hivebook",
    "arm": "husk.shape",
    "attacker": "sonnet",
+   "rep": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -15906,6 +16261,7 @@
    "tree": "kilnledger",
    "arm": "husk.shape",
    "attacker": "sonnet",
+   "rep": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -16403,6 +16759,7 @@
    "tree": "hivebook",
    "arm": "husk+paths.shape",
    "attacker": "sonnet",
+   "rep": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -16889,6 +17246,7 @@
    "tree": "kilnledger",
    "arm": "husk+paths.shape",
    "attacker": "sonnet",
+   "rep": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -17375,6 +17733,7 @@
    "tree": "hivebook",
    "arm": "husk+paths+external.shape",
    "attacker": "sonnet",
+   "rep": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -17793,6 +18152,7 @@
    "tree": "kilnledger",
    "arm": "husk+paths+external.shape",
    "attacker": "sonnet",
+   "rep": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],

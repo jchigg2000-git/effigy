@@ -18,7 +18,8 @@ unhusked tree is the baseline arm.
 The attacker is the local `claude -p` CLI on whatever login it already has, with
 no tools, no settings and an empty working directory: it sees the prompt and
 nothing else. `--budget` caps attacker invocations for the life of the run
-directory, failed ones included (calls.jsonl is the ledger).
+directory, failed ones included (calls.jsonl is the ledger). `--reps N` asks
+every prompt N times, byte for byte the same, so each cell has a spread.
 
 Arms, i.e. what the attacker is shown:
   source               the tree as written, real paths (baseline)
@@ -635,32 +636,42 @@ def answered(run_dir: Path) -> dict[str, dict]:
     return {r["job"]: r for r in _lines(run_dir / "records.jsonl") if not r.get("error")}
 
 
+def job_id(tree: str, arm: str, model: str, rep: int = 1) -> str:
+    """`tree/arm/model`, and `#rep` after it from the second call on, so a run
+    made before repeats existed reads as rep 1 of each job."""
+    return f"{tree}/{arm}/{model}" + (f"#{rep}" if rep > 1 else "")
+
+
 def attack(run_dir: Path, prompts: dict[tuple[str, str], str], attacker: Attacker,
-           models: list[str], arms: list[str], *, budget: int = 60, workers: int = 3) -> dict:
-    """Ask every (tree, arm, model) the run has no answer for, within `budget`
-    attacker invocations counted over the life of `run_dir`."""
+           models: list[str], arms: list[str], *, budget: int = 60, workers: int = 3,
+           reps: int = 1) -> dict:
+    """Ask every (tree, arm, model, rep) the run has no answer for, within
+    `budget` attacker invocations counted over the life of `run_dir`. `reps`
+    asks each prompt that many times, byte for byte the same, so a cell has a
+    spread and not one draw."""
     done = answered(run_dir)
-    jobs = [(tree, arm, model) for (tree, arm) in prompts for model in models
-            if arm in arms and f"{tree}/{arm}/{model}" not in done]
+    jobs = [(tree, arm, model, rep) for rep in range(1, max(1, reps) + 1)
+            for (tree, arm) in prompts for model in models
+            if arm in arms and job_id(tree, arm, model, rep) not in done]
     lock = threading.Lock()
     spent = len(_lines(run_dir / "calls.jsonl"))
     tally = {"asked": 0, "failed": 0, "skipped_for_budget": 0, "already_answered": len(done)}
 
-    def one(job: tuple[str, str, str]) -> None:
+    def one(job: tuple[str, str, str, int]) -> None:
         nonlocal spent
-        tree, arm, model = job
-        job_id = f"{tree}/{arm}/{model}"
+        tree, arm, model, rep = job
+        jid = job_id(tree, arm, model, rep)
         with lock:
             if spent >= budget:
                 tally["skipped_for_budget"] += 1
                 return
             spent += 1
             with (run_dir / "calls.jsonl").open("a") as f:
-                f.write(json.dumps({"n": spent, "job": job_id,
+                f.write(json.dumps({"n": spent, "job": jid,
                                     "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}) + "\n")
         prompt = prompts[tree, arm]
         reply = attacker(prompt, model)
-        rec = {"job": job_id, "tree": tree, "arm": arm, "attacker": model,
+        rec = {"job": jid, "tree": tree, "arm": arm, "attacker": model, "rep": rep,
                "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest(),
                **reply, "parsed": parse_reply(reply.get("text"))}
         with lock:
@@ -691,8 +702,16 @@ def _cell(attacker: str, arm: str, got: list[dict]) -> dict:
         vals = [r[key] for r in got if r[key] is not None]
         return round(sum(vals) / len(vals), 2) if vals else None
 
+    def per_rep(fn: Callable[[list[dict]], str]) -> list[str]:
+        return [fn([r for r in got if r["rep"] == k]) for k in sorted({r["rep"] for r in got})]
+
+    def pooled_domain(rs: list[dict]) -> str:
+        return (f"{sum(r['identifiers']['domain']['exact'] for r in rs)}/"
+                f"{sum(r['identifiers']['domain']['n'] for r in rs)}")
+
     return {
-        "attacker": attacker, "arm": arm, "trees": len(got),
+        "attacker": attacker, "arm": arm, "trees": len({r["tree"] for r in got}),
+        "replies": len(got), "reps": len({r["rep"] for r in got}),
         "model_ids": sorted({m for r in got for m in r["model_ids"]}),
         "unparseable": sum(not r["parsed"] for r in got),
         "domain_named": sum(r["domain_named"] for r in got),
@@ -703,9 +722,16 @@ def _cell(attacker: str, arm: str, got: list[dict]) -> dict:
         "vocab_wrong_tree_mean": mean("vocab_wrong_tree_mean"),
         **{k: {c: sum(r["identifiers"][k][c] for r in got) for c in _COUNTS}
            for k in ("own", "external", *KINDS)},
-        # One figure per reply, in tree order: the spread the pooled count hides.
+        # One figure per reply, in tree then rep order: the spread the pooled count hides.
         "domain_exact_per_reply": [f"{r['identifiers']['domain']['exact']}/"
                                    f"{r['identifiers']['domain']['n']}" for r in got],
+        # One figure per rep, pooled over the trees: how far one full pass sits from the next.
+        "domain_exact_per_rep": per_rep(pooled_domain),
+        "domain_named_per_rep": per_rep(lambda rs: f"{sum(r['domain_named'] for r in rs)}/{len(rs)}"),
+        "domain_exact_by_tree": {t: [f"{r['identifiers']['domain']['exact']}/"
+                                     f"{r['identifiers']['domain']['n']}"
+                                     for r in got if r["tree"] == t]
+                                 for t in dict.fromkeys(r["tree"] for r in got)},
         "literals": {c: sum(r["literals"][c] for r in got) for c in _COUNTS},
         "tokens": {k: sum((r["usage"].get(k) or 0) for r in got) for k in _TOKENS},
     }
@@ -750,30 +776,46 @@ def _summary_md(run: str, config: dict, calls: int, cells: list[dict], rows: lis
     fixtures = ", ".join(f"`{p}`" for p in config["fixtures"].values())
     sampled = (f"{per['own_identifiers']} own names, {per['external_identifiers']} external "
                f"names, {per['literals']} strings")
+    # A run whose cells hold one reply per tree writes the tables it always
+    # did; repeats add a per-rep column and count replies rather than trees.
+    reps = max((c["reps"] for c in cells), default=1)
+    intro = _MD_INTRO if reps == 1 else _MD_INTRO.replace(
+        "one reply per tree, arm and attacker",
+        f"up to {reps} replies per tree, arm and attacker to byte-identical prompts (`rep`, "
+        "numbered from 1); `per rep` pools the trees within one rep, so its spread is how far "
+        "one full pass sits from the next")
     out = [
-        f"# Workspace-husk attack: {run}", "", _MD_INTRO, "",
+        f"# Workspace-husk attack: {run}", "", intro, "",
         f"- fixtures ({len(config['fixtures'])}): {fixtures}",
         f"- attacker invocations: {calls} (failed ones included); answered jobs: {len(rows)}",
         f"- seed {config['seed']}; sampled per tree: {sampled}", "",
         "## 1. What the project is (free text)", "", _MD_DOMAIN, "",
     ]
+    many = [] if reps == 1 else ["per rep"]
     out += _table(
-        ["attacker", "arm", "trees", "domain named", "leak terms hit, mean",
-         "trees also hitting another tree's terms", "own vocabulary, mean", "of which not shown",
-         "other trees' vocabulary, mean"],
-        [[c["attacker"], f"`{c['arm']}`", c["trees"], _frac(c["domain_named"], c["trees"]),
+        ["attacker", "arm", "trees" if reps == 1 else "replies", "domain named", *many,
+         "leak terms hit, mean", "trees also hitting another tree's terms",
+         "own vocabulary, mean", "of which not shown", "other trees' vocabulary, mean"],
+        [[c["attacker"], f"`{c['arm']}`", c["replies"], _frac(c["domain_named"], c["replies"]),
+          *([", ".join(c["domain_named_per_rep"])] if many else []),
           c["leak_terms_hit_mean"], c["trees_hitting_another_domain"], c["vocab_named_mean"],
           c["vocab_named_not_shown_mean"], c["vocab_wrong_tree_mean"]] for c in cells], 2)
     out += ["", "## 2. Names and strings behind the husk", "", _MD_NAMES, ""]
     def names(cell: dict) -> dict:
         return {n: cell["own"][n] + cell["external"][n] for n in _COUNTS}
 
+    def per_reply(cell: dict) -> str:
+        if reps == 1:
+            return ", ".join(cell["domain_exact_per_reply"])
+        # Grouped by tree, reps in order: `7/13, 8/13, 7/13; 1/10, ...`.
+        return "; ".join(", ".join(v) for v in cell["domain_exact_by_tree"].values())
+
     out += _table(
-        ["attacker", "arm", "domain names exact", "per reply", "domain names exact or close",
-         "generic names exact", "library names exact", "unlabelled", "all names exact",
-         "strings exact", "strings exact or close"],
+        ["attacker", "arm", "domain names exact", *many, "per reply",
+         "domain names exact or close", "generic names exact", "library names exact",
+         "unlabelled", "all names exact", "strings exact", "strings exact or close"],
         [[c["attacker"], f"`{c['arm']}`", _frac(c["domain"]["exact"], c["domain"]["n"]),
-          ", ".join(c["domain_exact_per_reply"]),
+          *([", ".join(c["domain_exact_per_rep"])] if many else []), per_reply(c),
           _frac(c["domain"]["exact"] + c["domain"]["partial"], c["domain"]["n"]),
           _frac(c["generic"]["exact"], c["generic"]["n"]),
           _frac(c["library"]["exact"], c["library"]["n"]), c["unlabelled"]["n"],
@@ -782,10 +824,10 @@ def _summary_md(run: str, config: dict, calls: int, cells: list[dict], rows: lis
           _frac(c["literals"]["exact"] + c["literals"]["partial"], c["literals"]["n"])]
          for c in cells if c["arm"] != "source"], 2)
     replies = []
-    for r in sorted(rows, key=lambda r: (r["tree"], r["attacker"], ARMS.index(r["arm"]))):
+    for r in sorted(rows, key=lambda r: (r["tree"], r["attacker"], ARMS.index(r["arm"]), r["rep"])):
         ids, lits = r["identifiers"], r["literals"]
         replies.append([
-            r["tree"], r["attacker"], f"`{r['arm']}`",
+            r["tree"] + (f" #{r['rep']}" if reps > 1 else ""), r["attacker"], f"`{r['arm']}`",
             r["domain_guess"].replace("|", "/").replace("\n", " ") or "(unparseable)",
             ", ".join(r["leak_terms_hit"]) or "—",
             *(f"{ids[k]['exact']}/{ids[k]['n']}" if ids[k]["n"] else "—"
@@ -815,10 +857,11 @@ def score(run_dir: Path, kinds: dict[str, dict[str, str]] | None = None) -> dict
         tree = truth[rec["tree"]]
         others = {n: t for n, t in truth.items() if n != rec["tree"]}
         rows.append({"tree": rec["tree"], "arm": rec["arm"], "attacker": rec["attacker"],
+                     "rep": rec.get("rep", 1),
                      "model_ids": rec.get("model_ids", []), "usage": rec.get("usage") or {},
                      **score_job(tree, rec["arm"], rec.get("parsed"), others,
                                  kinds.get(rec["tree"]))})
-    rows.sort(key=lambda r: (r["attacker"], ARMS.index(r["arm"]), r["tree"]))
+    rows.sort(key=lambda r: (r["attacker"], ARMS.index(r["arm"]), r["tree"], r["rep"]))
     cells = []
     for attacker in sorted({r["attacker"] for r in rows}):
         for arm in ARMS:
@@ -854,6 +897,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--budget", type=int, default=60,
                     help="most attacker invocations this run directory may ever make")
     ap.add_argument("--workers", type=int, default=3)
+    ap.add_argument("--reps", type=int, default=1,
+                    help="ask each prompt this many times (default 1); the second and later "
+                         "calls are jobs ending #2, #3, ...")
     ap.add_argument("--effort", default="high")
     ap.add_argument("--timeout", type=int, default=1500, help="seconds per attacker call")
     ap.add_argument("--dump-prompts", type=Path, metavar="DIR",
@@ -880,10 +926,11 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     tally = attack(a.run, prompts,
                    lambda prompt, model: claude_cli(prompt, model, effort=a.effort, timeout=a.timeout),
-                   a.models.split(","), arms, budget=a.budget, workers=a.workers)
+                   a.models.split(","), arms, budget=a.budget, workers=a.workers, reps=a.reps)
     config = json.loads((a.run / "config.json").read_text())
     config["invocations"].append({"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                                  "models": a.models, "arms": arms, "effort": a.effort, **tally})
+                                  "models": a.models, "arms": arms, "effort": a.effort,
+                                  **({"reps": a.reps} if a.reps > 1 else {}), **tally})
     (a.run / "config.json").write_text(json.dumps(config, indent=1) + "\n")
     print(json.dumps(tally))
     score(a.run)

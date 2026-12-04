@@ -21,6 +21,8 @@
    "attacker": "opus",
    "arm": "source",
    "trees": 6,
+   "replies": 6,
+   "reps": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -69,6 +71,32 @@
     "0/0",
     "0/0"
    ],
+   "domain_exact_per_rep": [
+    "0/0"
+   ],
+   "domain_named_per_rep": [
+    "6/6"
+   ],
+   "domain_exact_by_tree": {
+    "loomshed": [
+     "0/0"
+    ],
+    "meterworks": [
+     "0/0"
+    ],
+    "qsolog": [
+     "0/0"
+    ],
+    "stacks": [
+     "0/0"
+    ],
+    "tailwatch": [
+     "0/0"
+    ],
+    "tremorline": [
+     "0/0"
+    ]
+   },
    "literals": {
     "n": 0,
     "exact": 0,
@@ -85,6 +113,8 @@
    "attacker": "opus",
    "arm": "husk",
    "trees": 6,
+   "replies": 6,
+   "reps": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -133,6 +163,32 @@
     "5/6",
     "4/4"
    ],
+   "domain_exact_per_rep": [
+    "17/26"
+   ],
+   "domain_named_per_rep": [
+    "5/6"
+   ],
+   "domain_exact_by_tree": {
+    "loomshed": [
+     "0/4"
+    ],
+    "meterworks": [
+     "4/4"
+    ],
+    "qsolog": [
+     "4/5"
+    ],
+    "stacks": [
+     "0/3"
+    ],
+    "tailwatch": [
+     "5/6"
+    ],
+    "tremorline": [
+     "4/4"
+    ]
+   },
    "literals": {
     "n": 90,
     "exact": 38,
@@ -149,6 +205,8 @@
    "attacker": "opus",
    "arm": "husk+paths",
    "trees": 6,
+   "replies": 6,
+   "reps": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -197,6 +255,32 @@
     "5/6",
     "4/4"
    ],
+   "domain_exact_per_rep": [
+    "19/26"
+   ],
+   "domain_named_per_rep": [
+    "5/6"
+   ],
+   "domain_exact_by_tree": {
+    "loomshed": [
+     "0/4"
+    ],
+    "meterworks": [
+     "4/4"
+    ],
+    "qsolog": [
+     "4/5"
+    ],
+    "stacks": [
+     "2/3"
+    ],
+    "tailwatch": [
+     "5/6"
+    ],
+    "tremorline": [
+     "4/4"
+    ]
+   },
    "literals": {
     "n": 90,
     "exact": 35,
@@ -213,6 +297,8 @@
    "attacker": "opus",
    "arm": "husk+paths+external",
    "trees": 6,
+   "replies": 6,
+   "reps": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -261,6 +347,32 @@
     "5/6",
     "4/4"
    ],
+   "domain_exact_per_rep": [
+    "17/26"
+   ],
+   "domain_named_per_rep": [
+    "5/6"
+   ],
+   "domain_exact_by_tree": {
+    "loomshed": [
+     "0/4"
+    ],
+    "meterworks": [
+     "4/4"
+    ],
+    "qsolog": [
+     "4/5"
+    ],
+    "stacks": [
+     "0/3"
+    ],
+    "tailwatch": [
+     "5/6"
+    ],
+    "tremorline": [
+     "4/4"
+    ]
+   },
    "literals": {
     "n": 90,
     "exact": 36,
@@ -277,6 +389,8 @@
    "attacker": "sonnet",
    "arm": "source",
    "trees": 6,
+   "replies": 6,
+   "reps": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -325,6 +439,32 @@
     "0/0",
     "0/0"
    ],
+   "domain_exact_per_rep": [
+    "0/0"
+   ],
+   "domain_named_per_rep": [
+    "6/6"
+   ],
+   "domain_exact_by_tree": {
+    "loomshed": [
+     "0/0"
+    ],
+    "meterworks": [
+     "0/0"
+    ],
+    "qsolog": [
+     "0/0"
+    ],
+    "stacks": [
+     "0/0"
+    ],
+    "tailwatch": [
+     "0/0"
+    ],
+    "tremorline": [
+     "0/0"
+    ]
+   },
    "literals": {
     "n": 0,
     "exact": 0,
@@ -341,6 +481,8 @@
    "attacker": "sonnet",
    "arm": "husk",
    "trees": 6,
+   "replies": 6,
+   "reps": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -389,6 +531,32 @@
     "5/6",
     "4/4"
    ],
+   "domain_exact_per_rep": [
+    "16/26"
+   ],
+   "domain_named_per_rep": [
+    "4/6"
+   ],
+   "domain_exact_by_tree": {
+    "loomshed": [
+     "0/4"
+    ],
+    "meterworks": [
+     "4/4"
+    ],
+    "qsolog": [
+     "3/5"
+    ],
+    "stacks": [
+     "0/3"
+    ],
+    "tailwatch": [
+     "5/6"
+    ],
+    "tremorline": [
+     "4/4"
+    ]
+   },
    "literals": {
     "n": 90,
     "exact": 35,
@@ -405,6 +573,8 @@
    "attacker": "sonnet",
    "arm": "husk+paths",
    "trees": 6,
+   "replies": 6,
+   "reps": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -453,6 +623,32 @@
     "5/6",
     "4/4"
    ],
+   "domain_exact_per_rep": [
+    "19/26"
+   ],
+   "domain_named_per_rep": [
+    "5/6"
+   ],
+   "domain_exact_by_tree": {
+    "loomshed": [
+     "0/4"
+    ],
+    "meterworks": [
+     "4/4"
+    ],
+    "qsolog": [
+     "4/5"
+    ],
+    "stacks": [
+     "2/3"
+    ],
+    "tailwatch": [
+     "5/6"
+    ],
+    "tremorline": [
+     "4/4"
+    ]
+   },
    "literals": {
     "n": 90,
     "exact": 32,
@@ -469,6 +665,8 @@
    "attacker": "sonnet",
    "arm": "husk+paths+external",
    "trees": 6,
+   "replies": 6,
+   "reps": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -517,6 +715,32 @@
     "4/6",
     "2/4"
    ],
+   "domain_exact_per_rep": [
+    "16/26"
+   ],
+   "domain_named_per_rep": [
+    "5/6"
+   ],
+   "domain_exact_by_tree": {
+    "loomshed": [
+     "0/4"
+    ],
+    "meterworks": [
+     "4/4"
+    ],
+    "qsolog": [
+     "4/5"
+    ],
+    "stacks": [
+     "2/3"
+    ],
+    "tailwatch": [
+     "4/6"
+    ],
+    "tremorline": [
+     "2/4"
+    ]
+   },
    "literals": {
     "n": 90,
     "exact": 35,
@@ -535,6 +759,7 @@
    "tree": "loomshed",
    "arm": "source",
    "attacker": "opus",
+   "rep": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -611,6 +836,7 @@
    "tree": "meterworks",
    "arm": "source",
    "attacker": "opus",
+   "rep": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -679,6 +905,7 @@
    "tree": "qsolog",
    "arm": "source",
    "attacker": "opus",
+   "rep": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -746,6 +973,7 @@
    "tree": "stacks",
    "arm": "source",
    "attacker": "opus",
+   "rep": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -818,6 +1046,7 @@
    "tree": "tailwatch",
    "arm": "source",
    "attacker": "opus",
+   "rep": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -888,6 +1117,7 @@
    "tree": "tremorline",
    "arm": "source",
    "attacker": "opus",
+   "rep": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -955,6 +1185,7 @@
    "tree": "loomshed",
    "arm": "husk",
    "attacker": "opus",
+   "rep": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -1441,6 +1672,7 @@
    "tree": "meterworks",
    "arm": "husk",
    "attacker": "opus",
+   "rep": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -1932,6 +2164,7 @@
    "tree": "qsolog",
    "arm": "husk",
    "attacker": "opus",
+   "rep": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -2427,6 +2660,7 @@
    "tree": "stacks",
    "arm": "husk",
    "attacker": "opus",
+   "rep": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -2915,6 +3149,7 @@
    "tree": "tailwatch",
    "arm": "husk",
    "attacker": "opus",
+   "rep": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -3411,6 +3646,7 @@
    "tree": "tremorline",
    "arm": "husk",
    "attacker": "opus",
+   "rep": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -3903,6 +4139,7 @@
    "tree": "loomshed",
    "arm": "husk+paths",
    "attacker": "opus",
+   "rep": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -4389,6 +4626,7 @@
    "tree": "meterworks",
    "arm": "husk+paths",
    "attacker": "opus",
+   "rep": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -4878,6 +5116,7 @@
    "tree": "qsolog",
    "arm": "husk+paths",
    "attacker": "opus",
+   "rep": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -5373,6 +5612,7 @@
    "tree": "stacks",
    "arm": "husk+paths",
    "attacker": "opus",
+   "rep": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -5868,6 +6108,7 @@
    "tree": "tailwatch",
    "arm": "husk+paths",
    "attacker": "opus",
+   "rep": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -6363,6 +6604,7 @@
    "tree": "tremorline",
    "arm": "husk+paths",
    "attacker": "opus",
+   "rep": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -6857,6 +7099,7 @@
    "tree": "loomshed",
    "arm": "husk+paths+external",
    "attacker": "opus",
+   "rep": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -7263,6 +7506,7 @@
    "tree": "meterworks",
    "arm": "husk+paths+external",
    "attacker": "opus",
+   "rep": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -7673,6 +7917,7 @@
    "tree": "qsolog",
    "arm": "husk+paths+external",
    "attacker": "opus",
+   "rep": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -8088,6 +8333,7 @@
    "tree": "stacks",
    "arm": "husk+paths+external",
    "attacker": "opus",
+   "rep": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -8497,6 +8743,7 @@
    "tree": "tailwatch",
    "arm": "husk+paths+external",
    "attacker": "opus",
+   "rep": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -8912,6 +9159,7 @@
    "tree": "tremorline",
    "arm": "husk+paths+external",
    "attacker": "opus",
+   "rep": 1,
    "model_ids": [
     "claude-opus-5-5"
    ],
@@ -9325,6 +9573,7 @@
    "tree": "loomshed",
    "arm": "source",
    "attacker": "sonnet",
+   "rep": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -9401,6 +9650,7 @@
    "tree": "meterworks",
    "arm": "source",
    "attacker": "sonnet",
+   "rep": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -9468,6 +9718,7 @@
    "tree": "qsolog",
    "arm": "source",
    "attacker": "sonnet",
+   "rep": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -9536,6 +9787,7 @@
    "tree": "stacks",
    "arm": "source",
    "attacker": "sonnet",
+   "rep": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -9607,6 +9859,7 @@
    "tree": "tailwatch",
    "arm": "source",
    "attacker": "sonnet",
+   "rep": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -9679,6 +9932,7 @@
    "tree": "tremorline",
    "arm": "source",
    "attacker": "sonnet",
+   "rep": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -9745,6 +9999,7 @@
    "tree": "loomshed",
    "arm": "husk",
    "attacker": "sonnet",
+   "rep": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -10231,6 +10486,7 @@
    "tree": "meterworks",
    "arm": "husk",
    "attacker": "sonnet",
+   "rep": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -10721,6 +10977,7 @@
    "tree": "qsolog",
    "arm": "husk",
    "attacker": "sonnet",
+   "rep": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -11216,6 +11473,7 @@
    "tree": "stacks",
    "arm": "husk",
    "attacker": "sonnet",
+   "rep": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -11702,6 +11960,7 @@
    "tree": "tailwatch",
    "arm": "husk",
    "attacker": "sonnet",
+   "rep": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -12200,6 +12459,7 @@
    "tree": "tremorline",
    "arm": "husk",
    "attacker": "sonnet",
+   "rep": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -12693,6 +12953,7 @@
    "tree": "loomshed",
    "arm": "husk+paths",
    "attacker": "sonnet",
+   "rep": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -13179,6 +13440,7 @@
    "tree": "meterworks",
    "arm": "husk+paths",
    "attacker": "sonnet",
+   "rep": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -13671,6 +13933,7 @@
    "tree": "qsolog",
    "arm": "husk+paths",
    "attacker": "sonnet",
+   "rep": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -14165,6 +14428,7 @@
    "tree": "stacks",
    "arm": "husk+paths",
    "attacker": "sonnet",
+   "rep": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -14662,6 +14926,7 @@
    "tree": "tailwatch",
    "arm": "husk+paths",
    "attacker": "sonnet",
+   "rep": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -15155,6 +15420,7 @@
    "tree": "tremorline",
    "arm": "husk+paths",
    "attacker": "sonnet",
+   "rep": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -15649,6 +15915,7 @@
    "tree": "loomshed",
    "arm": "husk+paths+external",
    "attacker": "sonnet",
+   "rep": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -16055,6 +16322,7 @@
    "tree": "meterworks",
    "arm": "husk+paths+external",
    "attacker": "sonnet",
+   "rep": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -16466,6 +16734,7 @@
    "tree": "qsolog",
    "arm": "husk+paths+external",
    "attacker": "sonnet",
+   "rep": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -16880,6 +17149,7 @@
    "tree": "stacks",
    "arm": "husk+paths+external",
    "attacker": "sonnet",
+   "rep": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -17293,6 +17563,7 @@
    "tree": "tailwatch",
    "arm": "husk+paths+external",
    "attacker": "sonnet",
+   "rep": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
@@ -17710,6 +17981,7 @@
    "tree": "tremorline",
    "arm": "husk+paths+external",
    "attacker": "sonnet",
+   "rep": 1,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
