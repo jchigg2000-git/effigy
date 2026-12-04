@@ -368,10 +368,13 @@ def _cs_prefix_len(text: str, start: int) -> int:
 
 
 def _substitute(text: str, replace: Callable[[str], str],
-                lexer: _Lexer = _DEFAULT_LEXER) -> str:
+                lexer: _Lexer = _DEFAULT_LEXER,
+                on_raw: Callable[[str], str] | None = None) -> str:
     """Pass every token in `text` through replace(); keep the text between tokens.
 
     An f- or t-string reaches replace() with its prefix (f"...", rt'''...''').
+    A Rust raw string never reaches replace(): it is kept verbatim, or handed
+    whole (r#"..."#, prefix and hashes included) to `on_raw` when one is given.
     """
     out: list[str] = []
     dead: dict[str, int] = {}
@@ -392,7 +395,8 @@ def _substitute(text: str, replace: Callable[[str], str],
                 continue
             stop = close + len(closer)
             out.append(text[kept:start])
-            out.append(text[start:stop])       # verbatim, like any literal
+            # verbatim, like any literal, unless the caller rewrites raw strings
+            out.append(on_raw(text[start:stop]) if on_raw else text[start:stop])
             kept = pos = stop
             continue
         if opener is not None:
@@ -654,6 +658,23 @@ def _map_cs_holes(tok: str, prefix: int, fn: Callable[[str], str]) -> str:
     return "".join(out)
 
 
+def _map_embedded_code(tok: str, lexer: _Lexer, fn: Callable[[str], str]) -> str | None:
+    """`tok` with fn applied to the code embedded in it -- a backtick literal's
+    ${...}, a C# interpolated string's holes, a Kotlin string template, a Python
+    f-/t-string's replacement fields -- or None when the token is not a literal
+    that carries code under this lexer."""
+    first = tok[0]
+    if first == "`" and "${" in tok and lexer.backtick_interpolation:
+        return _map_interpolations(tok, fn, lexer.js_templates)
+    if lexer.cs_interpolation and first in "$@" and (p := _cs_prefix_len(tok, tok.find('"'))):
+        return _map_cs_holes(tok, p, fn)
+    if first == '"' and lexer.dq_templates and "$" in tok and len(tok) > 1:
+        return _map_interpolations(tok, fn, simple_names=True)
+    if first in "fFtTrR" and (head := _FIELD_HEAD_RE.match(tok)):
+        return _map_fields(tok, head.end(), fn)
+    return None
+
+
 _BASELINE_KEYWORDS = frozenset({
     "if", "else", "elif", "for", "while", "do", "switch", "case", "default",
     "break", "continue", "return", "yield", "throw", "raise", "try", "except",
@@ -789,6 +810,18 @@ def _make_cipher_fallback(key: bytes, alphabet: str, reserved: frozenset[str]) -
     return encrypt
 
 
+def _spare_option(options: dict) -> frozenset[str]:
+    """options.spare: extra identifiers the caller wants left in plain text (the
+    public API names of a third-party library, say). A list of strings; anything
+    else is an error, because a typo here silently enciphers or exposes names."""
+    words = options.get("spare")
+    if words is None:
+        return frozenset()
+    if isinstance(words, str) or not all(isinstance(w, str) for w in words):
+        raise ValueError("options.spare must be a list of identifier strings")
+    return frozenset(words)
+
+
 _log = logging.getLogger(__name__)
 
 
@@ -869,7 +902,9 @@ def _load_key() -> tuple[bytes, str]:
 def husk(input: str, crumb_level: int, options: dict) -> tuple[str, dict]:
     key, key_id = _load_key()
     lexer = _lexer_for(options)
-    reserved = _spared_words(crumb_level, lexer)
+    spare = _spare_option(options)
+    # A pseudonym must not land on a caller-spared word either.
+    reserved = _spared_words(crumb_level, lexer) | spare
     fallback = _make_cipher_fallback(key, _ALPHABET_MIXED, reserved)
     backend_name = "pyffx"
     try:
@@ -909,19 +944,13 @@ def husk(input: str, crumb_level: int, options: dict) -> tuple[str, dict]:
 
     def replace(tok: str) -> str:
         nonlocal skipped, replaced, collisions, non_ascii
+        if (mapped := _map_embedded_code(tok, lexer, substitute_code)) is not None:
+            return mapped
         first = tok[0]
-        if first == "`" and "${" in tok and lexer.backtick_interpolation:
-            return _map_interpolations(tok, substitute_code, lexer.js_templates)
-        if lexer.cs_interpolation and first in "$@" and (p := _cs_prefix_len(tok, tok.find('"'))):
-            return _map_cs_holes(tok, p, substitute_code)
-        if first == '"' and lexer.dq_templates and "$" in tok and len(tok) > 1:
-            return _map_interpolations(tok, substitute_code, simple_names=True)
-        if first in "fFtTrR" and (head := _FIELD_HEAD_RE.match(tok)):
-            return _map_fields(tok, head.end(), substitute_code)
         # Strings, comments and numbers: pass through verbatim
         if not (first.isalpha() or first == "_"):
             return tok
-        if _should_skip(tok, crumb_level, lexer):
+        if tok in spare or _should_skip(tok, crumb_level, lexer):
             skipped += 1
             spared.add(tok)
             return tok
@@ -980,6 +1009,8 @@ def husk(input: str, crumb_level: int, options: dict) -> tuple[str, dict]:
         "non_ascii_identifiers": non_ascii,
         "lexer": lexer.name,
     }
+    if spare:
+        meta["caller_spared_words"] = len(spare)
     if key_id == "ephemeral":
         meta["key_warning"] = (
             "random per-process key; pseudonyms are not stable across restarts"

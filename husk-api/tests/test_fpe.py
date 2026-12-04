@@ -463,3 +463,28 @@ def test_fpe_rust_block_comments_nest():
     t0 = time.perf_counter()
     _post({"input": big, "crumb_level": 1, "options": {"language": "rust"}})
     assert time.perf_counter() - t0 < 1
+
+
+def test_fpe_spare_keeps_the_callers_words_and_never_reuses_them():
+    # options.spare: names the caller declares public stay in plain text, with
+    # the same pseudonym for everything else as without it.
+    src = "resp = http.Get(patron_url)\nledger.post(resp.StatusCode)"
+    spare = ["http", "Get", "StatusCode"]
+    body = _post({"input": src, "crumb_level": 1, "options": {"spare": spare, "emit_map": True}})
+    out = body["output"]
+    assert "http.Get(" in out and ".StatusCode)" in out
+    assert "patron_url" not in out and "ledger" not in out
+    assert body["meta"]["caller_spared_words"] == 3
+    plain = _post({"input": src, "crumb_level": 1, "options": {"emit_map": True}})
+    assert {v: k for k, v in body["reidentify_map"].items()}["ledger"] == \
+        {v: k for k, v in plain["reidentify_map"].items()}["ledger"]
+    # A spared word is reserved: no identifier may be enciphered onto it, or
+    # the map could not tell the two apart. `ledger` enciphers to some
+    # pseudonym P; sparing P forces the cipher to walk on.
+    taken = {v: k for k, v in plain["reidentify_map"].items()}["ledger"]
+    moved = _post({"input": src, "crumb_level": 1, "options": {"spare": [taken], "emit_map": True}})
+    assert taken not in moved["reidentify_map"]
+    # Anything but a list of strings is refused, not guessed at.
+    for bad in ("http", [1, 2]):
+        r = client.post("/husk/fpe", json={"input": src, "options": {"spare": bad}})
+        assert r.status_code == 500 and "options.spare" in r.json()["detail"]
