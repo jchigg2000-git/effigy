@@ -116,7 +116,10 @@ file (`.py .pyi .go .js .jsx .mjs .cjs .ts .tsx .c .h .cc .cpp .cxx .hpp .hh
 telling an editor what pseudonyms and placeholders are and how to treat them.
 `OUT.effigy-state/` (or `--state`) is private: `manifest.json` holds the
 pseudonym, placeholder, import-path, module-path and path-word maps in plain text, and
-`pristine/` holds a copy of the husk as written. Dot-directories,
+`pristine/` holds a copy of the husk as written. **It sits beside `OUT`, so an
+agent given a shell inside `OUT` can read it with `../`: hand a model a copy
+or a mount of `OUT` alone, or place the state elsewhere with `--state`.**
+Dot-directories,
 `node_modules`, `vendor`, `dist`, `build`, `target`, virtualenvs and symlinks
 are skipped; files of any other type are left out and counted.
 
@@ -157,9 +160,14 @@ changed file it restores the edited husk to real names and replaces, in the
 source, exactly the lines that differ from `pristine/`; every other line is the
 source's own. A file the editor added is restored whole and its path is mapped
 back word by word. `--apply` then records the edited husk as the new pristine
-copy, so the same husk can be edited and landed again. Exit status is 1 when a
-file was refused (`husk`) or a conflict was found (`land`), 2 when the run
-itself was refused.
+copy, so the same husk can be edited and landed again. `land` reads, writes
+and deletes only inside the tree it lands on: a path with `..` in it, one that
+goes through a symbolic link or is one, one under `.git` or under a directory
+`husk` skips, or one whose real path leaves the tree is printed as `refused`
+with the reason, in the dry run as well, and the other files still land. This
+holds for paths taken from `manifest.json` too. Exit status is 1 when a file
+was refused (`husk`), or a conflict or a refused path was found (`land`), 2
+when the run itself was refused.
 
 Guarantees, their tests and the limits are in the root `README.md` and
 `LIMITATIONS.md` §4.1. The short version: it removes vocabulary and proves it
@@ -349,13 +357,13 @@ Other variables:
 
     pytest
 
-184 tests, offline: model clients are mocked, and `tests/conftest.py` strips
+188 tests, offline: model clients are mocked, and `tests/conftest.py` strips
 every `HUSK_CHECK_*` and `LLM_*` variable, plus `FPE_KEY`, `FPE_DEMO_KEY`,
 `FPE_ALLOW_EPHEMERAL_KEY` and `EFFIGY_ENV`, that a local `.env` would set, so
 the suite runs against the documented defaults.
 By file: `test_fail_closed_acceptance.py` 65, `test_llm_translation.py` 27,
 `test_fpe.py` 27, `test_dehusk.py` 18, `test_literal_tagging.py` 19,
-`test_service_hardening.py` 12, `test_workspace.py` 10, `test_contract.py` 6.
+`test_service_hardening.py` 12, `test_workspace.py` 14, `test_contract.py` 6.
 
 ## Adding a solution
 

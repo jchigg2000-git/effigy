@@ -206,7 +206,11 @@ plain text; `effigy husk` prints what it left, measured on the husk it wrote.
 Files that are not source code in a supported language are left out, so the
 husk parses but does not build. The state directory written beside the husk
 (`OUT.effigy-state/`) holds every hidden name and string in plain text: it
-never goes where the husk goes. Full list: `LIMITATIONS.md` §4.1; usage and
+never goes where the husk goes. **It sits beside `OUT`, so an agent with a
+shell inside `OUT` can reach it with `../`: give a model a copy or a mount of
+`OUT` alone, or put the state elsewhere with `--state`.** `effigy land` writes
+only inside the source tree: a path that leaves it, or goes through a symbolic
+link or into `node_modules` and the like, is refused and listed. Full list: `LIMITATIONS.md` §4.1; usage and
 options: `husk-api/README.md`.
 
 ## Where to read next

@@ -607,6 +607,16 @@ cipher. `./effigy land OUT` carries edits made to that husk back onto the source
   text around it hidden, so a rename made in the husk reaches it. A Go test file and an in-tree
   import that the editor adds land under real names, short pseudonyms included.
 - `land --into` refuses a target that contains, or sits inside, the husk or the state directory.
+- `land` reads, writes and deletes only inside the tree it lands on. Every path, whether it comes
+  from the husk or from the state directory, goes through one check (`workspace._target`): no
+  `..` or absolute path, no symbolic link anywhere on it (the target included, dangling or not),
+  a real path under the tree's real path, nothing inside `.git`, and nothing under a directory the
+  husk step skips (`node_modules`, `vendor`, `dist`, `build`, `target`, virtualenvs,
+  dot-directories). A path that fails is listed as refused, in the dry run too, and the rest of
+  the landing goes ahead. Four tests: a directory symlink, a dangling file symlink, a manifest
+  path edited to point outside, an add under `node_modules`. The check and the write are separate
+  system calls, so a link swapped in between them by another process is narrowed (the final open
+  does not follow one), not excluded.
 - On the corpus husk at crumb 1: every identifier left in plain text is on the spared lists of
   item 2 below;
   no comment or literal line of three or more words survives; no source path word survives in a
@@ -623,9 +633,10 @@ cipher. `./effigy land OUT` carries edits made to that husk back onto the source
 2. **These stay in plain text**, and `effigy husk` prints them as measured on the husk it wrote:
    - the keyword and builtin lists `fpe` spares, for every language present in the tree (in a
      mixed tree the lists are unioned, so a name is treated the same in every file), plus the 100
-     two-letter string-prefix shapes (`rb`, `tt`, ...) when used as names. At crumb 3 `fpe`
-     also spares most short names, in paths as in code: 13 path words are enciphered across the
-     corpus at crumb 3 against 70 at crumb 1;
+     two-letter string-prefix shapes (`rb`, `tt`, ...) when used as names. **At crumb 3 every name
+     under 12 characters stays in plain text, in paths as in code**, unless it has three or more
+     capitalised humps or three or more underscores (`fpe._should_skip`): 13 path words are
+     enciphered across the corpus at crumb 3 against 70 at crumb 1;
    - **every numeric literal outside a string.** §3's finding that numeric keys are the strongest
      re-identification handle applies in full: an account number written as an integer survives;
    - external import paths. A private package named in one is exposed: this is what `--protect`
@@ -633,6 +644,8 @@ cipher. `./effigy land OUT` carries edits made to that husk back onto the source
      term, case-insensitively: it is a backstop for names you know, not a detector;
    - comments a tool reads (`//go:build`, `# type: ignore`, `// eslint-disable...`), with their
      arguments. The corpus husk keeps `//go:embed schema.sql`, a source file name;
+   - shebang lines, and in C and C++ a whole `#pragma` line, the name of every preprocessor
+     directive and an `#include <...>` path;
    - one-character names, character literals, `'use client'`-style prologues, file extensions, the
      stems `index`, `__init__`, `__main__`, `conftest` and `mod`, and Go's `_test` suffix;
    - shape: directory depth, file count, file and line lengths. `fpe` is length-preserving, so the
@@ -673,6 +686,9 @@ cipher. `./effigy land OUT` carries edits made to that husk back onto the source
    literal and comment in plain text (mode 0600 in a 0700 directory), with a pristine copy of the
    husk. Sending it with the husk undoes the husk. The run refuses a state directory inside the
    husk; nothing stops a caller copying it there afterwards.
+   **By default it sits beside the husk, at `OUT.effigy-state/`. An agent given a shell inside
+   `OUT` can read it with `../`.** Hand a model a copy or a mount of `OUT` alone, or put the state
+   somewhere else with `--state`.
 9. **Two known tokenizer faults, not fixed.** Both were found by a code review on 2026-12-03 and
    reproduced by hand.
    - JS/TS import specifiers are found by a text scan that also reads comments. A specifier

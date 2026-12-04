@@ -103,7 +103,7 @@ a parked item as a blocker is misreading this file.
 > ### 🔶 2026-12-03 — blind-edit workspace shipped, UNVERIFIED; built unattended, not ratified
 > `./effigy husk SRC -o OUT` composes the deterministic transforms over a tree (comments, literals,
 > identifiers, paths, in-tree imports) and `./effigy land OUT` carries edits made to the husk back
-> to the source. `husk-api/app/workspace.py`, `app/cli.py`, 10 tests; limits in `LIMITATIONS.md`
+> to the source. `husk-api/app/workspace.py`, `app/cli.py`, 14 tests; limits in `LIMITATIONS.md`
 > §4.1; choices recorded in `DECISIONS.md` 2026-12-03. Nothing here blocks another item.
 >
 > - 🔬 **Its privacy is unmeasured.** No RSCH-1 arm is this transform. An attack on workspace husks
