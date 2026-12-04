@@ -110,8 +110,9 @@ a parked item as a blocker is misreading this file.
 >   never-published control trees, three calls per cell, the husk as shipped gave back 61 of 108
 >   sampled domain-specific names to Opus (56%; single passes 47% to 67%) and 53 of 108 to Sonnet
 >   (49%; 39% to 56%), and the domain was named in 33 of 36 replies. ~~On two trees, one call
->   per cell: Opus 30 of 69, Sonnet 16 of 69~~ (three arms pooled; repeated on the as-shipped arm
->   alone, those two trees gave 34 and 33 of 69, so that tier gap was mostly one call's draw).
+>   per cell: Opus 30 of 69, Sonnet 16 of 69~~ *[2026-12-04, six-tree run: those were three arms
+>   pooled; on the one arm repeated, the first run's 9 and 6 of 23 closed to 34 and 33 of 69, and
+>   the arms holding most of that gap were not repeated]*.
 >   Library and generic names came back far more often and were never the secret. Not fixed.
 > - 🔬 **Channel ablation.** Numbers zeroed, six trees, three calls per cell: 48 and 36 of 108
 >   domain-specific names (Opus, Sonnet), against 61 and 53 as shipped, most of the loss on the first

@@ -198,7 +198,7 @@ Three things are enforced, and each has a test in
 
 **What it does not do: hide the problem domain.** It removes the author's
 vocabulary from the bytes; a capable reader works out the subject ~~about half
-the time~~ *[in 33 of 36 replies on six unseen trees, three calls each]*, and then
+the time~~ *[2026-12-04, six-tree run: in 33 of 36 replies on six unseen trees, three calls each]*, and then
 puts back about half of the names that carry it. Structure
 is kept on purpose, and item 2 under *Status* below is the measurement that
 structure alone identifies the domain well above chance.
@@ -224,8 +224,7 @@ reply) and three calls per cell, the husk as shipped gave back **61 of 108
 sampled domain-specific names to Opus (56%; single passes 47% to 67%) and 53 of
 108 to Sonnet (49%; 39% to 56%)**, and the domain was named in 33 of 36 replies.
 The Opus/Sonnet gap above (43% and 23%) pooled three arms of one call each;
-on the one arm that was repeated (the husk as shipped) the same two trees gave Opus 9 and Sonnet 6 of 23 in the first run and 34 and 33 of 69 over three calls, so most of
-that gap was one call's draw. Zeroing every number cut 61 and 53 to 48 and 36 of 108,
+on the one arm repeated (`husk+paths`), the first run's gap on those two trees, Opus 9 and Sonnet 6 of 23, closed to 34 and 33 of 69 over three calls; the arms that held most of the pooled gap (`husk`, 14 against 5; `husk+paths+external`, 7 against 5) were not repeated. Zeroing every number cut 61 and 53 to 48 and 36 of 108,
 mostly on the first two trees; on the four new ones it made no consistent
 difference (Opus 27 to 24, Sonnet 20 to 23 of 39). All six trees were written
 by Claude agents, the new four by Sonnet.]* Numbers, external import paths, tool directives

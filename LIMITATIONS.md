@@ -638,8 +638,9 @@ cipher. `./effigy land OUT` carries edits made to that husk back onto the source
    lengths flattened, still named the domain in 5 of 12 replies. Later the same day, on six
    never-published trees with three calls per cell, the husk as shipped gave back 61 of 108
    sampled domain-specific names to Opus (56%; single passes 47% to 67%) and 53 of 108 to Sonnet
-   (49%; 39% to 56%), and the domain was named in 33 of 36 replies. Zeroing the numbers made no
-   consistent difference on the four new trees.]* No RSCH-1 arm is this
+   (49%; 39% to 56%), and the domain was named in 33 of 36 replies. Zeroing the numbers cut those
+   to 48 and 36 of 108 over all six trees, mostly on the first two, and made no consistent
+   difference on the four new trees.]* No RSCH-1 arm is this
    transform. Its nearest measured relatives both fail: `composed` (§2, ceiling) and RSCH-1B's
    structure-only form (§2.0.2), which had no identifier, literal or comment left and was still
    identified well above its permuted baseline. The workspace preserves that same structure on
@@ -783,7 +784,7 @@ recovered (61 to 48) and Sonnet about a third (53 to 36). The loss sits on the f
 `kilnledger` at both tiers (Opus 14 to 1 of 30, Sonnet 12 to 6), whose cone temperatures are its
 giveaway, and `hivebook` for Sonnet (21 to 7 of 39). On the four new trees there was no
 consistent effect at either tier: Opus 27 to 24 of 39, Sonnet 20 to 23. Plain numbers can give a
-tree away; on the four new trees, taken together, they were not needed. Naming the domain went
+tree away; on the four new trees, taken together, zeroing them made no consistent difference. Naming the domain went
 the same way: with the numbers zeroed, 25 of 36 replies named it against 33 of 36 as shipped,
 and the loss was mostly on the first two trees (10 to 5 of 12) rather than the new four (23 to 20
 of 24, one of those three being the reply in footnote ²).
@@ -792,11 +793,11 @@ Also from this run:
 
 - **Domain-specific names still come back only once the domain is named:** 3 of 108 in the 14
   husk replies (both arms) that missed it, 195 of 324 in the 58 that named it.
-- **One call per cell had understated Sonnet.** The first two trees' prompts in this run are
+- **A single call can sit far from the next.** The first two trees' prompts in this run are
   byte for byte those of the first control run, so that run's replies are a fourth draw of the
   same cells. Its Sonnet reply to `hivebook` as shipped, 0 of 13, sits below all three new draws
-  (6, 7, 8). The first run's tier gap (Opus 43%, Sonnet 23%) pooled three arms of one call each;
-  on the one arm that was repeated (`husk+paths`) the same two trees gave Opus 9 and Sonnet 6 of 23 in the first run and 34 and 33 of 69 over three calls, so most of that gap was one call's draw.
+  (6, 7, 8); its Opus reply to `kilnledger`, 1 of 10, matches the lowest of 6, 1, 7. The first
+  run's tier gap (Opus 43%, Sonnet 23%) pooled three arms of one call each; on the one arm repeated (`husk+paths`), the first run's gap on those two trees, Opus 9 and Sonnet 6 of 23, closed to 34 and 33 of 69 over three calls; the arms that held most of the pooled gap (`husk`, 14 against 5; `husk+paths+external`, 7 against 5) were not repeated.
 - **The new trees are thin in domain-specific names:** 2, 5, 4 and 2 of the 30 sampled from each,
   against 13 and 10 on the first two, because their labels were applied strictly (a word of
   general English such as `tank`, `lot` or `storm` is generic even where it is the subject's
@@ -826,8 +827,7 @@ trees, the husk as `effigy husk` ships it, three arms):
 | string literals recovered exactly, of 30 sampled, per arm | 9, 6, 7 | 4, 5, 5 |
 
 So across both tiers the domain was named in 7 of 12 replies, about half. Opus gave back 30 of
-its 69 chances at a domain-specific name (43%) and Sonnet 16 of 69 (23%). *[Most of the gap between
-the tiers was one call's draw: on the one arm that was repeated (`husk+paths`) the same two trees gave Opus 9 and Sonnet 6 of 23 in the first run and 34 and 33 of 69 over three calls (above).]* Library names came back
+its 69 chances at a domain-specific name (43%) and Sonnet 16 of 69 (23%). *[2026-12-04, six-tree run: on the one arm repeated (`husk+paths`), the first run's gap on those two trees, Opus 9 and Sonnet 6 of 23, closed to 34 and 33 of 69 over three calls; the arms that held most of the pooled gap (`husk`, 14 against 5; `husk+paths+external`, 7 against 5) were not repeated (above).]* Library names came back
 almost always and generic names mostly. **n is small**: 2 trees, 23 domain-specific names, one
 call per tree, arm and tier. The three arms ask for the same 23 names, so 69 is 23 names three
 times and not 69 names, and the per-reply rows show how far one call can sit from the next on
@@ -940,7 +940,7 @@ ones, 65% to 68% against 23% to 43%, and this run cannot say why. Recall would d
 the trees: the corpus domain was named more often, and its domain-specific names lean on
 standard terms of their trade (`GridSquare`, `servicePoint`) where the control's are more often
 the author's own compounds (`lateSummerMiteLine`, `queenCodeNone`). The corpus figures should not
-be quoted as what a husk leaks. *[Six-tree run, husk as shipped only, three calls per cell: 56%
+be quoted as what a husk leaks. *[2026-12-04, six-tree run: husk as shipped only, three calls per cell: 56%
 (Opus) and 49% (Sonnet) on the controls, against 19 of 26 (73%) at each tier on the corpus in
 the same arm. The gap is narrower than the pooled one-call figures above, and still there.]*
 
@@ -972,8 +972,8 @@ What the table supports, and at this n nothing finer:
    domain-specific names; replies that named it recovered 104 of 129 on the corpus, 45 of 82 on
    the control as shipped, 21 of 39 with numbers zeroed and 18 of 62 from structure alone.
    Generic names fall less: 88 of 120 as shipped, 59 of 120 from structure alone.
-3. **Plain numbers gave one tree away ~~and were not needed for the other~~.** *[Six-tree run,
-   three calls per cell: they were needed by Sonnet for `hivebook` too (21 against 7 of 39
+3. **Plain numbers gave one tree away ~~and were not needed for the other~~.** *[2026-12-04, six-tree run,
+   three calls per cell: zeroing them also cut Sonnet on `hivebook` (21 against 7 of 39
    domain-specific names, domain named in 3 of 3 against 1 of 3), and made no consistent
    difference on the four new trees (above).]* `kilnledger` was
    named in 3 of 6 replies with its numbers and in 1 of 12 without them; the replies that got it
@@ -1007,13 +1007,13 @@ What the table supports, and at this n nothing finer:
 
 **What this does not establish.**
 
-- **A rate.** ~~Two control trees, 23 domain-specific names, one call per cell.~~ *[Six
+- **A rate.** ~~Two control trees, 23 domain-specific names, one call per cell.~~ *[2026-12-04, six-tree run: six
   control trees, 36 domain-specific names, three calls per cell for the husk as shipped and its
   numbers-zeroed twin: above. Still no interval, for the same reason.]* On the same tree
   and tier, replies to near-identical prompts ranged from 0 to 5 of 13 and from 0 to 7 of 10. No
   interval is given because the counts are clustered within two trees and the same names repeat
   across arms.
-- **Anything about code a person wrote.** All ~~eight~~ *[twelve]* trees are synthetic and conventionally
+- **Anything about code a person wrote.** All ~~eight~~ *[2026-12-04: twelve]* trees are synthetic and conventionally
   named, the two controls by a model related to the attacker *[and the four later ones by
   Sonnet, which is one of the attackers]*, and the attacker was told the code
   was synthetic. That is probably the easy case. Code with private jargon, abbreviations or a
@@ -1037,10 +1037,10 @@ What the table supports, and at this n nothing finer:
 **What it means.** The README's line that the workspace "removes the author's vocabulary" is true
 of the bytes. Of what a capable reader can put back, the measured part is this: the library layer
 always, from the shape of the calls; ~~the subject about half the time on two unseen trees, and for
-one of them without any help from the husk's plain numbers or name lengths~~ *[the subject in 33
+one of them without any help from the husk's plain numbers or name lengths~~ *[2026-12-04, six-tree run: the subject in 33
 of 36 replies to the husk as shipped on six unseen trees, three calls each, and in 25 of 36 with
-its plain numbers zeroed, a loss that fell mostly on the first two trees]*; and, once the subject is known, about half of the
-names that carry it *[in the replies to the husk as shipped that named the subject, Opus 60 of 98
+its plain numbers zeroed, a loss that fell mostly on the first two trees]*; and, once the subject is known, ~~about half~~ more than half of the
+names that carry it *[2026-12-04, six-tree run: in the replies to the husk as shipped that named the subject, Opus 60 of 98
 (61%) and Sonnet 53 of 96 (55%) of the sampled domain-specific names, on six trees]*. The husk as shipped gave up more than structure
 alone would have (46 against 18 of 138 domain-specific names), and that margin is the part a
 change to the transform could move. A workspace husk should be treated as readable by the model
