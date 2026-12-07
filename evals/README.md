@@ -83,14 +83,14 @@ then `summary.json` and `summary.md`; the prompts themselves are rebuilt from th
 
 ## Tests
 
-`evals/tests/` holds 30 offline tests of the runners, the scorers and the canonicaliser. No test
+`evals/tests/` holds 31 offline tests of the runners, the scorers and the canonicaliser. No test
 makes a network call: every model client is replaced by a stub, and where a test sets an endpoint
 it is a closed local port. Run them from the repo root with the `husk-api` virtualenv, which has
 pytest; `conftest.py` puts `evals/` on `sys.path`, the way the scripts import each other.
 
     husk-api/.venv/bin/python -m pytest -q evals/tests
 
-Ten of the 30 skip on a fresh clone: three need Node and `corpus/stacks/app/node_modules/typescript`
+Ten of the 31 skip on a fresh clone: three need Node and `corpus/stacks/app/node_modules/typescript`
 (`npm ci --prefix corpus/stacks/app`), and seven need the gitignored `evals/canon/canon_go` binary and
 `gofmt`. Each test fails on the code as it stood before the fix it covers (2026-09-26, or
 2026-11-27 for HAR-7, the stale-binary check and G11's import paths), except one guard: a real
