@@ -1,5 +1,6 @@
 import shutil
 import subprocess
+import sys
 import time
 from unittest.mock import patch
 
@@ -232,8 +233,19 @@ doc = f"""say "hi" to {greet_name}""" + "{plain_field}"
 esc = f"\N{EM DASH} {dash_val} \{slash_val} {a_val != b_val}"
 '''
 
+# `rt'...'` is a template string, Python 3.14 syntax: ast.parse rejects it before then. The
+# same source minus that one term runs on every supported Python (requires-python >= 3.11);
+# the full source is checked as well where the interpreter can parse it.
+FSTRING_SRC_PRE_314 = FSTRING_SRC.replace(" + rt'{tmpl_val}'", "")
+assert FSTRING_SRC_PRE_314 != FSTRING_SRC
 
-def test_fpe_enciphers_fstring_replacement_fields():
+
+@pytest.mark.parametrize("src", [
+    pytest.param(FSTRING_SRC_PRE_314, id="f-strings"),
+    pytest.param(FSTRING_SRC, id="f-strings+t-string", marks=pytest.mark.skipif(
+        sys.version_info < (3, 14), reason="t-strings are Python 3.14 syntax")),
+])
+def test_fpe_enciphers_fstring_replacement_fields(src):
     # SOL-5: an f-string passed through verbatim like any literal, so every name
     # in its replacement fields stayed in plain text (378 of 378 in husk-api's and
     # evals' own Python). The fields are code; the text, conversion and format
@@ -241,20 +253,23 @@ def test_fpe_enciphers_fstring_replacement_fields():
     import ast
     import warnings
 
-    body = _post({"input": FSTRING_SRC, "crumb_level": 1, "options": {"emit_map": True}})
+    body = _post({"input": src, "crumb_level": 1, "options": {"emit_map": True}})
     out = body["output"]
-    for name in ("invoice", "amount_due", "col_width", "acct_id", "ledger", "tmpl_val",
-                 "multi_val", "greet_name", "dash_val", "slash_val", "a_val", "b_val"):
+    names = ["invoice", "amount_due", "col_width", "acct_id", "ledger",
+             "multi_val", "greet_name", "dash_val", "slash_val", "a_val", "b_val"]
+    if "tmpl_val" in src:
+        names.append("tmpl_val")
+    for name in names:
         assert name not in out, (name, out)
     for kept in ("Total {", "!r:>{", ":,.2f}", "{{as-is}}", "['key}']", 'say "hi" to {',
                  '"{plain_field}"', r"\N{EM DASH} {", " != "):
         assert kept in out, (kept, out)
-    assert len(out) == len(FSTRING_SRC)
+    assert len(out) == len(src)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", SyntaxWarning)   # the deliberate "\{"
         ast.parse(out)
     r = client.post("/dehusk", json={"input": out, "map": body["reidentify_map"]})
-    assert r.json()["output"] == FSTRING_SRC
+    assert r.json()["output"] == src
 
 
 def test_fpe_options_language_sets_comment_syntax():
