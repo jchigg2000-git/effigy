@@ -36,7 +36,7 @@ diagnosis of the husk stays valid for the source.
 | Path | What it is |
 |------|------------|
 | **`husk-api/`** | **The product.** A Python 3.11+ / FastAPI service that runs the husking transforms. Everything else in this repo is either a test corpus or design/research material. |
-| `effigy` | Launcher for the **workspace CLI** (`husk-api/app/cli.py`): husk a whole tree, let a model edit the husk, land its edits on the source. See [Blind-edit workspace](#blind-edit-workspace). |
+| `effigy` | Launcher for the **workspace CLI** (`husk-api/app/cli.py`): husk a whole tree, let a model edit the husk, land its edits on the source. Runs from a checkout without installing the package, but needs `husk-api`'s dependencies (`cd husk-api && python3 -m venv .venv && .venv/bin/pip install -e ".[test]"`; the launcher uses that `.venv` when it exists). See [Blind-edit workspace](#blind-edit-workspace). |
 | `corpus/` | **The test corpus** — code the husker runs *against*, not part of effigy's product. `corpus/stacks/` is a synthetic public-library inter-branch catalog and circulation app (Go 1.22 + chi + SQLite, React/Vite/TypeScript SPA) generated from its own `SPEC.md`. |
 | `evals/` | The evaluation harness, its offline tests (`evals/tests/`) and its committed runs. Every empirical claim in this repo is sourced from `evals/runs/`. |
 | `docs/` + root `*.md` | Design and research docs (working paper, algorithm catalog, handoffs, architecture diagrams). |

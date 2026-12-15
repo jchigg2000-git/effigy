@@ -1,6 +1,20 @@
 #!/bin/sh
-# Run the effigy CLI (husk-api/app/cli.py) from a checkout, without installing.
+# Run the effigy CLI (husk-api/app/cli.py) from a checkout, without installing the package.
+# It still needs the dependencies: husk-api/.venv (used when present) or a python3 that has them.
 here=$(cd "$(dirname "$0")" && pwd)
 py="$here/husk-api/.venv/bin/python"
 [ -x "$py" ] || py=python3
-PYTHONPATH="$here/husk-api${PYTHONPATH:+:$PYTHONPATH}" exec "$py" -m app.cli "$@"
+# A missing dependency is a setup problem, not a crash: say how to fix it instead of a traceback.
+PYTHONPATH="$here/husk-api${PYTHONPATH:+:$PYTHONPATH}" exec "$py" -c '
+import sys
+try:
+    import app.cli
+except ModuleNotFoundError as e:
+    if (e.name or "app").partition(".")[0] == "app":
+        raise
+    sys.exit("effigy: missing Python dependency \"%s\" (interpreter: %s).\n"
+             "Install once, from the repo root:  cd husk-api && python3 -m venv .venv"
+             " && .venv/bin/pip install -e \".[test]\"   (./effigy then uses husk-api/.venv)"
+             % (e.name, sys.executable))
+raise SystemExit(app.cli.main())
+' "$@"
