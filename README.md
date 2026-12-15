@@ -159,7 +159,7 @@ pip install -e "husk-api[test]" && make check     # or: PYTHON=/path/to/venv/bin
 
 Needs Python 3.11 or newer. It runs the `husk-api` tests, the `evals` tests and
 `evals/run_eval.py --verify` (the corpus hash check), makes no model calls and
-needs no network or API key. The tests that need Go or Node tooling skip when it is absent.
+needs no network or API key. The tests that need Go or Node tooling skip when it is absent or not yet built.
 
 ## Blind-edit workspace
 

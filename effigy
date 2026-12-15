@@ -10,7 +10,10 @@ import sys
 try:
     import app.cli
 except ModuleNotFoundError as e:
-    if (e.name or "app").partition(".")[0] == "app":
+    # Only for the declared dependencies (husk-api/pyproject.toml). Any other missing module
+    # is a bug in the code, and installing would not fix it: keep the traceback.
+    if (e.name or "").partition(".")[0] not in (
+            "fastapi", "uvicorn", "pydantic", "dotenv", "pyffx", "openai"):
         raise
     sys.exit("effigy: missing Python dependency \"%s\" (interpreter: %s).\n"
              "Install once, from the repo root:  cd husk-api && python3 -m venv .venv"

@@ -357,13 +357,14 @@ Other variables:
 
     pytest
 
-188 tests, offline: model clients are mocked, and `tests/conftest.py` strips
+191 tests (one t-string case skips before Python 3.14), offline: model clients are mocked, and `tests/conftest.py` strips
 every `HUSK_CHECK_*` and `LLM_*` variable, plus `FPE_KEY`, `FPE_DEMO_KEY`,
 `FPE_ALLOW_EPHEMERAL_KEY` and `EFFIGY_ENV`, that a local `.env` would set, so
 the suite runs against the documented defaults.
 By file: `test_fail_closed_acceptance.py` 65, `test_llm_translation.py` 27,
-`test_fpe.py` 27, `test_dehusk.py` 18, `test_literal_tagging.py` 19,
-`test_service_hardening.py` 12, `test_workspace.py` 14, `test_contract.py` 6.
+`test_fpe.py` 28, `test_dehusk.py` 18, `test_literal_tagging.py` 19,
+`test_service_hardening.py` 12, `test_workspace.py` 14, `test_contract.py` 6,
+`test_launcher.py` 2.
 
 ## Adding a solution
 
