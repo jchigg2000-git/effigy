@@ -151,6 +151,16 @@ was first built against. The recorded evidence favours the 7B (item 6 under
 *Status* below), so set `LLM_MODEL` deliberately rather than relying on the
 default.
 
+## Check that it works
+
+```sh
+pip install -e "husk-api[test]" && make check     # or: PYTHON=/path/to/venv/bin/python make check
+```
+
+Needs Python 3.11 or newer. It runs the `husk-api` tests, the `evals` tests and
+`evals/run_eval.py --verify` (the corpus hash check), makes no model calls and
+needs no network or API key. The tests that need Go or Node tooling skip when it is absent.
+
 ## Blind-edit workspace
 
 The API takes one string and gives a diagnosis back. The workspace CLI is the
